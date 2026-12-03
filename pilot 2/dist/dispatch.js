@@ -65,7 +65,7 @@ function updatePin(id, add) {
   renderFile();
   renderResults();
   if (add && !state.receipt) {
-    get('query-status').textContent = id + ' pinned. Review your pins in the dispatch file.';
+    get('query-status').textContent = id + ' pinned. Check your pinned rows in Your answer.';
     const action = document.querySelector('[data-evidence="' + id + '"]');
     action?.focus();
   }
@@ -75,7 +75,7 @@ function updatePin(id, add) {
 function renderFile() {
   const pins = get('pins');
   pins.replaceChildren();
-  if (!state.pins.length) pins.textContent = 'Pin the affected sailings from your results.';
+  if (!state.pins.length) pins.textContent = 'Click Pin on the trips that need a backup boat.';
   for (const id of state.pins) {
     const row = resolveSailing(id);
     const line = document.createElement('div');
@@ -132,18 +132,22 @@ function renderResults() {
 async function execute() {
   if (busy) { cancelQuery(); return; }
   busy = true;
-  get('run').textContent = 'Cancel query';
-  get('query-status').textContent = 'Reading the sailing board…';
+  get('run').textContent = 'Stop';
+  get('query-status').textContent = 'Running query…';
+  delete get('query-status').dataset.tone;
   try {
     result = await runQuery(state.draft, 'dispatch');
     renderResults();
     const count = result.rows.length;
     get('query-status').textContent = (result.truncated ? 'Showing the first ' : '') +
-      count + (count === 1 ? ' record.' : ' records.') +
-      (count && !result.evidenceIds.some(Boolean) ? ' Include sailing_id to pin a sailing.' : '');
+      count + (count === 1 ? ' row.' : ' rows.') +
+      (count && !result.evidenceIds.some(Boolean) ? ' Add sailing_id to pin a trip.' : '');
     openPanel('records');
   } catch (error) {
+    result = null;
+    renderResults();
     get('query-status').textContent = error.message;
+    get('query-status').dataset.tone = 'error';
     openPanel('records');
   } finally {
     busy = false;
@@ -176,7 +180,7 @@ function boot() {
     restore(readSave());
   } catch {
     get('locked').hidden = false;
-    get('lock-message').textContent = 'The saved case could not be read. Reopen the arrival case and check browser storage.';
+    get('lock-message').textContent = 'Could not read your saved progress. Go back to Case 01 and check browser storage.';
     return;
   }
   get('workspace').hidden = false;

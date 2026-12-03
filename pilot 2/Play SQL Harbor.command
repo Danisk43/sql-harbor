@@ -18,7 +18,7 @@ except OSError:
         raise SystemExit('Port 8741 is busy. Close the application using it and open the pilot again.')
     webbrowser.open(url)
 else:
-    print('Playing Harbor Ledger at ' + url + ' — close this window to stop.', flush=True)
+    print('Playing SQL Harbor at ' + url + ' — close this window to stop.', flush=True)
     webbrowser.open(url)
     try:
         server.serve_forever()

@@ -48,6 +48,8 @@ test('pilot evidence and query contracts', async t => {
     await assert.rejects(query(sql));
   }
   assert.equal(api.gradeFinding(['A017'], 'BERTH_3').accepted, true);
+  assert.equal(api.gradeFinding(['A017'], 'BERTH_').accepted, false);
+  assert.match(api.gradeFinding(['A017'], 'BERTH_').message, /Choose which berth/);
   assert.equal(api.gradeFinding(['A015'], 'BERTH_3').accepted, false);
 
   const expected = ['S101', 'S102'];

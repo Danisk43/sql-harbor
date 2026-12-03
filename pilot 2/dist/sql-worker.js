@@ -26,12 +26,12 @@ function execute(SQL, sql, records, mission) {
     db.run('PRAGMA query_only = ON');
     const iterator = db.iterateStatements(sql);
     const first = iterator.next();
-    if (first.done) throw new Error('Enter a SELECT query first.');
+    if (first.done) throw new Error('Write a SELECT query first.');
     const statement = first.value;
     const start = statement.getSQL().replace(/^(?:\s|;|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)+/, '');
-    if (!/^(?:SELECT|WITH)\b/i.test(start)) throw new Error('Use a read-only SELECT query on the case ledger.');
+    if (!/^(?:SELECT|WITH)\b/i.test(start)) throw new Error('Only SELECT queries are allowed here.');
     const columns = statement.getColumnNames();
-    if (!columns.length) throw new Error('Use a query that returns columns.');
+    if (!columns.length) throw new Error('Your query needs to return at least one column.');
     const keyIndex = columns.indexOf(key);
     const rows = [];
     const evidenceIds = [];
@@ -48,7 +48,7 @@ function execute(SQL, sql, records, mission) {
         columns.every((column, i) => !fields.includes(column) || row[i] === record[column]);
       evidenceIds.push(consistent ? record[key] : null);
     }
-    if (!iterator.next().done) throw new Error('Run one SELECT statement at a time.');
+    if (!iterator.next().done) throw new Error('Run one SELECT query at a time.');
     return { columns, rows, evidenceIds, truncated };
   } finally {
     db.close();

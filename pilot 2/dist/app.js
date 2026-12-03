@@ -80,7 +80,10 @@ byId('undo').onclick = () => {
   draft.value = history.pop();
   commit({ draft: draft.value });
 };
-const hints = ['Compare the whole batch on the ticket. B170 is a different batch.', 'Try SELECT * FROM arrivals, then pin the row whose ticket_batch is B17.'];
+const hints = [
+  'Look at the full batch code: B170 is different from B17.',
+  'Run SELECT * FROM arrivals to see every row, then click Pin on the B17 row.'
+];
 function showHint() {
   byId('hint-text').textContent = hints[state.hint - 1] || '';
   byId('hint').disabled = state.hint >= hints.length;
@@ -105,12 +108,12 @@ function drawRecords() {
     const id = result.evidenceIds[index];
     if (resolveArrival(id)) {
       const pin = action(id === state.pin ? 'Pinned' : 'Pin ' + id, () => {
-        commit({ pin: id }); byId('finding-status').textContent = 'Evidence attached.';
+        commit({ pin: id }); byId('finding-status').textContent = 'Row pinned.';
         drawFile(); drawRecords(); mobilePanel('finding');
       });
       pin.disabled = state.solved || state.pin === id;
       cell.append(pin);
-    } else cell.textContent = 'Include arrival_id to pin';
+    } else cell.textContent = 'Add arrival_id to pin';
   });
   target.append(table);
   byId('query-status').textContent = result.rows.length + (result.rows.length === 1 ? ' row returned.' : ' rows returned.') + (result.truncated ? ' Showing a limited result.' : '');
@@ -122,18 +125,18 @@ function drawFile() {
   if (record) {
     pins.append(el('p', record.arrival_id + ' · ' + record.vessel + ' · ' + record.ticket_batch + ' · ' + record.berth.replace('_', ' ').toLowerCase()));
     if (!state.solved) pins.append(action('Remove pin', () => { commit({ pin: null }); drawFile(); drawRecords(); }));
-  } else pins.textContent = 'Pin an arrival from the results.';
+  } else pins.textContent = 'Click Pin on a row in the results.';
   byId('berth').value = state.berth;
   byId('berth').disabled = state.solved;
   byId('file').disabled = state.solved;
   if (!state.solved) return;
-  byId('finding-status').textContent = 'Finding filed. The Lark docked at berth 3.';
+  byId('finding-status').textContent = 'Correct! The Lark docked at Berth 3.';
   const leads = byId('leads');
   leads.hidden = false;
-  leads.replaceChildren(el('h4', 'Follow a lead'));
+  leads.replaceChildren(el('h4', 'Next clues'));
   for (const name of Object.keys(leadNotes)) leads.append(action(name, () => { commit({ lead: name }); drawFile(); }));
   if (leadNotes[state.lead]) leads.append(el('p', leadNotes[state.lead]));
-  const link = el('a', 'Open the morning dispatch');
+  const link = el('a', 'Go to Case 02: Morning sailings');
   link.href = './dispatch.html';
   leads.append(link);
 }
@@ -151,12 +154,15 @@ byId('cancel').onclick = cancelQuery;
 byId('run').onclick = async () => {
   byId('run').disabled = true;
   byId('cancel').hidden = false;
-  byId('query-status').textContent = 'Reading the ledger…';
+  byId('query-status').textContent = 'Running query…';
+  delete byId('query-status').dataset.tone;
   try {
     const result = await runQuery(draft.value);
     commit({ result }); drawRecords(); mobilePanel('records');
   } catch (error) {
+    commit({ result: null }); drawRecords();
     byId('query-status').textContent = error.message;
+    byId('query-status').dataset.tone = 'error';
     mobilePanel('records');
   } finally {
     byId('run').disabled = false; byId('cancel').hidden = true;

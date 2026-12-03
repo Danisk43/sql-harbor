@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122f34">
-  <meta name="description" content="Investigate a missing island in Harbor Ledger, a free five-minute SQL mystery.">
-  <title>The Ferry to Nowhere · Harbor Ledger</title>
+  <meta name="description" content="Investigate a missing island in SQL Harbor, a free five-minute SQL mystery.">
+  <title>The Ferry to Nowhere · SQL Harbor</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to investigation desk</a>
   <header class="mast"><div class="frame mast-inner">
-    <a class="brand" href="#top" aria-label="Harbor Ledger, case overview"><span class="buoy" aria-hidden="true"></span>Harbor Ledger</a>
-    <div class="mast-meta"><span class="edition">Free pilot</span><span id="save-status" role="status">Guest case</span></div>
+    <a class="brand" href="#top" aria-label="SQL Harbor, case overview"><span class="buoy" aria-hidden="true"></span>SQL Harbor</a>
+    <div class="mast-meta"><span class="edition">Free pilot</span><span id="save-status" role="status">Guest case</span><button type="button" class="help-btn" id="overview-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">i</span>Overview</button><button type="button" class="help-btn" id="help-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">?</span>How to play</button></div>
   </div></header>
   <main id="top" class="frame">
     <section class="hero" aria-labelledby="case-title">
@@ -21,45 +21,68 @@
       <div class="hero-copy">
         <p class="eyebrow light"><span class="rule"></span>Case 01 &nbsp;/&nbsp; North Quay</p>
         <h1 id="case-title">The Ferry<br>to Nowhere<span>.</span></h1>
-        <p class="premise">A passenger arrives from an island missing from the timetable. Her ticket is the first clue.</p>
-        <a class="hero-button" id="start" href="#workspace">Open investigation desk</a>
+        <p class="premise">A passenger just got off a ferry from Bell Island—an island not on the schedule. Use her ticket to find where her boat docked.</p>
+        <a class="hero-button" id="start" href="#workspace">Start the case</a>
       </div>
     </section>
     <section id="workspace" tabindex="-1" aria-labelledby="desk-heading">
-      <div class="desk-head"><div><p class="eyebrow rust"><span class="rule"></span>Harbor records</p><h2 id="desk-heading">Investigation desk</h2></div>
+      <div class="desk-head"><div><p class="eyebrow rust"><span class="rule"></span>Case 01</p><h2 id="desk-heading">Find the ferry</h2></div>
         <span class="time">~5 min &nbsp;·&nbsp; Beginner SQL</span>
       </div>
-      <nav class="panel-tabs" aria-label="Investigation desk sections"><button type="button" data-panel="query" aria-current="true">Query</button><button type="button" data-panel="records">Results</button><button type="button" data-panel="finding">Case file</button></nav>
+      <nav class="panel-tabs" aria-label="Case sections"><button type="button" data-panel="query" aria-current="true">Query</button><button type="button" data-panel="records">Results</button><button type="button" data-panel="finding">Your answer</button></nav>
       <div class="desk-grid">
         <div class="ledger">
           <section class="query-section" data-pane="query" aria-labelledby="query-heading">
-            <p class="eyebrow rust">Arrivals ledger</p>
-            <h3 id="query-heading">Query the arrivals</h3>
-            <p>Which berth received the Bell Island ferry? Match the passenger’s ticket batch <strong>B17</strong> to an arrival.</p>
-            <div class="editor"><div class="editor-label"><label for="draft">SQL editor</label><span>SQLite</span></div><textarea spellcheck="false" autocomplete="off" autocapitalize="off" id="draft" aria-describedby="piece-help" placeholder="SELECT * FROM arrivals"></textarea></div>
-            <p class="micro" id="piece-help">Build your query with pieces, or type in the editor.</p>
+            <p class="eyebrow rust">Step 1 · Query</p>
+            <h3 id="query-heading">Check the arrivals</h3>
+            <p>Look for ticket batch <strong>B17</strong> in the <code>arrivals</code> table to see which berth (dock) the ferry used.</p>
+            <div class="editor"><div class="editor-label"><label for="draft">SQL query</label><span>SQLite</span></div><textarea spellcheck="false" autocomplete="off" autocapitalize="off" id="draft" aria-describedby="piece-help" placeholder="SELECT * FROM arrivals"></textarea></div>
+            <p class="micro" id="piece-help">Click the blocks below to build a query, or type your own.</p>
             <div id="pieces" class="pieces"></div>
-            <div class="toolbar"><button class="primary" type="button" id="run"><span class="play" aria-hidden="true"></span>Run query</button><button type="button" id="cancel" hidden>Cancel query</button><button class="plain" type="button" id="undo">Undo</button><button class="plain" type="button" id="clear">Clear editor</button></div>
-            <details><summary>Table schema</summary><div class="detail-body"><p><code>arrivals</code> contains five text columns.</p><dl class="schema"><dt>arrival_id</dt><dd>Unique arrival record</dd><dt>vessel</dt><dd>Ferry name</dd><dt>arrived_at</dt><dd>Arrival time</dd><dt>berth</dt><dd>Dock assignment</dd><dt>ticket_batch</dt><dd>Batch printed on the ticket</dd></dl></div></details>
-            <div class="hint-row"><button type="button" class="plain" id="hint">Request a hint</button><p id="hint-text" role="status"></p></div>
+            <div class="toolbar"><button class="primary" type="button" id="run"><span class="play" aria-hidden="true"></span>Run query</button><button type="button" id="cancel" hidden>Stop</button><button class="plain" type="button" id="undo">Undo</button><button class="plain" type="button" id="clear">Clear</button></div>
+            <details><summary>See table columns</summary><div class="detail-body"><p><code>arrivals</code> has 5 text columns:</p><dl class="schema"><dt>arrival_id</dt><dd>Record ID (needed to pin a row)</dd><dt>vessel</dt><dd>Boat name</dd><dt>arrived_at</dt><dd>Arrival time</dd><dt>berth</dt><dd>Dock number</dd><dt>ticket_batch</dt><dd>Ticket batch code</dd></dl></div></details>
+            <div class="hint-row"><button type="button" class="plain" id="hint">Need a hint?</button><p id="hint-text" role="status"></p></div>
           </section>
           <section class="record-section" data-pane="records" aria-labelledby="result-heading">
-            <p class="eyebrow rust">Ledger output</p><h3 id="result-heading">Arrival records</h3>
-            <p id="query-status" role="status">Run a query to see matching arrivals.</p>
+            <p class="eyebrow rust">Step 2 · Results</p><h3 id="result-heading">Matching arrivals</h3>
+            <p id="query-status" role="status">Click Run query to see the table.</p>
             <div id="results" class="results"></div>
           </section>
         </div>
         <aside class="case-file" data-pane="finding" aria-labelledby="file-heading">
-          <p class="eyebrow rust"><span class="rule"></span>Case file</p><h3 id="file-heading">Passenger’s ticket</h3>
+          <p class="eyebrow rust"><span class="rule"></span>Step 3 · Your answer</p><h3 id="file-heading">Passenger’s ticket</h3>
           <div class="ticket" aria-label="Bell Island passage ticket, batch B17"><div class="ticket-top"><span>Harbor Ferry Co.</span><span>One way</span></div><div class="ticket-name">Bell Island</div><div class="perforation"></div><div class="ticket-foot"><span>Ticket batch</span><b>B17</b></div></div>
-          <div class="filing"><h4>Pinned evidence</h4><div id="pins">Pin an arrival from the results.</div></div>
-          <div class="filing"><label for="berth"><strong>Which berth received the ferry?</strong></label><select id="berth"><option value="">Choose a berth</option><option value="1">Berth 1</option><option value="3">Berth 3</option></select><button class="primary" id="file" type="button">File finding</button><p id="finding-status" role="status"></p></div>
+          <div class="filing"><h4>Pinned row</h4><div id="pins">Click Pin on a row in the results.</div></div>
+          <div class="filing"><label for="berth"><strong>Which berth did the ferry use?</strong></label><select id="berth"><option value="">Choose a berth</option><option value="1">Berth 1</option><option value="3">Berth 3</option></select><button class="primary" id="file" type="button">Submit answer</button><p id="finding-status" role="status"></p></div>
           <div id="leads" hidden></div>
         </aside>
       </div>
     </section>
-    <footer><span>Harbor Ledger</span><span>North Quay &nbsp;/&nbsp; Case 01</span></footer>
+    <footer><span>SQL Harbor</span><span>North Quay &nbsp;/&nbsp; Case 01</span></footer>
   </main>
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="help-head"><h3 id="help-title">How to play</h3><button type="button" class="plain" id="help-close">Close</button></div>
+    <div class="help-body">
+      <ol class="help-steps">
+        <li><strong>Run a query:</strong> Click the SQL blocks (or type <code>SELECT * FROM arrivals</code>) and click <strong>Run query</strong>.</li>
+        <li><strong>Pin the matching row:</strong> Find the row with ticket batch <strong>B17</strong> and click <strong>Pin</strong> in the Evidence column. (Make sure <code>arrival_id</code> is in your query results!)</li>
+        <li><strong>Submit your answer:</strong> Pick the matching berth under <strong>Your answer</strong> and click <strong>Submit answer</strong>.</li>
+      </ol>
+      <p class="help-tip">New to SQL? Running <code>SELECT * FROM arrivals</code> shows every row—you still get full credit for pinning the right arrival.</p>
+    </div>
+  </dialog>
+  <dialog class="help-dialog" id="overview-dialog" aria-labelledby="overview-title">
+    <div class="help-head"><h3 id="overview-title">Game overview</h3><button type="button" class="plain" id="overview-close">Close</button></div>
+    <div class="help-body">
+      <ul class="overview-list">
+        <li><strong>What is SQL Harbor?</strong>A short SQL mystery game. You look up harbor records using real SQL queries, pin the matching rows as proof, and submit your answer.</li>
+        <li><strong>Case 01 · The Ferry to Nowhere</strong>A passenger arrives from Bell Island with ticket batch <code>B17</code>—an island not on the schedule. Find her boat and berth to unlock two extra clues and Case 02.</li>
+        <li><strong>Case 02 · Morning sailings</strong>Once Case 01 is solved, help harbor control find which morning trips need a backup boat while the <em>Lark</em> (<code>H-17</code>) is in repair (<code>08:00–10:00</code>).</li>
+        <li><strong>How queries, pinning &amp; saves work</strong>Click the SQL blocks or type any <code>SELECT</code> query (<code>Ctrl/Cmd + Enter</code> to run). Include the row ID (<code>arrival_id</code> or <code>sailing_id</code>) so you can pin rows. Progress saves automatically in your browser.</li>
+      </ul>
+      <p class="help-tip">All queries run locally in a read-only SQLite Web Worker—no account, server, or internet connection required.</p>
+    </div>
+  </dialog>
   <script type="module" src="./ui.js"></script>
   <script type="module" src="./app.js"></script>
 </body>

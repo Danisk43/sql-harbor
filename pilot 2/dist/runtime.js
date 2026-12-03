@@ -24,19 +24,19 @@ export function resolveSailing(id) {
 export function gradeDispatch(ids, conclusion) {
   const pins = new Set(ids);
   const nearMisses = [
-    ['S103', 'The outage ends at 10:00. Sailings at that time can depart.'],
-    ['S104', 'Check the vessel assignment. Only H-17 needs relief.'],
-    ['S105', 'A cancelled sailing needs no replacement.'],
-    ['S106', 'Check the origin. The dispatch covers North Quay.']
+    ['S103', 'The Lark is back at 10:00, so the 10:00 trip doesn’t need a backup.'],
+    ['S104', 'H-22 is a different boat. Only H-17 is in repair.'],
+    ['S105', 'S105 is cancelled, so it doesn’t need a backup.'],
+    ['S106', 'S106 leaves from South Quay. Only North Quay trips are affected.']
   ];
   for (const [id, message] of nearMisses) {
     if (pins.has(id)) return { accepted: false, message };
   }
   if (pins.size !== 2 || !pins.has('S101') || !pins.has('S102')) {
-    return { accepted: false, message: 'Attach every scheduled sailing affected by this outage.' };
+    return { accepted: false, message: 'Pin all scheduled trips affected by the repair (there are 2).' };
   }
-  if (conclusion !== 'COVER_REQUIRED') return { accepted: false, message: 'Your sailings are correct. Choose the dispatch that gives them replacement cover.' };
-  return { accepted: true, message: 'Dispatch filed. Relief cover is assigned to S101 and S102.' };
+  if (conclusion !== 'COVER_REQUIRED') return { accepted: false, message: 'Right trips! Now choose “Send a backup boat”.' };
+  return { accepted: true, message: 'Done! Backup boats are assigned to S101 and S102.' };
 }
 
 export function resolveArrival(id) {
@@ -46,23 +46,24 @@ export function resolveArrival(id) {
 
 export function gradeFinding(ids, berth) {
   const pins = new Set(ids);
-  if (pins.size === 0) return { accepted: false, message: 'Pin an arrival from the ledger first.' };
+  if (pins.size === 0) return { accepted: false, message: 'Pin an arrival from the results first.' };
   if (pins.size !== 1 || !pins.has('A017')) {
-    return { accepted: false, message: 'Check the whole ticket batch. Attach only the arrival that matches the passenger’s ticket.' };
+    return { accepted: false, message: 'Check the full ticket batch. Pin only the row with B17.' };
   }
-  if (berth !== 'BERTH_3') return { accepted: false, message: 'Your evidence matches the ticket. Check the berth on that arrival.' };
-  return { accepted: true, message: 'Finding filed. The Lark docked at berth 3.' };
+  if (!berth || berth === 'BERTH_') return { accepted: false, message: 'Choose which berth received the ferry.' };
+  if (berth !== 'BERTH_3') return { accepted: false, message: 'Right row, wrong berth. Look at the berth column on that row.' };
+  return { accepted: true, message: 'Correct! The Lark docked at Berth 3.' };
 }
 
 let active = null;
 
 export function cancelQuery() {
-  active?.stop(new Error('Query cancelled. Your draft and evidence are safe.'));
+  active?.stop(new Error('Query cancelled. Your query and pinned row are safe.'));
 }
 
 export async function runQuery(sql, mission = 'arrival') {
   cancelQuery();
-  if (typeof sql !== 'string' || !sql.trim()) throw new Error('Enter a SELECT query first.');
+  if (typeof sql !== 'string' || !sql.trim()) throw new Error('Write a SELECT query first.');
   if (new TextEncoder().encode(sql).length > 8192) throw new Error('Keep queries under 8 KiB.');
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./sql-worker.js', import.meta.url));
