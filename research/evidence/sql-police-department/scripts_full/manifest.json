@@ -1,0 +1,78 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/scratch/teamwork_tmp/59e0ce46-d9e2-4803-a2b4-ccdc275da5da/capture_case1.json",
+  "capture_sha256": "7e0e82340972e1a25672e0a61b2ac7fa80c6b5c9ea4e1ebdf609bec9c8c288dc",
+  "capture_kind": "browser-scenario",
+  "source_evidence_id": "ev_594339b12cc66ad3732567637ebbc48975227cde8db94cad63b1d63265b0a370",
+  "capture_completeness": {
+    "status": "incomplete",
+    "equality_eligible": false,
+    "missing_sections": [
+      "events"
+    ],
+    "truncated_sections": []
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/sql-police-department/scripts_full",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/sql-police-department/scripts_full/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-2",
+        "request_sequence": 4,
+        "response_sequence": 12,
+        "status": 200
+      },
+      "url": "https://sqlpd.com/assets/main-f729e501.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/c186c3b5237a4572e9149575f7ec9a4262ad5975816a9c363e76e6f1a5f54b29/assets/main-f729e501.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "d836b13de2f796be50965cdaee2ee647bfe284cab185301456f80640465d2644",
+        "bytes": 163387,
+        "media_type": "application/javascript; charset=UTF-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-4",
+        "request_sequence": 6,
+        "response_sequence": 17,
+        "status": 200
+      },
+      "url": "https://cdn.simpleanalytics.io/hello.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f98dec538801b7b2032ec52ce1284bc259f54c365539542fe959d7749f099a15/hello.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "01e728ca1587238bbc07fd01f855bcc4e2c0fe84553812ec16f668e1fad98ad1",
+        "bytes": 9604,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    }
+  ],
+  "limitations": [
+    "Event sequence records provider receipt order; simultaneous browser causality is not inferred.",
+    "Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.",
+    "Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.",
+    "Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.",
+    "Captured response-body bytes are the result of Playwright's Response.body() API. Playwright may satisfy that API with a credentialed follow-up load of the request URL when CDP has no body, so transaction and event links do not verify that retained bytes came from the original network transaction.",
+    "Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.",
+    "Storage values are hashed only after declared-secret redaction.",
+    "Some selected network content was unavailable; per-transaction content states retain the reason.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

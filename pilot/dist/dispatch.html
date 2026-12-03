@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122f34">
+  <title>Cover the morning sailings · Harbor Ledger</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    [hidden]{display:none!important}
+    .dispatch-note{border-left:3px solid #a35a32;padding-left:1rem}
+    .dispatch-receipt{padding:1rem;background:#e2eee6;color:#163b32;border:1px solid #a6c2b1}
+    .pin-line{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;border-bottom:1px solid #c9ccbd}
+    .case-file .filing button{margin-top:.5rem}
+    .detail-body code{overflow-wrap:anywhere}
+    .case-link{color:inherit;text-underline-offset:.18em}
+    #locked{margin:3rem auto;padding-bottom:3rem}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to harbor dispatch</a>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="brand" href="./index.html"><span class="buoy" aria-hidden="true"></span>Harbor Ledger</a>
+    <div class="mast-meta"><span class="edition">Free pilot</span><span id="save-status" role="status">Guest case</span></div>
+  </div></header>
+  <main class="frame" id="main">
+    <section id="locked" hidden><p class="eyebrow rust"><span class="rule"></span>North Quay</p><h1>Dispatch office</h1><p id="lock-message">File the Bell Island finding to open the morning dispatch.</p><a class="case-link" href="./index.html">Open the arrival investigation</a></section>
+    <section id="workspace" tabindex="-1" hidden aria-labelledby="desk-heading">
+      <div class="desk-head"><div><p class="eyebrow rust"><span class="rule"></span>Dispatch H01 &nbsp;/&nbsp; North Quay</p><h2 id="desk-heading">Cover the morning sailings</h2></div><a class="case-link" href="./index.html#workspace">Arrival case file</a></div>
+      <nav class="panel-tabs" aria-label="Dispatch desk sections"><button type="button" data-panel="query">Query</button><button type="button" data-panel="records">Results</button><button type="button" data-panel="finding">Dispatch file</button></nav>
+      <div class="desk-grid"><div class="ledger">
+        <section class="query-section" data-pane="query" aria-labelledby="query-heading">
+          <p class="eyebrow rust">Harbor control</p><h3 id="query-heading">Read the sailing board</h3>
+          <p>The Lark (H-17) goes into the repair shed at <strong>08:00 on 12 May 2031</strong>. She returns to service at <strong>10:00</strong>. Which of her scheduled departures from North Quay need a relief vessel?</p>
+          <div class="editor"><div class="editor-label"><label for="draft">SQL editor</label><span>SQLite</span></div><textarea id="draft" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="piece-help"></textarea></div>
+          <p class="micro" id="piece-help">Read all sailings and pick the affected rows, or filter them with SQL. Include sailing_id to pin a record.</p>
+          <div class="toolbar"><button class="primary" id="run" type="button"><span class="play" aria-hidden="true"></span>Run query</button><button class="plain" id="example" type="button">Use sailing board query</button></div>
+          <details><summary>Table schema</summary><div class="detail-body"><dl class="schema">
+            <dt>sailings</dt><dd><code>sailing_id, vessel_id, departure_date, departs_at, origin, status</code></dd>
+            <dt>vessels</dt><dd><code>vessel_id, name</code></dd>
+            <dt>outages</dt><dd><code>vessel_id, outage_date, starts_at, ends_at</code></dd>
+          </dl><p>Times use 24-hour harbor time. Dates use YYYY-MM-DD. Match vessels to sailings or outages using vessel_id.</p></div></details>
+          <details><summary>Need a hint?</summary><div class="detail-body"><p>Look for H-17, the right date and quay, and the status ‘scheduled’. Include the start of the outage and exclude the time the ferry returns to service.</p></div></details>
+        </section>
+        <section class="record-section" data-pane="records" aria-labelledby="result-heading">
+          <p class="eyebrow rust">Ledger output</p><h3 id="result-heading">Sailing records</h3><p id="query-status" role="status">Run a query to see the sailing board.</p><div id="results" class="results"></div>
+        </section>
+      </div><aside class="case-file" data-pane="finding" aria-labelledby="file-heading">
+        <p class="eyebrow rust"><span class="rule"></span>Dispatch file</p><h3 id="file-heading">Repair notice</h3>
+        <div class="dispatch-note"><p><strong>H-17 · Lark</strong><br>North Quay, 12 May 2031<br>Out of service 08:00–10:00</p></div>
+        <div class="filing"><h4>Pinned sailings</h4><div id="pins"></div></div>
+        <div class="filing"><label for="conclusion"><strong>What should harbor control do?</strong></label><select id="conclusion"><option value="">Choose a conclusion</option><option value="COVER_REQUIRED">Assign relief cover</option><option value="NO_COVER">Keep the current assignments</option></select>
+          <button class="primary" type="button" id="file">File dispatch</button><p role="status" id="finding-status"></p></div>
+        <div class="dispatch-receipt" id="receipt" hidden><h4>Morning dispatch filed</h4><p>The relief crew will cover S101 at 08:00 and S102 at 09:40. The Lark returns in time for the 10:00 departure.</p><a class="case-link" href="./index.html#workspace">Return to the arrival case</a></div>
+      </aside></div>
+    </section>
+    <noscript><p>Enable JavaScript to open the dispatch desk.</p></noscript>
+    <footer><span>Harbor Ledger</span><span>North Quay &nbsp;/&nbsp; Dispatch H01</span></footer>
+  </main>
+  <script type="module" src="./ui.js"></script><script type="module" src="./dispatch.js"></script>
+</body>
+</html>

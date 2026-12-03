@@ -1,0 +1,406 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/brain/69ad3955-8dd0-4e81-8018-2b682c6f36be/.system_generated/steps/53/output.txt",
+  "capture_sha256": "d2dc4b85aa8da9b336dc321f4da4da61c184a8208506ccee374e8c73964c145f",
+  "capture_kind": "page-inspection",
+  "source_evidence_id": "ev_01a0413a5c4155f4e9efedb65b50adbe3024d6c75419fc105cdd808b4b0160d2",
+  "capture_completeness": {
+    "status": "policy_filtered",
+    "conditions": [
+      "attach_limited",
+      "policy_filtered"
+    ],
+    "policy_filtered_sections": [
+      "metadata",
+      "websocket_shapes"
+    ],
+    "attach_limited_sections": [
+      "console_events",
+      "metadata",
+      "network_requests",
+      "websocket_connections",
+      "websocket_frames",
+      "workers"
+    ],
+    "truncated_sections": [],
+    "unavailable_sections": [
+      "workers"
+    ],
+    "excluded": [
+      {
+        "section": "metadata",
+        "reason": "disallowed_origin",
+        "count": 4
+      },
+      {
+        "section": "websocket_shapes",
+        "reason": "not_approved",
+        "count": null
+      },
+      {
+        "section": "workers",
+        "reason": "unattributed_target",
+        "count": 4
+      }
+    ],
+    "dropped_events": {
+      "scripts": 0,
+      "network_requests": 0,
+      "console_events": 0,
+      "websocket_connections": 0,
+      "websocket_frames": 0,
+      "webmcp_tools": 0,
+      "timeline_events": 0,
+      "total": 0
+    }
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/schemaverse/scripts",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/schemaverse/scripts/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_01b53e8d8f5b24da60632689a06d5b3f48f859472724fe162ec6147707695359",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/entry/app.BQSpQBOJ.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_0c1f0472374d102a0b056cefdf28ab10e6e77eebb9a56fef7b1fd5a18520a0c9",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/MB8n8wGY.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/MB8n8wGY.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "8796e9c0695410294a7ff3f66a7970e7d567f59ab2e72ead342b2a391bd47f3d",
+        "bytes": 2185,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_10db80a6f425a4a387e68b164601eec29ac54856c20171485b3e4d4d00b6d608",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/D2Lo87O0.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/D2Lo87O0.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "6ed0f740ecc4ad11bd372a0e1be83c48509ee23cbbd19bfed1159a96df5f9611",
+        "bytes": 14272,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_287cc013970bd60b67284c6a2a61f3597ddb41412918c65fd876d24f81ff9147",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-4-03af07745aeb49fa684a1d8d9545695b0871cbcdadbe75c1f111075d81f76a07.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "e2988fc82533adc58171d1431c8330cf8e227cc7962c2ad3cd2dee0641097f55",
+        "bytes": 506,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_2ceb1fa5b212193a2824581b9940dcf95a591e70ea75f1540639494c8406230b",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/entry/start.BX98kGOu.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_32b5e445f5468954492daaef53f5b27a56e411fb56f12869427c88b4325438b8",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/C2kgbWSE.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_5679ff2ac969f30126f4f0e7b32280c9facb4ed9e6391740dabd7055b47c30be",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/0.jTdwn5xD.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_72ceb6fc52cbeb637df2041e657de775b5f6bdf0213bec86423a7f748b5fc195",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/IZCjgkj2.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_76de4f1f5973a7339c31e80bf9121913357d28839b0cbcfbe686ff8366f0f9e2",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/xihTtKlq.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_7b1d724ea1473aa1ec26fee956cf99dab46f212bedb1dfe815ac8a9484b9f689",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/4.DRpon1I2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/4.DRpon1I2.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "48e90488901dfbe0f791ea5e2948441365e937f29ad994b03a17e5d04d03e7a9",
+        "bytes": 6528,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_9d956829edb3201432eb4114ade01d9f06367b2b0a8e0e3fd937940b6bbf07b7",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CUIboFmN.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/CUIboFmN.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "6311aa96c8665a9fa7f7a54cf5e0dd7ca1ce964860fd212025e8463cf5f5bd4d",
+        "bytes": 5420,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_a0f62faade209743eae6af7cf3a32f560ec72fe71c3c3a3cc2ec58adb928240b",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/BwD-wfoR.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_a1e26b1afdce816ba8ae5922ce3d873bcd30c883cc2485f94cfde9f1858463ff",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/5nHwsC5u.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_d239a8d284c2fa12113d5a9839f2bf7579aed7132a4f95d5e51922bc6bedbdd5",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/1.CDxtMR4Q.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "48ac2b7db4ef34441d82b0297aa76e34c02c17f1444b998d3843ba7c55bbb462",
+        "bytes": 1275,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_d4794b04a49f05c74a703b8fc636f5962e6e60ba80237ab356f78cc6b51a7e8a",
+        "frame_id": "00533D718C001D0611E456BC24DDB73D",
+        "is_module": true,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DUls9pm-.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/DUls9pm-.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "8e3ae5cc6f12f96eedb3a1ff6e98cf7176f9a8283db231c54b6ecd1627a26b7b",
+        "bytes": 1380,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    }
+  ],
+  "limitations": [
+    "Observation starts when REA attaches; prior network and console activity is unavailable.",
+    "Worker targets are a final inventory snapshot, not worker-session observation. Their attached flag describes any debugging client; this page-session collector does not observe worker network, console, or script events, and short-lived workers may be absent from the snapshot.",
+    "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+    "Source maps are reported only as declarative URLs and are not fetched.",
+    "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+    "CDP discovery could not establish the target's debugger attachment state.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

@@ -1,0 +1,1 @@
+import{G as e}from"./BwD-wfoR.js";var t=e({mobile:!1,coarse:!1});function n(){let e=window.matchMedia(`(max-width: 720px)`),n=window.matchMedia(`(pointer: coarse)`),r=()=>{t.mobile=e.matches,t.coarse=n.matches};return r(),e.addEventListener(`change`,r),n.addEventListener(`change`,r),()=>{e.removeEventListener(`change`,r),n.removeEventListener(`change`,r)}}export{n,t};

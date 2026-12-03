@@ -1,0 +1,2428 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/brain/69ad3955-8dd0-4e81-8018-2b682c6f36be/.system_generated/steps/125/output.txt",
+  "capture_sha256": "69943e0eb09df6177245b5ada0f3407a36a2fe043fb044a8199f1bf27cac65db",
+  "capture_kind": "browser-scenario",
+  "source_evidence_id": "ev_880b44f23b7bfc8133f71fc982fa0ca3d1f801c8e81a83fd2c22babeda177d38",
+  "capture_completeness": {
+    "status": "incomplete",
+    "equality_eligible": false,
+    "missing_sections": [
+      "events"
+    ],
+    "truncated_sections": []
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/schemaverse/scripts_full",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/schemaverse/scripts_full/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-5",
+        "request_sequence": 6,
+        "response_sequence": 46,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-1-00b889e745bacae678e13c0153b7a87ae54f5eaa1d300f374bb805b50f97a7af.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-6",
+        "request_sequence": 7,
+        "response_sequence": 48,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-2-ea8df860500ae7f64bd41010965a3e9e9e483660209085b14806ad04a69385a5.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-7",
+        "request_sequence": 8,
+        "response_sequence": 53,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-3-2237ad2013a4924fe16e368a6e4f2d26d34fe1762b694a8a555899c44bd93e38.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-8",
+        "request_sequence": 9,
+        "response_sequence": 44,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-4-a383812ba12a03593d11f418d5e8511de563c3aa18ce8f5b0559035d7c2311d5.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-9",
+        "request_sequence": 10,
+        "response_sequence": 58,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-5-bbaf7ded38f8fa794fd083614d39017791302f9077b6beed0a7aedd33fefc119.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-10",
+        "request_sequence": 11,
+        "response_sequence": 56,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-6-31bf558476cc92384973c979c64b0f6d65a1915033fdc3f961a0e3c2e9d3a4a1.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-11",
+        "request_sequence": 12,
+        "response_sequence": 72,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-7-acde0a982d6109f4717721052749e16e850b070def1d0ccc02091699afef2837.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-12",
+        "request_sequence": 13,
+        "response_sequence": 65,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/2.Do1pE7Qu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-8-d0997ca9006e33b00fad2cb03d0d555d21ab1a908380ecb986c7f275fe31c280.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "56419525eda14cc714b662f5a028920446865c368d5c8eb6f47480d87fb80012",
+        "bytes": 1967,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-13",
+        "request_sequence": 14,
+        "response_sequence": 63,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/6.CcimvrLL.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/6.CcimvrLL.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "5273431e81ead3bfeee9ca369120c1a1f504b50056986272679a21fa4200470c",
+        "bytes": 1665,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-14",
+        "request_sequence": 15,
+        "response_sequence": 32,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/l8nZ76TP.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-10-9c86c9e8d8751e12f24309645887aa0bea9d7eeb3ce608334c51daa4aa863510.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "afc79e8c90651af84f2a364842eeb3c5d436ef992f709c8423af2545c3b8b029",
+        "bytes": 427,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-20",
+        "request_sequence": 60,
+        "response_sequence": 78,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-11-87713b132f72a0937680cca0d6e79d8c065618cf8f0513ed7e0a9ce3ab4e4382.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "48ac2b7db4ef34441d82b0297aa76e34c02c17f1444b998d3843ba7c55bbb462",
+        "bytes": 1275,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-28",
+        "request_sequence": 102,
+        "response_sequence": 103,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-12-8cc7f16bffd2bbdafdcbb767e26eeceb27aa3ee7bed27558cf85f5b644b80681.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-29",
+        "request_sequence": 105,
+        "response_sequence": 106,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-13-06c370b99ad0bd905fb33a20421cbb81c0434b5c2c2aec9d1d7726ec5c11c29c.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-30",
+        "request_sequence": 108,
+        "response_sequence": 109,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-14-1bb30cebdb00aeb112a251ba7addc20350e7c6bed4ebaea86ea967af9dbb2ae0.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-31",
+        "request_sequence": 111,
+        "response_sequence": 112,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-15-1cc45fde68aa89564160c3571cb6b173e77d12b0ea77098ffffff7c6ff0449ba.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-32",
+        "request_sequence": 114,
+        "response_sequence": 115,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-16-2bce6f4d62becdd8fea40744997fd68ff0db3b0027c5e828d92ab48ec77e77dc.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-33",
+        "request_sequence": 117,
+        "response_sequence": 118,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-17-1e0464b3a4b8a0cc8d2a86efd6c36df95f46075155da25851c3f8ab90d33bc8b.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-34",
+        "request_sequence": 120,
+        "response_sequence": 121,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-18-33ddb4fa359d45d6aab246d2de4ba942837a0946022336011144f366fab74257.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-35",
+        "request_sequence": 123,
+        "response_sequence": 124,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/2.Do1pE7Qu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-19-84447000fdccbe0a85b3ae21a87aae7cbca41fc8c0012f3d9962ba257873a44d.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "56419525eda14cc714b662f5a028920446865c368d5c8eb6f47480d87fb80012",
+        "bytes": 1967,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-36",
+        "request_sequence": 126,
+        "response_sequence": 163,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/5.zu973L22.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/5.zu973L22.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "4337f69b5471b1b73bd852ead884611e9a20445a8b2c058c04ce0ff2593f13d3",
+        "bytes": 3889,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-37",
+        "request_sequence": 127,
+        "response_sequence": 153,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-21-5c0db3457ec461c189ec22b7dfd1e7ad2bc812bb79ee67178e76ccf0969a5d91.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-38",
+        "request_sequence": 128,
+        "response_sequence": 129,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/l8nZ76TP.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-22-df51131d8d3f4fdccdb0d2a87f5856ae0fb3909101f858628454d5f1595a96aa.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "afc79e8c90651af84f2a364842eeb3c5d436ef992f709c8423af2545c3b8b029",
+        "bytes": 427,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-44",
+        "request_sequence": 167,
+        "response_sequence": 168,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-52",
+        "request_sequence": 192,
+        "response_sequence": 193,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-24-83ff24c6ec725a12cdee107def7bb5adec534c66eeb89b42577f90af200c2848.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-53",
+        "request_sequence": 195,
+        "response_sequence": 196,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-25-77b00a6c3018950714bdc112470d6d96ca90746146b323fea28158691dcb8981.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-54",
+        "request_sequence": 198,
+        "response_sequence": 199,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-26-8a64b2b539df56384b60cd43ce181837c96e87c953bf5df61931136e9579e6d8.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-55",
+        "request_sequence": 201,
+        "response_sequence": 202,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-27-d916db2b29643a8778618f581ffd78014d99a2e514bfb3105f2fbcd5d8a0ca17.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-56",
+        "request_sequence": 204,
+        "response_sequence": 205,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-28-dcef2058abe8eafc5cd09fd181211123ff0424aa6dda27e1d424f9c5a77bde7a.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-57",
+        "request_sequence": 207,
+        "response_sequence": 208,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-29-bb5161468d8ca267c5652e5d420f324ccb5d020d425db0e511fb499d887d10f0.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-58",
+        "request_sequence": 210,
+        "response_sequence": 211,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-30-2e29d928fa6b0362a38d8c77c2c8738101bafe7c3f02d553e3373600ebeffc2e.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-59",
+        "request_sequence": 213,
+        "response_sequence": 214,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/2.Do1pE7Qu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-31-8081eb52c659af23252daac88d12d052c84bbc7cf000aa392b2710361736e972.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "56419525eda14cc714b662f5a028920446865c368d5c8eb6f47480d87fb80012",
+        "bytes": 1967,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-60",
+        "request_sequence": 216,
+        "response_sequence": 258,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/7.DlrchNyh.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/7.DlrchNyh.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "99bc97fb28dde77d60a5f15dc381135f15dcc8f1ce3f7225fdfbf5fe7a97de5a",
+        "bytes": 8342,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-61",
+        "request_sequence": 217,
+        "response_sequence": 262,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CUIboFmN.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-33-e2c2942e5e4e76c21525d1cacdbf8317cee906af858ae710ec0bc8640ac170e3.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "6311aa96c8665a9fa7f7a54cf5e0dd7ca1ce964860fd212025e8463cf5f5bd4d",
+        "bytes": 5420,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-62",
+        "request_sequence": 218,
+        "response_sequence": 264,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/MB8n8wGY.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-34-870a551d5dd558ff483da72a131580cf9b99da2a5de44d4a2f2c4a939b9e84d4.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "8796e9c0695410294a7ff3f66a7970e7d567f59ab2e72ead342b2a391bd47f3d",
+        "bytes": 2185,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-63",
+        "request_sequence": 219,
+        "response_sequence": 220,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/l8nZ76TP.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-35-c36bbfebe2e3a4d50fdfced75e7984028c40750cf601bd56cdfff672310ba27e.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "afc79e8c90651af84f2a364842eeb3c5d436ef992f709c8423af2545c3b8b029",
+        "bytes": 427,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-70",
+        "request_sequence": 268,
+        "response_sequence": 269,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-36-c2ba427a714a02a4b839f59db632900a822764355b7d6ec330faa73030e15117.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "48ac2b7db4ef34441d82b0297aa76e34c02c17f1444b998d3843ba7c55bbb462",
+        "bytes": 1275,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-78",
+        "request_sequence": 300,
+        "response_sequence": 301,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-37-0a3ca9930b459aa20c56d054519dca9d5678bc8a238c9b402ce484c6c1dac3de.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-79",
+        "request_sequence": 303,
+        "response_sequence": 304,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-38-739b2d703e68e97cc0c6320351b72e752322350c1db96deadf402443a30f70b9.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-80",
+        "request_sequence": 306,
+        "response_sequence": 307,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-39-9ade8a84bba44cbafb9fd73d42ae290cec6ff77432560adaa69674c6cd9e8f6b.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-81",
+        "request_sequence": 309,
+        "response_sequence": 310,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-40-ce71012f56c77d6a01995ea062f51248a09c81c680320a2392921ad1313ab1e0.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-82",
+        "request_sequence": 312,
+        "response_sequence": 313,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-41-40580d277f198397f080fe0ce20f3a382cacde41fd0fd1d5ce6b8b6b4ff4f6cb.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-83",
+        "request_sequence": 315,
+        "response_sequence": 316,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-42-0ff9abe1a767f351ad30818bc74ef2c907c94480f1b982a5bc125775c3f1fd6c.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-84",
+        "request_sequence": 318,
+        "response_sequence": 319,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-43-d5bfebdce85cac6fdb131b0565eee7c366ff680d45180ebd9e4bb7d4429e3e0f.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-85",
+        "request_sequence": 321,
+        "response_sequence": 322,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/2.Do1pE7Qu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-44-a2e5f2845b7118cb872937d5f9a054a6fca77f826c2e1a50a0d7ea04e654778d.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "56419525eda14cc714b662f5a028920446865c368d5c8eb6f47480d87fb80012",
+        "bytes": 1967,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-86",
+        "request_sequence": 324,
+        "response_sequence": 378,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/9.BySO6nLk.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/9.BySO6nLk.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "eaf46559e5afdfa9c56bf3ce32fb90a6b1bc8efec174529c40ea90410f76aee9",
+        "bytes": 9449,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-87",
+        "request_sequence": 325,
+        "response_sequence": 326,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-46-e533ebe086fa91fa1f4ca726bcfcc1786dd49dfdc0f0fe9ddedc25ffc6a0d558.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-88",
+        "request_sequence": 328,
+        "response_sequence": 329,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CUIboFmN.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-47-cc648e38208b73c9f66427223fe40566d596167715fcd1d2ec111009bc784a72.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "6311aa96c8665a9fa7f7a54cf5e0dd7ca1ce964860fd212025e8463cf5f5bd4d",
+        "bytes": 5420,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-89",
+        "request_sequence": 331,
+        "response_sequence": 332,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/MB8n8wGY.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-48-385506fd7e7035c90be074084da7481dafae5afce352d095d57d718990a386f9.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "8796e9c0695410294a7ff3f66a7970e7d567f59ab2e72ead342b2a391bd47f3d",
+        "bytes": 2185,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-90",
+        "request_sequence": 334,
+        "response_sequence": 335,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/l8nZ76TP.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-49-6f3cafcc80eab995f2d0d933d19de4b63ce380ad2c9c5877e636d0958c748cb3.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "afc79e8c90651af84f2a364842eeb3c5d436ef992f709c8423af2545c3b8b029",
+        "bytes": 427,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-97",
+        "request_sequence": 384,
+        "response_sequence": 385,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-50-07ee7cd304c9d685bcee5fd95d41ac421750ee21157a618718a64f41c8529e36.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "48ac2b7db4ef34441d82b0297aa76e34c02c17f1444b998d3843ba7c55bbb462",
+        "bytes": 1275,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-105",
+        "request_sequence": 405,
+        "response_sequence": 406,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-51-63eb4194e5dc9f5563fb9650f3e8dc94f85a7e2b3f011a093c9516f082f7eae0.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-106",
+        "request_sequence": 408,
+        "response_sequence": 409,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-52-bebd1267ca8630ed8787a7f0c97367f3653ca17bad9346c739726f10723910f3.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-107",
+        "request_sequence": 411,
+        "response_sequence": 412,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-53-aa61ff978c5877827a72a64ee509d3800ea43013dd1d789ef9445a51451c5c54.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-108",
+        "request_sequence": 414,
+        "response_sequence": 415,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-54-636993087bacd41c81dca947b9693cba6a1cd250ca87e6299808bf21f90c539c.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-109",
+        "request_sequence": 417,
+        "response_sequence": 418,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-55-e33e9f4e70f18039ba1d79511519eb7fa2abb25a8efb0732789ed968184ea8bc.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-110",
+        "request_sequence": 420,
+        "response_sequence": 421,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-56-d66b4d75bcbc22d6b3aaaaa17946920731e24e0f51f6bf239186aeafcb3b8d8c.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-111",
+        "request_sequence": 423,
+        "response_sequence": 424,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-57-83fa56de1f6acf64827c73f220d1847247906f72a7cdcf04cd221b24f6dcc2ce.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-112",
+        "request_sequence": 426,
+        "response_sequence": 466,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/3.BHkLD3qF.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-58-bc1d71bf55d908ed05143c1235444b1a0c68f04349d4d6a09ca510d9a0c08de9.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0d7d22deac16d429200fbfe845672977346851d65ad20aee750c941702a6e008",
+        "bytes": 3764,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-113",
+        "request_sequence": 427,
+        "response_sequence": 428,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-59-f770e2000b0028560bda93d02960cf0dec1f25695fd14547f5888317bac765d0.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-114",
+        "request_sequence": 430,
+        "response_sequence": 486,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DUls9pm-.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-115",
+        "request_sequence": 431,
+        "response_sequence": 484,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CY0GxnRi.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-116",
+        "request_sequence": 432,
+        "response_sequence": 468,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/11.C6wcYLFQ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/11.C6wcYLFQ.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "13771a3f9e490e717db6124fb9fd017de44003bebc20f7ba10d72d6ce179d0db",
+        "bytes": 10616,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-117",
+        "request_sequence": 433,
+        "response_sequence": 493,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DNEX8cvt.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-123",
+        "request_sequence": 473,
+        "response_sequence": 474,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-132",
+        "request_sequence": 508,
+        "response_sequence": 509,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-65-055f439920682c377bd23ba903f0cb9edc1b637aea49184b6483fe8fdf52ab29.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-133",
+        "request_sequence": 511,
+        "response_sequence": 512,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-66-d292ac3b3ece4dd87a5bf38822a468c54af52a1361fab426583c3fd6bcf2cdcb.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-134",
+        "request_sequence": 514,
+        "response_sequence": 515,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-67-28caa96203ac2cc6318b6ce40cd304735e6974668a73f11c709c282b93380e49.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-135",
+        "request_sequence": 517,
+        "response_sequence": 518,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-68-a10b6932ed00e5b86317fbc12fffd659e5c99f43bd7db617dd7f3c26cc31d8c1.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-136",
+        "request_sequence": 520,
+        "response_sequence": 521,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-69-10a97038bfab86daaaef172f40cc917ed020f2d15bd7ad52fc75acda9ec0d564.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-137",
+        "request_sequence": 523,
+        "response_sequence": 524,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-70-6fa039087c0dc0e7ff67242012b590eac81338397ea43e75516277c882654de5.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-138",
+        "request_sequence": 526,
+        "response_sequence": 527,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-71-7d5a9b7b8ff8c96c5ac9d8344ff1d03f32a8f18361f380b6d5d1895e94a2099e.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-139",
+        "request_sequence": 529,
+        "response_sequence": 530,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/3.BHkLD3qF.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-72-02013e2cc49d307b3a5df357061a4ef0853cb8e456e2169ba5c73274562dc9eb.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0d7d22deac16d429200fbfe845672977346851d65ad20aee750c941702a6e008",
+        "bytes": 3764,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-140",
+        "request_sequence": 532,
+        "response_sequence": 533,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-73-e99e4a65b90569e9fa8dfaa9cf8fd323aa6f4bdbeb5c1aa84681f3282c081612.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-141",
+        "request_sequence": 535,
+        "response_sequence": 536,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DUls9pm-.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-74-d3aae1c939bf58c18d0db7bf2c8f8ef7736476ee10247a1f769cec4b3a871181.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "8e3ae5cc6f12f96eedb3a1ff6e98cf7176f9a8283db231c54b6ecd1627a26b7b",
+        "bytes": 1380,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-142",
+        "request_sequence": 538,
+        "response_sequence": 539,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CY0GxnRi.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-75-e7978ca116ebab495f1c8655d066c33c98720aca21ff99e20b327496a25908b1.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "3e4dd2fcc9e9b15da5266e26ed6f40b98873e9f6c5bcb3308859edb60f09c404",
+        "bytes": 370,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-143",
+        "request_sequence": 541,
+        "response_sequence": 589,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/12.DmmlpfJX.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/12.DmmlpfJX.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "0eda870c2eb7c974f6929acd9b938b258066ded003211300d76b09d678e1882b",
+        "bytes": 9522,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-144",
+        "request_sequence": 542,
+        "response_sequence": 543,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DNEX8cvt.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-size-limit",
+        "message": "Playwright materialized the body before its 65536-byte retained-body budget was checked."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-150",
+        "request_sequence": 592,
+        "response_sequence": 593,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-159",
+        "request_sequence": 618,
+        "response_sequence": 619,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-79-6fd8cebb9b4dcc73f1fdb5e98933121203c5297ac220425e3b81b0e074f85ba3.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-160",
+        "request_sequence": 621,
+        "response_sequence": 622,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-80-e9082b56dbd61dbe178ba9a881235892fe53b6c45028aa537080cec7f7c720c9.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-161",
+        "request_sequence": 624,
+        "response_sequence": 625,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-81-dd8e77aeef6a428016bce5f3fcb6d33ec7df6b6914f365f2fd56f97f3f66183a.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-162",
+        "request_sequence": 627,
+        "response_sequence": 628,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-82-fc7a3743bc4e1a918e0c07eba6e9f0503f0c14ea283a3c95751f94d2695feffe.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-163",
+        "request_sequence": 630,
+        "response_sequence": 631,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-83-a487457a3e3ae28ddf7510c90247cef0d70b9a0d1fe10b4b018d50b14ea5b6d0.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-164",
+        "request_sequence": 633,
+        "response_sequence": 634,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-84-33fa82e4128fe16fd4cd24d0f9443734810fc078ef294a15a066c64b1cfc6531.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-165",
+        "request_sequence": 636,
+        "response_sequence": 637,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-85-29396235fcb6381cc96deaa106b27715d7a8d25887bc970bf38559c5f070af15.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-166",
+        "request_sequence": 639,
+        "response_sequence": 640,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/3.BHkLD3qF.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-86-0612d1113d30dba23ba831005ef9d22ba78aa15e8d50ae78cc01ca6c2fd71985.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0d7d22deac16d429200fbfe845672977346851d65ad20aee750c941702a6e008",
+        "bytes": 3764,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-167",
+        "request_sequence": 642,
+        "response_sequence": 643,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-87-15823f8c719124319097f43e8dcc919b9ad9ba7aebdfce937e5ed4d71bf67a64.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-168",
+        "request_sequence": 645,
+        "response_sequence": 646,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DUls9pm-.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-88-d13b98c1aba0e9e27524e88794a98d9d968265e7c9eb749778c6779a4b407331.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "8e3ae5cc6f12f96eedb3a1ff6e98cf7176f9a8283db231c54b6ecd1627a26b7b",
+        "bytes": 1380,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-169",
+        "request_sequence": 648,
+        "response_sequence": 649,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CY0GxnRi.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-89-f3ab1c9870d17647eb52a2c969f72101997f275a3adc38888bc1592d6f16e3f5.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "3e4dd2fcc9e9b15da5266e26ed6f40b98873e9f6c5bcb3308859edb60f09c404",
+        "bytes": 370,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-170",
+        "request_sequence": 651,
+        "response_sequence": 690,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/13.BRtkpNmf.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/13.BRtkpNmf.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "91eb4d08648e9947da71247196e05dd1c7fe2dcfea40d518a31cc3574ab65a56",
+        "bytes": 18427,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-171",
+        "request_sequence": 652,
+        "response_sequence": 692,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/D2Lo87O0.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/D2Lo87O0.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "6ed0f740ecc4ad11bd372a0e1be83c48509ee23cbbd19bfed1159a96df5f9611",
+        "bytes": 14272,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-172",
+        "request_sequence": 653,
+        "response_sequence": 654,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/MB8n8wGY.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-92-96a5e4f28a25a7b077591a1666ff9c74082bfcf47de0ad0e5835d03a6bfda25e.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "8796e9c0695410294a7ff3f66a7970e7d567f59ab2e72ead342b2a391bd47f3d",
+        "bytes": 2185,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-178",
+        "request_sequence": 696,
+        "response_sequence": 697,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-183",
+        "request_sequence": 718,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/4.DRpon1I2.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-184",
+        "request_sequence": 719,
+        "response_sequence": 720,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CUIboFmN.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-read-failed",
+        "message": "response.body: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-191",
+        "request_sequence": 739,
+        "response_sequence": 740,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-96-e39529c7885b8d63692add5f01f74e6180256047825fd1b89d68a991a2fa2bd9.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-192",
+        "request_sequence": 742,
+        "response_sequence": 743,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-193",
+        "request_sequence": 745,
+        "response_sequence": 746,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-194",
+        "request_sequence": 748,
+        "response_sequence": 749,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-195",
+        "request_sequence": 751,
+        "response_sequence": 752,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-100-6572ab4adf8e2a6784ca4e2595493d4e66d1310f84ba94fde485efb3cde2b188.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-196",
+        "request_sequence": 754,
+        "response_sequence": 755,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-101-fac83ae411f1f26b083177620e7774077775d5333020dc1246d3de064ff44f29.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-197",
+        "request_sequence": 757,
+        "response_sequence": 758,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-102-a9453c8c4577475bbb456e6e08c992be4fb09265f54ab8ec6fb3036b921cba8d.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-198",
+        "request_sequence": 760,
+        "response_sequence": 761,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/3.BHkLD3qF.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-199",
+        "request_sequence": 763,
+        "response_sequence": 764,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-104-fb9b1c7d6bdaaea6c270ae44329f5c8060de00d785bf96ad36d7bf9cc835d346.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-200",
+        "request_sequence": 766,
+        "response_sequence": 767,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DUls9pm-.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-201",
+        "request_sequence": 769,
+        "response_sequence": 770,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CY0GxnRi.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-106-84274d53db888bc6adb2298cae78b51479ca484594d41c08326243b21c109f69.js",
+        "layout": "isolated",
+        "layout_reason": "Captured paths collide by content version or file/directory prefix.",
+        "sha256": "3e4dd2fcc9e9b15da5266e26ed6f40b98873e9f6c5bcb3308859edb60f09c404",
+        "bytes": 370,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-202",
+        "request_sequence": 772,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/14.CX9Ace1Z.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-203",
+        "request_sequence": 773,
+        "response_sequence": 774,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CUIboFmN.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-204",
+        "request_sequence": 776,
+        "response_sequence": 777,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/MB8n8wGY.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    }
+  ],
+  "limitations": [
+    "Event sequence records provider receipt order; simultaneous browser causality is not inferred.",
+    "Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.",
+    "Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.",
+    "Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.",
+    "Captured response-body bytes are the result of Playwright's Response.body() API. Playwright may satisfy that API with a credentialed follow-up load of the request URL when CDP has no body, so transaction and event links do not verify that retained bytes came from the original network transaction.",
+    "Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.",
+    "Storage values are hashed only after declared-secret redaction.",
+    "Some selected network content was unavailable; per-transaction content states retain the reason.",
+    "Network response metadata was omitted for request-190 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-190 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-208 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-208 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-208 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-209 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-209 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-209 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-210 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-210 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-210 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-211 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-211 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-211 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-212 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-202 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-202 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-213 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-214 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-214 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-214 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-213 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-212 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-failed metadata was omitted for request-213 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-215 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-215 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-215 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-216 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-216 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-216 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-217 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-218 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-219 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-219 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-219 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-220 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-220 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-220 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-221 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-221 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-221 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-222 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-222 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-222 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-223 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-223 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-223 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-224 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-224 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-224 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-225 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-225 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-225 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-226 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-226 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-226 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-227 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-227 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-227 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-228 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-228 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-228 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-229 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-229 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-229 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-230 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-231 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-231 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-231 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-232 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-232 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-232 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-233 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-233 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-233 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-234 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-234 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-234 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-217 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-217 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-212 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-235 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-235 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-235 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-218 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-218 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-236 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-236 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-236 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-237 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-237 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-237 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-230 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-230 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-238 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-238 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-238 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-239 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-240 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-239 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-239 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-241 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-242 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-242 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-242 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-241 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-243 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-244 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-244 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-244 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-245 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-246 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-245 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-245 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-240 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-failed metadata was omitted for request-241 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-failed metadata was omitted for request-243 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-failed metadata was omitted for request-246 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-247 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-247 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-247 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-248 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-248 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-248 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-249 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-250 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-251 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-251 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-251 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-252 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-252 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-252 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-253 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-253 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-253 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-254 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-254 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-254 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-255 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-255 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-255 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-256 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-256 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-256 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-257 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-257 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-257 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-258 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-258 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-258 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-259 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-259 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-259 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-260 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-260 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-260 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-261 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-261 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-261 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-262 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-263 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-263 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-263 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-264 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-264 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-264 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-265 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-265 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-265 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-266 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-266 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-266 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-249 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-249 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-240 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-267 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-267 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-267 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-250 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-250 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-268 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-268 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-268 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-269 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-269 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-269 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-262 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-262 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-270 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-270 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-270 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-271 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-271 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-271 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-272 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-273 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-273 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-273 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-272 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-274 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-275 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-275 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-275 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-276 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-277 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-276 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-276 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-272 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-unfinished metadata was omitted for request-274 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-unfinished metadata was omitted for request-277 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Browser event collection reached a selected resource budget; per-kind omissions and affected network transaction IDs are listed in events.omissions, and event coverage is incomplete.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/brain/a5004b1a-8139-42a3-8aeb-271c546e4794/scratch/teamwork_tmp/capture_initial.json",
+  "capture_sha256": "2a7c260ddaeb8b7c49d2f7c7077d130abc889671225a38bd346825ed6f410c81",
+  "capture_kind": "browser-scenario",
+  "source_evidence_id": "ev_676f6fa350b97a45763b59d4704449d168273479e2017286e815ede33c940678",
+  "capture_completeness": {
+    "status": "incomplete",
+    "equality_eligible": false,
+    "missing_sections": [
+      "events"
+    ],
+    "truncated_sections": []
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/sql-island/scripts",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/sql-island/scripts/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-5",
+        "request_sequence": 7,
+        "response_sequence": 49,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/jquery-1.11.3.min.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-size-limit",
+        "message": "Playwright materialized the body before its 65536-byte retained-body budget was checked."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-6",
+        "request_sequence": 8,
+        "response_sequence": 65,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/ace/ace.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-size-limit",
+        "message": "Playwright materialized the body before its 65536-byte retained-body budget was checked."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-7",
+        "request_sequence": 9,
+        "response_sequence": 41,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/sqlisland.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/sqlisland.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "e31860d14f6b4d0ab0dbdc347fa1fbd0699fc8b4025b060eab8d521829da35c0",
+        "bytes": 8154,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-10",
+        "request_sequence": 12,
+        "response_sequence": 56,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/highlight.pack.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/highlight.pack.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "77ef2aa3be2ce0fea947c0f2ab1de861bce08f3849b815d05723712effe1fa7d",
+        "bytes": 19328,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-12",
+        "request_sequence": 14,
+        "response_sequence": 45,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/spin.min.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/spin.min.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "ca64e3f676b38f06ed0eba111776f2bc8ad352b672c0819ec5b9072c342bd35d",
+        "bytes": 4123,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-13",
+        "request_sequence": 15,
+        "response_sequence": 61,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/ladda.min.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/ladda.min.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "1e1966433acbec2aaae984a6a59056ae102397190935f1564a324795898bd279",
+        "bytes": 3753,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-14",
+        "request_sequence": 16,
+        "response_sequence": 77,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/modernizr.foundation.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/modernizr.foundation.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "c65b1174e2971c695dc5a292bb002e5470fcd78778aa1200b330a3858b11ae09",
+        "bytes": 7231,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-15",
+        "request_sequence": 17,
+        "response_sequence": 81,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/screen-common.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/screen-common.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "36c3ca5c13e9f8dd7e54efda22fedd397cb70e5a61cfe74493dee5c07e209761",
+        "bytes": 665,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-16",
+        "request_sequence": 18,
+        "response_sequence": 93,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/foundation.min.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-size-limit",
+        "message": "Playwright materialized the body before its 65536-byte retained-body budget was checked."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-23",
+        "request_sequence": 75,
+        "response_sequence": 132,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/ace/theme-eclipse.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/ace/theme-eclipse.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "fbb76ca993cfe55ae6e7992770c3dc5f8e0e8a00c90e6216ac445d250587b2d8",
+        "bytes": 2125,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-24",
+        "request_sequence": 76,
+        "response_sequence": 139,
+        "status": 200
+      },
+      "url": "https://sql-island.informatik.uni-kl.de/js/ace/mode-sql.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/f863d940c9f1bc84de5ffa4bbb7430d3c918ba6967f9ff5017505e4b3fec90e0/js/ace/mode-sql.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "6e5796e3e9b73ccff61a27ea6f34fe84e9d579f490e0203d71d3b12d0f4984de",
+        "bytes": 1806,
+        "media_type": "application/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-28",
+        "request_sequence": 106,
+        "response_sequence": 126,
+        "status": 200
+      },
+      "url": "https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.m6pdNhMV5wg.es5.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywEe7UH4ioJbUNiq8g4j02sk4oXevw/m=root,base",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-size-limit",
+        "message": "Playwright materialized the body before its 65536-byte retained-body budget was checked."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-29",
+        "request_sequence": 107,
+        "response_sequence": 136,
+        "status": 200
+      },
+      "url": "https://www.youtube.com/s/player/21c1f4b5/player_embed.vflset/en_US/base.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-size-limit",
+        "message": "Playwright materialized the body before its 65536-byte retained-body budget was checked."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-31",
+        "request_sequence": 144,
+        "response_sequence": 148,
+        "status": 200
+      },
+      "url": "https://static.doubleclick.net/instream/ad_status.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/c35a0efd2be373d6b4b93edb63bbdda870fb1bf1c06734bc82e0f436a752ef1b/instream/ad_status.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "eed0dc1fdb5d97ed188ae16fd5e1024a5bb744af47340346be2146300a6c54b9",
+        "bytes": 29,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-32",
+        "request_sequence": 145,
+        "response_sequence": 156,
+        "status": 200
+      },
+      "url": "https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.m6pdNhMV5wg.es5.O/ck=ytembeds.base.R48lnn_qEI8.L.W.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywE_kwHn1W1BlkBYdfk7TIRiig49QA/m=r78Drb",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-size-limit",
+        "message": "Playwright materialized the body before its 65536-byte retained-body budget was checked."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-33",
+        "request_sequence": 147,
+        "response_sequence": 152,
+        "status": 200
+      },
+      "url": "https://www.google.com/js/th/FvSsJKG3BKzQy_QEWobZYcgAjbWwCn7-0Sznwf_khe4.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/ac6bb669e40e44a8d9f8f0c94dfc63734049dcf6219aac77f02edf94b9162c09/js/th/FvSsJKG3BKzQy_QEWobZYcgAjbWwCn7-0Sznwf_khe4.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "16f4ac24a1b704acd0cbf4045a86d961c8008db5b00a7efed12ce7c1ffe485ee",
+        "bytes": 64343,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    }
+  ],
+  "limitations": [
+    "Event sequence records provider receipt order; simultaneous browser causality is not inferred.",
+    "Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.",
+    "Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.",
+    "Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.",
+    "Captured response-body bytes are the result of Playwright's Response.body() API. Playwright may satisfy that API with a credentialed follow-up load of the request URL when CDP has no body, so transaction and event links do not verify that retained bytes came from the original network transaction.",
+    "Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.",
+    "Storage values are hashed only after declared-secret redaction.",
+    "Some selected network content was unavailable; per-transaction content states retain the reason.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

@@ -1,0 +1,905 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/brain/0465b62b-dd73-4f19-860e-4cf223cf76ec/.system_generated/steps/180/output.txt",
+  "capture_sha256": "af49eaaaf7b623ff7349db2641970aa06921606f8e9fd2a74e719e0f14993d29",
+  "capture_kind": "browser-scenario",
+  "source_evidence_id": "ev_f583c9e8588b391526e7d983b7e6da89bfc3faf2d6a5619efb11790726bad89c",
+  "capture_completeness": {
+    "status": "incomplete",
+    "equality_eligible": false,
+    "missing_sections": [
+      "action",
+      "events"
+    ],
+    "truncated_sections": []
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/codingame/scripts",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/codingame/scripts/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-3",
+        "request_sequence": 5,
+        "response_sequence": 75,
+        "status": 200
+      },
+      "url": "https://maps.googleapis.com/maps/api/js?key=AIzaSyABRMPzBrfGMsCAuEXh1pToEYFGsvaSNrM&libraries=places&language=en",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-allocation-limit",
+        "message": "Body redaction exceeds the selected network body allocation budget."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-4",
+        "request_sequence": 6,
+        "response_sequence": 26,
+        "status": 200
+      },
+      "url": "https://apis.google.com/js/client.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/1d44661f63601c2e61a00531f4fc7d78fe0771a004e22ec557b9dc7ea96d715e/js/client.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "f8f7774b8e3fd9291b5ea23cb9385658c4096f596154e0436c6914a16a15c4e5",
+        "bytes": 14582,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-5",
+        "request_sequence": 7,
+        "response_sequence": 53,
+        "status": 200
+      },
+      "url": "https://www.youtube.com/iframe_api",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-3-70ff2f744112a280cea5ff65b78c0059447bc621b1810783defa8d35700ee9c2.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "f0ef18d972662e086647f1aa5b3aecca73dc42ca8669c172dcbe0c863453156c",
+        "bytes": 993,
+        "media_type": "text/javascript; charset=utf-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-7",
+        "request_sequence": 9,
+        "response_sequence": 32,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/runtime~app.ce10ed44.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/runtime~app.ce10ed44.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "d4b91d7d4100a91c9a044aff806538d2de419b62790c4ffec8ced46008155a45",
+        "bytes": 9146,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-8",
+        "request_sequence": 10,
+        "response_sequence": 49,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/app.dcf62b6a.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-allocation-limit",
+        "message": "Body redaction exceeds the selected network body allocation budget."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-9",
+        "request_sequence": 11,
+        "response_sequence": 14,
+        "status": 200
+      },
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-6-9a6c330d95b2d12bfbe1d1f03097dd0f64345a21d53c98290be3c21dd2010d7c.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e",
+        "bytes": 31853,
+        "media_type": "text/javascript;charset=UTF-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-10",
+        "request_sequence": 29,
+        "response_sequence": 41,
+        "status": 200
+      },
+      "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-7-4c3e98d055fabcfd8f88e15d7b2a92bc85144b0a256af59fdea0d5cdc3488a58.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "9f320b650ceb48bf8be6169b99426ea978396393ac176ebcd7e4b69b8e3aa490",
+        "bytes": 329965,
+        "media_type": "text/javascript; charset=UTF-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-13",
+        "request_sequence": 56,
+        "response_sequence": 78,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/angular-locale-en.555dc024.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/angular-locale-en.555dc024.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "84343df52fc3b242acc3939d792a371e7d8318dd5f4a050822c1d072951b251f",
+        "bytes": 1534,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-15",
+        "request_sequence": 58,
+        "response_sequence": 90,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/6292.15599b51.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6292.15599b51.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "47f0ba2fbedf6d78081800bbcb206268dad1383720c1aec58988a9bf568bda80",
+        "bytes": 37582,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-16",
+        "request_sequence": 59,
+        "response_sequence": 110,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/71.d09896dc.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/71.d09896dc.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "d2a36ac0efcb09a9b42226a5862ceb12f647aa097fdca380330e3418c09370e7",
+        "bytes": 57474,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-17",
+        "request_sequence": 60,
+        "response_sequence": 106,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/7034.42b5243d.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/7034.42b5243d.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "1642cb85c7bddd25c589409221cfdd6748aedd70439d97de9cc00121b1b069ce",
+        "bytes": 22580,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-18",
+        "request_sequence": 61,
+        "response_sequence": 134,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/6860.15c270ac.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-19",
+        "request_sequence": 62,
+        "response_sequence": 130,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/2487.38beb141.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/2487.38beb141.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b03dc8dad4d943745f76883cec7cd7d619e7c9bf5e1ac116f64d1190491de2eb",
+        "bytes": 250425,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-21",
+        "request_sequence": 64,
+        "response_sequence": 163,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/7700.b95c9957.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-allocation-limit",
+        "message": "Body redaction exceeds the selected network body allocation budget."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-23",
+        "request_sequence": 66,
+        "response_sequence": 156,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/4073.89ff90e1.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-allocation-limit",
+        "message": "Body redaction exceeds the selected network body allocation budget."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-24",
+        "request_sequence": 67,
+        "response_sequence": 142,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/2131.de5706c6.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-26",
+        "request_sequence": 69,
+        "response_sequence": 146,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/3523.b7494deb.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-allocation-limit",
+        "message": "Body redaction exceeds the selected network body allocation budget."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-27",
+        "request_sequence": 70,
+        "response_sequence": 114,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/vscode.f806f57f.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/vscode.f806f57f.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "352a9a56955c19b6ff6ccbae15a6b438ccbdd92bd5fcb6a76b473aec96253733",
+        "bytes": 11244,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-28",
+        "request_sequence": 71,
+        "response_sequence": 160,
+        "status": 200
+      },
+      "url": "https://www.googletagmanager.com/gtm.js?id=GTM-MXDVJH6&l=cgDataLayer",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-32",
+        "request_sequence": 82,
+        "response_sequence": 93,
+        "status": 200
+      },
+      "url": "https://www.youtube.com/s/player/21c1f4b5/www-widgetapi.vflset/www-widgetapi.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/d9331ac12870f29d2a892ff50663fe3027d723e07b31c99a46ff1d4a42939080/s/player/21c1f4b5/www-widgetapi.vflset/www-widgetapi.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "ad1714e02376aa1c14749cbe9a6bf9a2cdb995fd7d976f25554e65c64bf7b927",
+        "bytes": 27034,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-35",
+        "request_sequence": 154,
+        "response_sequence": 168,
+        "status": 200
+      },
+      "url": "https://widget.intercom.io/widget/h3g249np",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-21-666a1b931c1fd56c365c698513474f7875716203d4c75da963349d180078bfea.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "661b1cc1f310800eda8fb94bafdc32599ea5bfbbdcd77c7d0bba834f4c7bf4ea",
+        "bytes": 4214,
+        "media_type": "application/javascript; charset=UTF-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-36",
+        "request_sequence": 171,
+        "response_sequence": 236,
+        "status": 200
+      },
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-XBQ5N5CE2N&l=cgDataLayer&cx=c&gtm=4e6c11",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-37",
+        "request_sequence": 172,
+        "response_sequence": 177,
+        "status": 200
+      },
+      "url": "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/9d470368fa02a2aaeae643d001c79fea075016e42a9fe922abc362242af1a514/li.lms-analytics/insight.min.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "dc26ea975e277c2606a7862c5f86a856e99067f29f0ce7c6a6168d81aff57e1a",
+        "bytes": 62550,
+        "media_type": "application/javascript;charset=utf-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-38",
+        "request_sequence": 173,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://js-eu1.hs-scripts.com/26307476.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-39",
+        "request_sequence": 174,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://tracking.g2crowd.com/attribution_tracking/conversions/2517.js?p=https://www.codingame.com/ide/puzzle/parse-sql-queries&e=",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-40",
+        "request_sequence": 175,
+        "response_sequence": 182,
+        "status": 200
+      },
+      "url": "https://www.google-analytics.com/analytics.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/758eac82f5ed05a45e8d181700cbd90309fc2913ca60f7c960bbc3702220eaf4/analytics.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "f1a61277e3f902f50ab42015d8b07218db9b7601bb0967e54a52bfdcb4fa7e81",
+        "bytes": 52310,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-43",
+        "request_sequence": 187,
+        "response_sequence": 189,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/6683.a4490079.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-45",
+        "request_sequence": 197,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-NEMMJWWCNQ&cx=c&_slc=1",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-46",
+        "request_sequence": 200,
+        "response_sequence": 203,
+        "status": 200
+      },
+      "url": "blob:https://static.codingame.com/4bdc317b-1044-4bf8-874c-cc42f0d21064",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-51",
+        "request_sequence": 215,
+        "response_sequence": 248,
+        "status": 200
+      },
+      "url": "https://static.codingame.com/7556.ca9eca25.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    }
+  ],
+  "limitations": [
+    "Event sequence records provider receipt order; simultaneous browser causality is not inferred.",
+    "Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.",
+    "Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.",
+    "Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.",
+    "Captured response-body bytes are the result of Playwright's Response.body() API. Playwright may satisfy that API with a credentialed follow-up load of the request URL when CDP has no body, so transaction and event links do not verify that retained bytes came from the original network transaction.",
+    "Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.",
+    "Storage values are hashed only after declared-secret redaction.",
+    "Some selected network content was unavailable; per-transaction content states retain the reason.",
+    "Network request-finished metadata was omitted for request-51 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-39 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-39 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-59 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-55 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-55 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-46 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-41 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-41 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-60 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-61 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-61 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-61 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-58 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-58 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-45 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-45 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-62 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-63 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-64 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-57 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-57 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-65 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-66 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-67 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-68 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-69 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-70 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-71 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-72 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-73 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-74 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-75 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-76 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-77 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-78 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-79 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-38 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-38 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-80 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-81 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-82 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-83 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-84 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-71 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-73 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-75 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-78 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-73 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-74 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-74 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-75 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-72 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-72 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-69 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-69 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-71 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-77 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-77 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-76 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-76 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-65 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-65 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-78 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-67 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-67 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-66 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-66 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-63 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-63 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-79 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-79 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-62 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-64 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-64 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-62 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-70 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-70 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-68 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-68 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-85 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-59 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-59 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-failed metadata was omitted for request-34 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-60 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-60 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-86 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-56 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-56 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-85 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-87 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-88 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-85 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-86 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-86 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-89 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-88 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-88 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-87 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-90 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-91 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-92 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-93 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-94 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-95 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-96 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-97 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-98 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-99 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-87 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-90 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-90 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-92 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-92 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-91 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-91 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-93 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-94 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-94 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-89 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-89 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-100 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-93 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-98 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-98 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-96 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-96 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-101 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-102 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-103 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-104 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-84 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-84 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-82 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-82 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-81 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-81 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-105 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-95 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-95 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-106 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-107 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-104 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-103 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-103 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-105 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-105 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-108 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-109 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-102 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-102 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-80 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-80 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-failed metadata was omitted for request-83 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-110 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-106 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-106 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-111 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-109 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-108 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-104 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-112 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-108 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-112 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-113 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-114 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-115 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-109 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-97 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-97 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-116 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-113 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-113 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-117 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-117 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-117 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-118 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-118 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-118 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-119 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-119 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-119 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-120 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-115 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-114 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-120 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-120 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-121 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-115 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-114 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-122 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-122 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-123 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-121 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-121 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-124 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-125 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-125 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-126 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-124 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-124 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-127 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-123 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-123 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-122 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-126 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-126 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-128 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-128 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-128 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-129 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-129 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-129 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-130 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-130 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-130 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-131 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-131 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-131 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-132 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-132 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-132 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-133 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-99 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-99 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-133 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-133 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-134 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-127 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-127 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-112 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-134 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-134 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-125 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-135 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-135 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-135 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-136 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-100 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-100 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-136 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-136 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-137 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-137 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-137 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-138 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-138 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-138 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-116 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-116 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-101 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-139 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-101 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-107 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-107 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-139 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-140 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-141 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-139 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-140 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-141 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-141 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-140 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-142 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-143 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-144 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-143 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-143 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-145 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-144 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-144 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-142 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-146 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-145 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-145 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-147 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-148 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-149 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-148 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-148 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-146 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-146 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-142 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-149 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-149 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-150 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-150 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-151 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-151 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-151 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-152 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-152 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-152 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-153 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-153 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-153 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-111 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-111 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-154 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-150 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-155 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-110 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-110 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-147 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-147 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-155 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-156 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-157 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-158 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-159 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-155 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-156 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-158 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-157 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-156 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-158 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-157 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-159 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-159 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-154 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-154 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-160 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-160 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-160 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request metadata was omitted for request-161 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network response metadata was omitted for request-161 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Network request-finished metadata was omitted for request-161 because max-total-event-allocation-bytes was reached; network coverage is incomplete.",
+    "Browser event collection reached a selected resource budget; per-kind omissions and affected network transaction IDs are listed in events.omissions, and event coverage is incomplete.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

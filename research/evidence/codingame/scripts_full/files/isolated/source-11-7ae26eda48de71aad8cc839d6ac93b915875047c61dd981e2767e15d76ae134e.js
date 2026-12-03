@@ -1,0 +1,1 @@
+var n=document.querySelector("[nonce]"),nonce=n.nonce||n.getAttribute("nonce");cgDataLayer=[],cgDataLayer.push({nonce:nonce}),cgDataLayer.push({site:"b2c"}),cgDataLayer.push({event:"cgPageview"})

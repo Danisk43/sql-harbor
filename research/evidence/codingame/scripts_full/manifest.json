@@ -1,0 +1,853 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/scratch/teamwork_tmp/0465b62b-dd73-4f19-860e-4cf223cf76ec/ide_capture.json",
+  "capture_sha256": "6ac0ce5018ca511e293e7c5f01610d30fe1ea6c03597a4a225a816c58e0acda0",
+  "capture_kind": "page-inspection",
+  "source_evidence_id": "ev_6e720740ff688bb1e610a09b50f638365d52a42bc1a1e6def42e58c65a1e1b0d",
+  "capture_completeness": {
+    "status": "policy_filtered",
+    "conditions": [
+      "attach_limited",
+      "policy_filtered"
+    ],
+    "policy_filtered_sections": [
+      "console_events",
+      "console_text",
+      "dom",
+      "frames",
+      "json_body_shapes",
+      "metadata",
+      "resources",
+      "scripts",
+      "websocket_shapes",
+      "workers"
+    ],
+    "attach_limited_sections": [
+      "console_events",
+      "metadata",
+      "network_requests",
+      "websocket_connections",
+      "websocket_frames",
+      "workers"
+    ],
+    "truncated_sections": [],
+    "unavailable_sections": [
+      "workers"
+    ],
+    "excluded": [
+      {
+        "section": "console_events",
+        "reason": "disallowed_origin",
+        "count": 1
+      },
+      {
+        "section": "console_text",
+        "reason": "not_approved",
+        "count": null
+      },
+      {
+        "section": "dom",
+        "reason": "unsupported_url",
+        "count": 1
+      },
+      {
+        "section": "frames",
+        "reason": "unsupported_url",
+        "count": 1
+      },
+      {
+        "section": "json_body_shapes",
+        "reason": "not_approved",
+        "count": null
+      },
+      {
+        "section": "metadata",
+        "reason": "disallowed_origin",
+        "count": 30
+      },
+      {
+        "section": "metadata",
+        "reason": "unsupported_url",
+        "count": 6
+      },
+      {
+        "section": "resources",
+        "reason": "disallowed_origin",
+        "count": 26
+      },
+      {
+        "section": "resources",
+        "reason": "unsupported_url",
+        "count": 12
+      },
+      {
+        "section": "scripts",
+        "reason": "disallowed_origin",
+        "count": 20
+      },
+      {
+        "section": "scripts",
+        "reason": "unattributed_origin",
+        "count": 434
+      },
+      {
+        "section": "scripts",
+        "reason": "unsupported_url",
+        "count": 1
+      },
+      {
+        "section": "websocket_shapes",
+        "reason": "not_approved",
+        "count": null
+      },
+      {
+        "section": "workers",
+        "reason": "out_of_target_scope",
+        "count": 1
+      },
+      {
+        "section": "workers",
+        "reason": "unattributed_origin",
+        "count": 3
+      },
+      {
+        "section": "workers",
+        "reason": "unattributed_target",
+        "count": 4
+      }
+    ],
+    "dropped_events": {
+      "scripts": 0,
+      "network_requests": 0,
+      "console_events": 0,
+      "websocket_connections": 0,
+      "websocket_frames": 0,
+      "webmcp_tools": 0,
+      "timeline_events": 0,
+      "total": 0
+    }
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/codingame/scripts_full",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/codingame/scripts_full/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_0441e0928323b0557cd1894b8fb4871bf9e2c1cce6718ab1540cf41580230873",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/3523.b7494deb.js.map"
+      },
+      "url": "https://static.codingame.com/3523.b7494deb.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/3523.b7494deb.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "05cdd1d28fe80d5eb0e5beae77dfcd220a5b03f812ac68374be140dccec26bef",
+        "bytes": 1206417,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_1990bddac8954479e8110f38928cb0d571115455ae94df9c7236ba29e6bb16a0",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/app.dcf62b6a.js.map"
+      },
+      "url": "https://static.codingame.com/app.dcf62b6a.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/app.dcf62b6a.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "ef07f128b1235f34e25b512ecb932b0b4b07ff024b25d7926afd2824a1488bcc",
+        "bytes": 2989842,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_19e7c96d26b0d3a5b214c09a3ceaef2d6c437c0dbc353a3c1bb4fcd2ba22b825",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/7201.b2dfa640.js.map"
+      },
+      "url": "https://static.codingame.com/7201.b2dfa640.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/7201.b2dfa640.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "4cd9c9d31a1ba55c12f289858ef0217ebaf101bf09900cdaf02e639c7865d951",
+        "bytes": 90957,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_1ba8e8389aa6b9463a938dc0a089a4746989c43fef5cb52e3b38b6c3e1c9e373",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/2131.de5706c6.js.map"
+      },
+      "url": "https://static.codingame.com/2131.de5706c6.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/2131.de5706c6.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "c6835aa7cd75adf5ae459e6e67d4e103e22feb46082c7a0d86b22bd8c35397b6",
+        "bytes": 745635,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_1cb8a21518e9b25efd91122344c307904403fec19c9c5d3b9316d3752d06f417",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/ide.a811091c.js.map"
+      },
+      "url": "https://static.codingame.com/ide.a811091c.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/ide.a811091c.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "5ebf77bcef48335eeed234ef2f4c2d7b3468bc7ea90d5177f9d252e25a909806",
+        "bytes": 351476,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_23f7d0f3daded0ce19c2e07f3dd10c6fcace5cf5b5e67c881b985c2fa1ff2b29",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/7556.ca9eca25.js.map"
+      },
+      "url": "https://static.codingame.com/7556.ca9eca25.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/7556.ca9eca25.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "7b3f16322b1aa255ebf126fe518675f2204025c17fff0283f43c98387bbebe9b",
+        "bytes": 1099857,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_257e80a47d5cb9c612e5f9163d23954c7d367842b8793d7ca5fc68636cbbf01b",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/runtime~app.ce10ed44.js.map"
+      },
+      "url": "https://static.codingame.com/runtime~app.ce10ed44.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/runtime~app.ce10ed44.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "d4b91d7d4100a91c9a044aff806538d2de419b62790c4ffec8ced46008155a45",
+        "bytes": 9146,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_2f10f9597670f5acc3939bd9d9527c9a0e6211da33fb62e6b36e242e9cf7149c",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/6024.58ee2e22.js.map"
+      },
+      "url": "https://static.codingame.com/6024.58ee2e22.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6024.58ee2e22.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "abf3b22c1fdbbbc8cb4c841a20ae087c3ee5543a07b0447ab812c1c273bdceae",
+        "bytes": 61636,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_3026359dae8a88bc59a6c3ee7db684018f423ff8ea3844837e2e30cdc5cf087d",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/vscode.f806f57f.js.map"
+      },
+      "url": "https://static.codingame.com/vscode.f806f57f.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/vscode.f806f57f.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "352a9a56955c19b6ff6ccbae15a6b438ccbdd92bd5fcb6a76b473aec96253733",
+        "bytes": 11244,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_343765d59d90240d55b96eab4f919282fea31e97903727e827069f03edcf77fc",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/4886.37390bcb.js.map"
+      },
+      "url": "https://static.codingame.com/4886.37390bcb.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/4886.37390bcb.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "96f572500cdf2255e57395ca442f762fcd8486c1c7f89f49ec5c7bcc83351229",
+        "bytes": 44601,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_357ca413dd689c5edd475a6b0872439ffae419577e88b673fe7e8a145e8a4e90",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://www.codingame.com/ide/puzzle/parse-sql-queries",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-11-7ae26eda48de71aad8cc839d6ac93b915875047c61dd981e2767e15d76ae134e.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "a8a454aee0a9856e23b9f19e4a87adcc70da0a607b24a996cbeedb151dc3ffce",
+        "bytes": 195,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_3ae6ece3fc68a1d98905d8d0b4f9500d9b6584900a09d5055c1696c79aaeae84",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/6860.15c270ac.js.map"
+      },
+      "url": "https://static.codingame.com/6860.15c270ac.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6860.15c270ac.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "484a55a8d18b44d8bcacf94d6de112b11fc0ff273ef5ca15845abb2e109763d6",
+        "bytes": 348655,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_3f3849d72d58fceeff959e1973eff3ccfd75f695c370559d1be79f902c21fa40",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/6382.d8b87069.js.map"
+      },
+      "url": "https://static.codingame.com/6382.d8b87069.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6382.d8b87069.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "95f25c23d4b89c3f68fcccd69cda3af773d5562f62c7210d1a803514bf392177",
+        "bytes": 208115,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_413733962f57d900f161e56bd8d3f1a1757d67be4172f958b01bfb623ab7ef72",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/4888.c3cd18ad.js.map"
+      },
+      "url": "https://static.codingame.com/4888.c3cd18ad.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/4888.c3cd18ad.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "08cffe896aebb9087095201c73796d7cea214d358c2fe0590f70798e3b204c19",
+        "bytes": 495505,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_46c3855a8afb866a7506a5d0f52de9883d6abe01cd033e10a3acec6c8445deef",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://www.codingame.com/ide/puzzle/parse-sql-queries",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-15-19eef09adaf8d7a3c883006954933d5a63ccea629e60427f599b60f684ebc852.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "8b542bbd7c7de91823ec3fb3c9706d9e62ce4c522b41f90a4a3a45ea4e9dd5bd",
+        "bytes": 19646,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_5f51cf529b70972e7780e59a19d6a62b211174d01144d1846ed744744fffcbee",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/2487.38beb141.js.map"
+      },
+      "url": "https://static.codingame.com/2487.38beb141.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/2487.38beb141.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b03dc8dad4d943745f76883cec7cd7d619e7c9bf5e1ac116f64d1190491de2eb",
+        "bytes": 250425,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_6896d152721534f0913553271ea8452394a028eead71309a7b3feb99607f6a0a",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/6683.a4490079.js.map"
+      },
+      "url": "https://static.codingame.com/6683.a4490079.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6683.a4490079.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "13254b3a137199553c9c301cee65065f17e3e01171253c330d5e30e3d45b84d3",
+        "bytes": 42731,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_6d904c1ddb4c85cab317310862f31ddab7a61ee40f7aae8724eb52ca525822aa",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/7700.b95c9957.js.map"
+      },
+      "url": "https://static.codingame.com/7700.b95c9957.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/7700.b95c9957.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "1039f77150abe6de2384bad2095c9e660d4815dbe279964c82d22ccf5f5d8908",
+        "bytes": 3630629,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_7d28361cf0e81c937c190804d2315108eb4fd7a0bd275d13eaa2d5d9df05454a",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/6292.15599b51.js.map"
+      },
+      "url": "https://static.codingame.com/6292.15599b51.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6292.15599b51.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "47f0ba2fbedf6d78081800bbcb206268dad1383720c1aec58988a9bf568bda80",
+        "bytes": 37582,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_806bca3801b86b98ee2cff106b8609295b2aee49ed93e238cb0d7d48f6854edf",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/4073.89ff90e1.js.map"
+      },
+      "url": "https://static.codingame.com/4073.89ff90e1.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/4073.89ff90e1.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "361928bf1e247e907c7aa061cbc9a0b77bff5417eba321329d9ea5809a6f177a",
+        "bytes": 2822804,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_80798be135c8ea23724b7dd088879681cc81f721048966622e3b95c392038466",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/angular-locale-en.555dc024.js.map"
+      },
+      "url": "https://static.codingame.com/angular-locale-en.555dc024.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/angular-locale-en.555dc024.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "84343df52fc3b242acc3939d792a371e7d8318dd5f4a050822c1d072951b251f",
+        "bytes": 1534,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_90a07dbbb1ec38d1b23d730d14fa5e5c8a1da6604b851d54552fb935e7acea0b",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/71.d09896dc.js.map"
+      },
+      "url": "https://static.codingame.com/71.d09896dc.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/71.d09896dc.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "d2a36ac0efcb09a9b42226a5862ceb12f647aa097fdca380330e3418c09370e7",
+        "bytes": 57474,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_aab5c42e05165892d57cebd4e82de85413fdd9272b8db89a02280898846ee89a",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/7034.42b5243d.js.map"
+      },
+      "url": "https://static.codingame.com/7034.42b5243d.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/7034.42b5243d.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "1642cb85c7bddd25c589409221cfdd6748aedd70439d97de9cc00121b1b069ce",
+        "bytes": 22580,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_ad62580531d779d43bbff5068f8edb079d8e44dfb69889d57db0dfa94abcd40f",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/contribute.50cdd8ad.js.map"
+      },
+      "url": "https://static.codingame.com/contribute.50cdd8ad.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/contribute.50cdd8ad.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b1df5f5e17cc12bb4ff8d3573df0c71984ebbf8966c714035c1decd7dba6bc4e",
+        "bytes": 90709,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_bc2e30825d0c54135986c8f6e097e1b8ecb777ff85ca1c420e360603033fd6a4",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/7662.8f3c963e.js.map"
+      },
+      "url": "https://static.codingame.com/7662.8f3c963e.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/7662.8f3c963e.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "fedbd5d315cfeecf1dd1d68380c8e446a2acb3170e2694875345b8e3cf3224ac",
+        "bytes": 39702,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_d75c7c37df1f5a3a82fea8fdfbcfdf5c42664f14e72af3754da51bd2e96744c2",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/537.ebcbae85.js.map"
+      },
+      "url": "https://static.codingame.com/537.ebcbae85.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/537.ebcbae85.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "e07ea477469fb7f4085691d12fc7168cfcf99eba7f753881ee19dda86c1651fb",
+        "bytes": 411711,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_dc74a4be4b8560bc347026dc8ae501ee5f94858aef29d2dc8662fe40580c3177",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/579.85246fb0.js.map"
+      },
+      "url": "https://static.codingame.com/579.85246fb0.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/579.85246fb0.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "f509ec10ef7fa16845342bc48b4a3b128dead757ef10d818351545e2dfc8d938",
+        "bytes": 11588,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_e0c1b4fb7df8843592c4168ec30a0142c74b60141a0891df2b60f700929cdf13",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/6690.ee1b59b8.js.map"
+      },
+      "url": "https://static.codingame.com/6690.ee1b59b8.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6690.ee1b59b8.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "0e30235c607d4df08eb205429de6462e13daa7faa3e5488c4c148cec223dd729",
+        "bytes": 17538,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_e5c4d11ac100ad77ff635ef36713a7164fe738dbd93ed58720faa57bdfaafb07",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/6923.4b0b4602.js.map"
+      },
+      "url": "https://static.codingame.com/6923.4b0b4602.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/6923.4b0b4602.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "747ababa4db5f19c0933efc971d18a9477193b43822420697f71bcc48b4598be",
+        "bytes": 438257,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_ee3891bf05ad83a193ad6b7406651fda2b2f2a676ab729491a98ae6cbc046275",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": "https://static.codingame.com/5704.31909b81.js.map"
+      },
+      "url": "https://static.codingame.com/5704.31909b81.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/798d33e4e7ab10995ea46dcf6eb6c2536b5ae662b11fde0eea0aefa455aef9c8/5704.31909b81.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "bd61684f0b17fedf56a8b3a4aa82da825f4f585e85d97ea4a9e1a72365378149",
+        "bytes": 27051,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_f7a981657e043dbd7369c3eea4c3e415ff413f6f6b30d17784b7e4ee3f4d2b87",
+        "frame_id": "C9B51C7F5271E54461CA939C02E7CB3C",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://www.codingame.com/ide/puzzle/parse-sql-queries",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-31-3f4799c4219cce2eaa575479de8bfc712b8732ee0ebf13977ba94010ae4b1cfe.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "9832db1ea1b5f423e4aa572cfa4a5e4d2c6adebd7b5be2257e8ee4b8c3e98543",
+        "bytes": 431,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_fbce2f36cd493a5f6af24b6ce1d3004204712ca58f6b43bde69c05b70b39472f",
+        "frame_id": "E832C7393215B14AE6EE081BBA05246F",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://static.codingame.com/assets/webWorkerExtensionHostIframe.dbcb593c.html?parentOrigin=https%3A%2F%2Fwww.codingame.com&vscodeWebWorkerExtHostId=4b728bff-2ff8-4074-81b9-145fc752d9df",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-32-d026f31a3435c2f8720f229d850c2567eb94e29230131cf9463b8d6b8ffdf14f.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "61e9c8474c36b8e24cab5d9485b2f5e4f95059dee07f8bf74e15537bf9ef6591",
+        "bytes": 4816,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    }
+  ],
+  "limitations": [
+    "Observation starts when REA attaches; prior network and console activity is unavailable.",
+    "Worker targets are a final inventory snapshot, not worker-session observation. Their attached flag describes any debugging client; this page-session collector does not observe worker network, console, or script events, and short-lived workers may be absent from the snapshot.",
+    "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+    "Source maps are reported only as declarative URLs and are not fetched.",
+    "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+    "CDP discovery could not establish the target's debugger attachment state.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/brain/69ad3955-8dd0-4e81-8018-2b682c6f36be/.system_generated/steps/162/output.txt",
+  "capture_sha256": "1893033f6ae7885f6eec24cb5894525372789b4d1acd478d3883858247dc724f",
+  "capture_kind": "browser-scenario",
+  "source_evidence_id": "ev_24f4a28d230e428573515ea4a174353cf3d86315b210be1beffa7ab9c2d7ecab",
+  "capture_completeness": {
+    "status": "incomplete",
+    "equality_eligible": false,
+    "missing_sections": [
+      "events"
+    ],
+    "truncated_sections": []
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/schemaverse/scripts_editor",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/schemaverse/scripts_editor/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-6",
+        "request_sequence": 7,
+        "response_sequence": 43,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/start.BX98kGOu.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/entry/start.BX98kGOu.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "4e75878f3ad62342ef8c324f8983efdf0220dac95eb0c7924418d683e7e2fd46",
+        "bytes": 82,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-7",
+        "request_sequence": 8,
+        "response_sequence": 35,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/IZCjgkj2.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/IZCjgkj2.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "e3a34612ede1e354c6abab8b0742f0fa881bc2ecac0276c9ce94640dca9e56c0",
+        "bytes": 33623,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-8",
+        "request_sequence": 9,
+        "response_sequence": 45,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/BwD-wfoR.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/BwD-wfoR.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "4d356ab4cace7f51343e0d055fc3b20511aca1f0b54a702d73f0ab556a425e76",
+        "bytes": 47093,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-9",
+        "request_sequence": 10,
+        "response_sequence": 59,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/entry/app.BQSpQBOJ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/entry/app.BQSpQBOJ.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "68ff9848e0aa388bf5614f1e30562d0ab9748eaac02fc4340d07973822eae257",
+        "bytes": 7418,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-10",
+        "request_sequence": 11,
+        "response_sequence": 56,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/xihTtKlq.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/xihTtKlq.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "0214edcff77242079f540507a53803aa22d857b6ad673e60e39748b6c7aa08c1",
+        "bytes": 65,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-11",
+        "request_sequence": 12,
+        "response_sequence": 49,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/0.jTdwn5xD.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/0.jTdwn5xD.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "2cc24bfa2332cfaf7edcc74601b8d98f7222e4503a37c856712694b5757427ce",
+        "bytes": 2786,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-12",
+        "request_sequence": 13,
+        "response_sequence": 47,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/5nHwsC5u.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/5nHwsC5u.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b13b7186e78b6569aa93d157fc7450b8ace88bedb70fc1ca091be2a6e92cd546",
+        "bytes": 294,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-13",
+        "request_sequence": 14,
+        "response_sequence": 70,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/3.BHkLD3qF.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/3.BHkLD3qF.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "0d7d22deac16d429200fbfe845672977346851d65ad20aee750c941702a6e008",
+        "bytes": 3764,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-14",
+        "request_sequence": 15,
+        "response_sequence": 72,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/C2kgbWSE.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/C2kgbWSE.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b2cd7a07325110c8da7d435cf75d415afc68a6ab853318f16232247eb6280df9",
+        "bytes": 22,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-15",
+        "request_sequence": 16,
+        "response_sequence": 76,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DUls9pm-.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/DUls9pm-.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "8e3ae5cc6f12f96eedb3a1ff6e98cf7176f9a8283db231c54b6ecd1627a26b7b",
+        "bytes": 1380,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-16",
+        "request_sequence": 17,
+        "response_sequence": 78,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CY0GxnRi.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/CY0GxnRi.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "3e4dd2fcc9e9b15da5266e26ed6f40b98873e9f6c5bcb3308859edb60f09c404",
+        "bytes": 370,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-17",
+        "request_sequence": 18,
+        "response_sequence": 82,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/11.C6wcYLFQ.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/11.C6wcYLFQ.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "13771a3f9e490e717db6124fb9fd017de44003bebc20f7ba10d72d6ce179d0db",
+        "bytes": 10616,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-18",
+        "request_sequence": 19,
+        "response_sequence": 95,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/DNEX8cvt.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/chunks/DNEX8cvt.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "e9108d89b6446656fad0407b339ba7acc734ea5bd22247b7d49551740f8233d7",
+        "bytes": 367031,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-23",
+        "request_sequence": 61,
+        "response_sequence": 92,
+        "status": 200
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/1.CDxtMR4Q.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/dab3838591c35338658ce4f8c1c54cf77c504bba5a418cb33e60882c604b32c4/_app/immutable/nodes/1.CDxtMR4Q.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "48ac2b7db4ef34441d82b0297aa76e34c02c17f1444b998d3843ba7c55bbb462",
+        "bytes": 1275,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-28",
+        "request_sequence": 107,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/nodes/4.DRpon1I2.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-29",
+        "request_sequence": 108,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/CUIboFmN.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-30",
+        "request_sequence": 109,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/MB8n8wGY.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-32",
+        "request_sequence": 111,
+        "response_sequence": null,
+        "status": null
+      },
+      "url": "https://schemaverse.com/_app/immutable/chunks/D2Lo87O0.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "response-content-not-retained",
+        "message": "No selected, completed script response bytes were retained for this request."
+      }
+    }
+  ],
+  "limitations": [
+    "Event sequence records provider receipt order; simultaneous browser causality is not inferred.",
+    "Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.",
+    "Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.",
+    "Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.",
+    "Captured response-body bytes are the result of Playwright's Response.body() API. Playwright may satisfy that API with a credentialed follow-up load of the request URL when CDP has no body, so transaction and event links do not verify that retained bytes came from the original network transaction.",
+    "Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.",
+    "Storage values are hashed only after declared-secret redaction.",
+    "Some network requests had not completed when capture ended; later activity is unknown.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "capture_path": "/Users/daniyal/.gemini/antigravity/brain/54ce5af1-39e3-401a-aaa2-8c5e34b2fd55/.system_generated/steps/74/output.txt",
+  "capture_sha256": "a126a18589b1ce6ca94c121a6bfa514ec0d660182c37db29c0b9048ae31968a8",
+  "capture_kind": "browser-scenario",
+  "source_evidence_id": "ev_2f4661dde3d2e5f29351976f7bdac42c9503e435f9f2b57569637805d6176ea0",
+  "capture_completeness": {
+    "status": "incomplete",
+    "equality_eligible": false,
+    "missing_sections": [
+      "events"
+    ],
+    "truncated_sections": []
+  },
+  "output_directory": "/Users/daniyal/SQL Game/research/evidence/sql-murder-mystery/scripts",
+  "analysis_input": {
+    "input_path": "/Users/daniyal/SQL Game/research/evidence/sql-murder-mystery/scripts/files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-7",
+        "request_sequence": 9,
+        "response_sequence": 47,
+        "status": 200
+      },
+      "url": "https://unpkg.com/@webcomponents/custom-elements@1.2.0/custom-elements.min.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/40ca84132e15fbce5ac8bc5104847a2cb5ca4d686d65cd29fe3ef4265caa02b2/@webcomponents/custom-elements@1.2.0/custom-elements.min.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "77f39f396493555626d42d571ac8e0331f3d7787ea3b55db8ee41625011e40ce",
+        "bytes": 15783,
+        "media_type": "text/javascript; charset=utf-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-8",
+        "request_sequence": 10,
+        "response_sequence": 59,
+        "status": 200
+      },
+      "url": "https://mystery.knightlab.com/scripts/codemirror.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/8b6383ea8ec13ef2ce570eb3b0578f15a2202329ce5892161ad760403c620715/scripts/codemirror.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "fafcbebe570bff97dd876f9a898fdcfc9f41e4e2e97d1c197ae09884de94a2c3",
+        "bytes": 374262,
+        "media_type": "application/javascript; charset=utf-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-9",
+        "request_sequence": 11,
+        "response_sequence": 56,
+        "status": 200
+      },
+      "url": "https://mystery.knightlab.com/scripts/codemirrorsql.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/8b6383ea8ec13ef2ce570eb3b0578f15a2202329ce5892161ad760403c620715/scripts/codemirrorsql.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "05c2a55e212d40c8c671920d6107fac25b0dc7b6d8aae908838630477eb93c6d",
+        "bytes": 46193,
+        "media_type": "application/javascript; charset=utf-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-10",
+        "request_sequence": 12,
+        "response_sequence": 30,
+        "status": 200
+      },
+      "url": "https://mystery.knightlab.com/scripts/autorefresh.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/8b6383ea8ec13ef2ce570eb3b0578f15a2202329ce5892161ad760403c620715/scripts/autorefresh.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "bb305684a6587e98e95bcbcb943b72d6b6a45d922b466167b6edd57839ac2f02",
+        "bytes": 1543,
+        "media_type": "application/javascript; charset=utf-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-11",
+        "request_sequence": 13,
+        "response_sequence": 62,
+        "status": 200
+      },
+      "url": "https://mystery.knightlab.com/scripts/main.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/8b6383ea8ec13ef2ce570eb3b0578f15a2202329ce5892161ad760403c620715/scripts/main.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "05bc05fa9d9ce39733b04f35e40927b9947419ed9898d76e5af1a69df860920c",
+        "bytes": 10683,
+        "media_type": "application/javascript; charset=utf-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-12",
+        "request_sequence": 14,
+        "response_sequence": 106,
+        "status": 200
+      },
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-8F4WPDMPL5",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-6-30b4d749c88d6ddc8b1b2aa6bec98fb21af2094a6e75dcb5f0df2d46f8acc1e6.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "9fc4cd5a96b143f492ddbdadd88115bf69bf6e8baa6ad01428b50eae5bef547d",
+        "bytes": 484640,
+        "media_type": "application/javascript; charset=UTF-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-19",
+        "request_sequence": 21,
+        "response_sequence": 89,
+        "status": 200
+      },
+      "url": "https://cdn.knightlab.com/libs/orangeline/0.1.1/js/orangeline.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/d2667cd77cba3182f63c324478dd4aec5bca5cb355ee6708d12d8fa1240ac4c4/libs/orangeline/0.1.1/js/orangeline.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "85e6f2e6d4c982841d75f8367b0a9704c0b86b6eefcfd448f4b6e5078d92d89a",
+        "bytes": 48764,
+        "media_type": "text/javascript",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-20",
+        "request_sequence": 22,
+        "response_sequence": 52,
+        "status": 200
+      },
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-8-54c65d8d5a17ab3c2eff8b5ac74b4d2bd504328009cad04c6fb26f99636dda90.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e",
+        "bytes": 31853,
+        "media_type": "text/javascript;charset=UTF-8",
+        "redacted": false,
+        "representation": "playwright-response-body-bytes"
+      }
+    },
+    {
+      "source": {
+        "kind": "scenario-response",
+        "transaction_id": "request-27",
+        "request_sequence": 127,
+        "response_sequence": 147,
+        "status": 200
+      },
+      "url": "https://mystery.knightlab.com/scripts/worker.sql.js",
+      "content": {
+        "state": "unavailable",
+        "reason": "body-allocation-limit",
+        "message": "Body redaction exceeds the selected network body allocation budget."
+      }
+    }
+  ],
+  "limitations": [
+    "Event sequence records provider receipt order; simultaneous browser causality is not inferred.",
+    "Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.",
+    "Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.",
+    "Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.",
+    "Captured response-body bytes are the result of Playwright's Response.body() API. Playwright may satisfy that API with a credentialed follow-up load of the request URL when CDP has no body, so transaction and event links do not verify that retained bytes came from the original network transaction.",
+    "Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.",
+    "Storage values are hashed only after declared-secret redaction.",
+    "Some selected network content was unavailable; per-transaction content states retain the reason.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}
