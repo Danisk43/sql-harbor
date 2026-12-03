@@ -2,27 +2,22 @@
 importScripts('./vendor/sql-wasm.js');
 
 const textEncoder = new TextEncoder();
-function seedLedger(db, records, dispatch) {
-  const fields = Object.keys(records[0]);
-  const table = dispatch ? 'sailings' : 'arrivals';
-  const definitions = fields.map((name, index) => name + (index === 0 ? ' TEXT PRIMARY KEY' : ' TEXT NOT NULL'));
-  db.run('CREATE TABLE ' + table + ' (' + definitions.join(', ') + ')');
-  const placeholders = fields.map(() => '?').join(', ');
-  for (const record of records) {
-    db.run('INSERT INTO ' + table + ' VALUES (' + placeholders + ')', fields.map(field => record[field]));
+
+function seedTables(db, tables) {
+  for (const table of tables) {
+    const definitions = table.columns.map((name, index) => name + (index === 0 ? ' TEXT PRIMARY KEY' : ' TEXT NOT NULL'));
+    db.run('CREATE TABLE ' + table.name + ' (' + definitions.join(', ') + ')');
+    const placeholders = table.columns.map(() => '?').join(', ');
+    for (const row of table.rows) {
+      db.run('INSERT INTO ' + table.name + ' VALUES (' + placeholders + ')', row);
+    }
   }
-  if (dispatch) {
-    db.run("CREATE TABLE vessels (vessel_id TEXT PRIMARY KEY, name TEXT NOT NULL); INSERT INTO vessels VALUES ('H-17','Lark'),('H-22','Heron')");
-    db.run("CREATE TABLE outages (vessel_id TEXT NOT NULL, outage_date TEXT NOT NULL, starts_at TEXT NOT NULL, ends_at TEXT NOT NULL); INSERT INTO outages VALUES ('H-17','2031-05-12','08:00','10:00')");
-  }
-  return fields;
 }
 
-function execute(SQL, sql, records, mission) {
+function execute(SQL, sql, tables) {
   const db = new SQL.Database();
   try {
-    const fields = seedLedger(db, records, mission === 'dispatch');
-    const key = fields[0];
+    seedTables(db, tables);
     db.run('PRAGMA query_only = ON');
     const iterator = db.iterateStatements(sql);
     const first = iterator.next();
@@ -32,9 +27,7 @@ function execute(SQL, sql, records, mission) {
     if (!/^(?:SELECT|WITH)\b/i.test(start)) throw new Error('Only SELECT queries are allowed here.');
     const columns = statement.getColumnNames();
     if (!columns.length) throw new Error('Your query needs to return at least one column.');
-    const keyIndex = columns.indexOf(key);
     const rows = [];
-    const evidenceIds = [];
     let bytes = textEncoder.encode(JSON.stringify(columns)).length;
     let truncated = false;
     while (statement.step()) {
@@ -43,13 +36,9 @@ function execute(SQL, sql, records, mission) {
       bytes += textEncoder.encode(JSON.stringify(row)).length;
       if (bytes > 32768) { truncated = true; break; }
       rows.push(row);
-      const record = records.find(item => item[key] === row[keyIndex]);
-      const consistent = record && columns.lastIndexOf(key) === keyIndex &&
-        columns.every((column, i) => !fields.includes(column) || row[i] === record[column]);
-      evidenceIds.push(consistent ? record[key] : null);
     }
     if (!iterator.next().done) throw new Error('Run one SELECT query at a time.');
-    return { columns, rows, evidenceIds, truncated };
+    return { columns, rows, truncated };
   } finally {
     db.close();
   }
@@ -57,7 +46,7 @@ function execute(SQL, sql, records, mission) {
 
 initSqlJs({ locateFile: name => new URL('./vendor/' + name, self.location.href).href }).then(SQL => {
   self.onmessage = ({ data }) => {
-    try { self.postMessage({ result: execute(SQL, data.sql, data.records, data.mission) }); }
+    try { self.postMessage({ result: execute(SQL, data.sql, data.tables) }); }
     catch (error) { self.postMessage({ error: error.message || 'The query could not be run.' }); }
   };
   self.postMessage({ ready: true });

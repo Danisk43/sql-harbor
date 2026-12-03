@@ -2,84 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#122f34">
-  <title>Cover the morning sailings · SQL Harbor</title>
-  <link rel="stylesheet" href="./style.css">
-  <style>
-    [hidden]{display:none!important}
-    .dispatch-note{border-left:3px solid #a35a32;padding-left:1rem}
-    .dispatch-receipt{padding:1rem;background:#e2eee6;color:#163b32;border:1px solid #a6c2b1}
-    .pin-line{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;border-bottom:1px solid #c9ccbd}
-    .case-file .filing button{margin-top:.5rem}
-    .detail-body code{overflow-wrap:anywhere}
-    .case-link{color:inherit;text-underline-offset:.18em}
-    #locked{margin:3rem auto;padding-bottom:3rem}
-  </style>
+  <meta http-equiv="refresh" content="0;url=./index.html#workspace">
+  <title>SQL Harbor</title>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to harbor dispatch</a>
-  <header class="mast"><div class="frame mast-inner">
-    <a class="brand" href="./index.html"><span class="buoy" aria-hidden="true"></span>SQL Harbor</a>
-    <div class="mast-meta"><span class="edition">Free pilot</span><span id="save-status" role="status">Guest case</span><button type="button" class="help-btn" id="overview-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">i</span>Overview</button><button type="button" class="help-btn" id="help-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">?</span>How to play</button></div>
-  </div></header>
-  <main class="frame" id="main">
-    <section id="locked" hidden><p class="eyebrow rust"><span class="rule"></span>Case 02</p><h1>Morning sailings</h1><p id="lock-message">Solve Case 01 first to unlock this puzzle.</p><a class="case-link" href="./index.html">Go back to Case 01</a></section>
-    <section id="workspace" tabindex="-1" hidden aria-labelledby="desk-heading">
-      <div class="desk-head"><div><p class="eyebrow rust"><span class="rule"></span>Case 02 · Morning sailings</p><h2 id="desk-heading">Cover the morning sailings</h2></div><a class="case-link" href="./index.html#workspace">Back to Case 01</a></div>
-      <nav class="panel-tabs" aria-label="Case sections"><button type="button" data-panel="query">Query</button><button type="button" data-panel="records">Results</button><button type="button" data-panel="finding">Your answer</button></nav>
-      <div class="desk-grid"><div class="ledger">
-        <section class="query-section" data-pane="query" aria-labelledby="query-heading">
-          <p class="eyebrow rust">Step 1 · Query</p><h3 id="query-heading">Check the schedule</h3>
-          <p>The ferry <strong>Lark (H-17)</strong> is in repair from <strong>08:00 to 10:00</strong> on <strong>12 May 2031</strong>. Which scheduled trips from <strong>North Quay</strong> need a backup boat?</p>
-          <div class="editor"><div class="editor-label"><label for="draft">SQL query</label><span>SQLite</span></div><textarea id="draft" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="piece-help"></textarea></div>
-          <p class="micro" id="piece-help">Run the starter query or write your own. Keep <code>sailing_id</code> in your results so you can pin rows.</p>
-          <div class="toolbar"><button class="primary" id="run" type="button"><span class="play" aria-hidden="true"></span>Run query</button><button class="plain" id="example" type="button">Reset query</button></div>
-          <details><summary>See table columns</summary><div class="detail-body"><dl class="schema">
-            <dt>sailings</dt><dd><code>sailing_id, vessel_id, departure_date, departs_at, origin, status</code></dd>
-            <dt>vessels</dt><dd><code>vessel_id, name</code></dd>
-            <dt>outages</dt><dd><code>vessel_id, outage_date, starts_at, ends_at</code></dd>
-          </dl><p>Times use 24-hour format (like <code>08:00</code>). Dates use <code>YYYY-MM-DD</code>. Use <code>vessel_id</code> to connect tables.</p></div></details>
-          <details><summary>Need a hint?</summary><div class="detail-body"><p>Look for boat <strong>H-17</strong>, date <strong>2031-05-12</strong>, <strong>North Quay</strong>, and status <strong>scheduled</strong>. Include <strong>08:00</strong>, but not <strong>10:00</strong> (she is back in service at 10:00).</p></div></details>
-        </section>
-        <section class="record-section" data-pane="records" aria-labelledby="result-heading">
-          <p class="eyebrow rust">Step 2 · Results</p><h3 id="result-heading">Matching trips</h3><p id="query-status" role="status">Click Run query to see the schedule.</p><div id="results" class="results"></div>
-        </section>
-      </div><aside class="case-file" data-pane="finding" aria-labelledby="file-heading">
-        <p class="eyebrow rust"><span class="rule"></span>Step 3 · Your answer</p><h3 id="file-heading">Repair notice</h3>
-        <div class="dispatch-note"><p><strong>H-17 · Lark</strong><br>North Quay · 12 May 2031<br>Out of service: 08:00–10:00</p></div>
-        <div class="filing"><h4>Pinned trips</h4><div id="pins"></div></div>
-        <div class="filing"><label for="conclusion"><strong>What should we do?</strong></label><select id="conclusion"><option value="">Choose an action</option><option value="COVER_REQUIRED">Send a backup boat</option><option value="NO_COVER">No backup needed</option></select>
-          <button class="primary" type="button" id="file">Submit answer</button><p role="status" id="finding-status"></p></div>
-        <div class="dispatch-receipt" id="receipt" hidden><h4>Done!</h4><p>Backup boats are assigned to S101 and S102. The Lark is back in time for the 10:00 trip.</p><a class="case-link" href="./index.html#workspace">Back to Case 01</a></div>
-      </aside></div>
-    </section>
-    <noscript><p>Enable JavaScript to open the dispatch desk.</p></noscript>
-    <footer><span>SQL Harbor</span><span>North Quay &nbsp;/&nbsp; Dispatch H01</span></footer>
-  </main>
-  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
-    <div class="help-head"><h3 id="help-title">How to play</h3><button type="button" class="plain" id="help-close">Close</button></div>
-    <div class="help-body">
-      <ol class="help-steps">
-        <li><strong>Check the schedule:</strong> Click <strong>Run query</strong> (or write your own <code>SELECT</code>) to view <code>sailings</code>. Keep <code>sailing_id</code> in your results so you can pin rows.</li>
-        <li><strong>Pin affected trips:</strong> Pin every <strong>scheduled</strong> trip for <strong>H-17</strong> from <strong>North Quay</strong> leaving from <strong>08:00</strong> up to (but not including) <strong>10:00</strong>.</li>
-        <li><strong>Submit your answer:</strong> Choose what to do under <strong>Your answer</strong> and click <strong>Submit answer</strong>.</li>
-      </ol>
-      <p class="help-tip">Watch out for cancelled trips, other boats, other quays, and the 10:00 trip (she is back in service at 10:00).</p>
-    </div>
-  </dialog>
-  <dialog class="help-dialog" id="overview-dialog" aria-labelledby="overview-title">
-    <div class="help-head"><h3 id="overview-title">Game overview</h3><button type="button" class="plain" id="overview-close">Close</button></div>
-    <div class="help-body">
-      <ul class="overview-list">
-        <li><strong>What is SQL Harbor?</strong>A short SQL mystery game. You look up harbor records using real SQL queries, pin the matching rows as proof, and submit your answer.</li>
-        <li><strong>Case 01 · The Ferry to Nowhere</strong>Find the Bell Island arrival (ticket batch <code>B17</code>) and its berth, then read the extra clues at the Ticket office and Newspaper archive.</li>
-        <li><strong>Case 02 · Morning sailings</strong>The <em>Lark</em> (<code>H-17</code>) is in repair <code>08:00–10:00</code> on <code>12 May 2031</code>. Query <code>sailings</code>, <code>vessels</code>, and <code>outages</code> to pin every scheduled North Quay trip that needs a backup boat.</li>
-        <li><strong>How queries, pinning &amp; saves work</strong>Write any read-only <code>SELECT</code> query (<code>Ctrl/Cmd + Enter</code> to run). Keep <code>sailing_id</code> in your results so you can pin rows. Progress saves automatically in your browser.</li>
-      </ul>
-      <p class="help-tip">All queries run locally in a read-only SQLite Web Worker—no account, server, or internet connection required.</p>
-    </div>
-  </dialog>
-  <script type="module" src="./ui.js"></script><script type="module" src="./dispatch.js"></script>
+  <p>Moved to <a href="./index.html#workspace">SQL Harbor</a>.</p>
 </body>
 </html>
