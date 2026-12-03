@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122f34">
-  <meta name="description" content="Solve a five-part harbor mystery using real SQL in SQL Harbor.">
-  <title>SQL Harbor · 5-Level SQL Mystery</title>
-  <link rel="stylesheet" href="./style.css?v=2">
+  <meta name="description" content="Master all SQL topics in 30 levels—from SELECT to Window Functions, Transactions, Schema Design, and Indexes—in SQL Harbor.">
+  <title>SQL Harbor · 30-Level SQL Mastery</title>
+  <link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to game</a>
   <header class="mast"><div class="frame mast-inner">
     <a class="brand" href="#top" aria-label="SQL Harbor, overview"><span class="buoy" aria-hidden="true"></span>SQL Harbor</a>
     <div class="mast-meta">
-      <span class="edition" id="progress-badge">0 / 5 solved</span>
+      <span class="edition" id="progress-badge">0 / 30 solved</span>
       <span id="save-status" role="status">Guest</span>
       <button type="button" class="help-btn" id="overview-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">i</span>Overview</button>
       <button type="button" class="help-btn" id="help-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">?</span>How to play</button>
@@ -25,22 +25,23 @@
       <img class="quay" src="./quay.webp" alt="A passenger ferry alongside the harbor at North Quay.">
       <div class="hero-shade"></div>
       <div class="hero-copy">
-        <p class="eyebrow light"><span class="rule"></span>5-Level SQL Mystery</p>
+        <p class="eyebrow light"><span class="rule"></span>30-Level SQL Curriculum</p>
         <h1 id="case-title">SQL Harbor<span>.</span></h1>
-        <p class="premise">A ferry just arrived from an island missing from the timetable. Solve 5 quick SQL puzzles to uncover where it came from.</p>
+        <p class="premise">Master every SQL topic—from basic queries and joins to window functions, transactions, schema design, and indexes.</p>
         <a class="hero-button" id="start" href="#workspace">Play Level 1</a>
       </div>
     </section>
 
     <section id="workspace" tabindex="-1" aria-labelledby="level-heading">
-      <div class="level-bar" id="level-bar" role="navigation" aria-label="Levels"></div>
+      <div class="chapter-bar" id="chapter-bar" role="navigation" aria-label="Chapters"></div>
+      <div class="level-bar" id="level-bar" role="navigation" aria-label="Levels in chapter"></div>
 
       <div class="desk-head">
         <div>
           <p class="eyebrow rust" id="level-eyebrow"><span class="rule"></span>Level 1 · SELECT &amp; WHERE</p>
           <h2 id="level-heading">The Mystery Ticket</h2>
         </div>
-        <span class="time" id="level-counter">Level 1 of 5</span>
+        <span class="time" id="level-counter">Level 1 of 10</span>
       </div>
 
       <nav class="panel-tabs" aria-label="Game panels">
@@ -52,12 +53,12 @@
       <div class="desk-grid">
         <div class="ledger">
           <section class="query-section" data-pane="query" aria-labelledby="query-heading">
-            <h3 id="query-heading">Step 1 · Run a SQL query</h3>
+            <h3 id="query-heading">Step 1 · Write your SQL</h3>
             <p id="level-prompt"></p>
             <div class="schema-bar" id="schema-bar" aria-label="Available tables"></div>
             <div class="editor">
-              <div class="editor-label"><label for="draft">SQL query</label><span>SQLite</span></div>
-              <textarea spellcheck="false" autocomplete="off" autocapitalize="off" id="draft" aria-describedby="piece-help"></textarea>
+              <div class="editor-label"><span id="editor-label">SQL query</span><span>SQLite · Syntax highlighted</span></div>
+              <div id="editor-host" class="editor-host" aria-label="SQL query editor"></div>
             </div>
             <p class="micro" id="piece-help">Click the SQL blocks below or type your own query (Ctrl/Cmd + Enter to run).</p>
             <div id="pieces" class="pieces"></div>
@@ -84,31 +85,32 @@
         <aside class="case-file" data-pane="finding" aria-labelledby="answer-heading">
           <p class="eyebrow rust"><span class="rule"></span>Step 3 · Answer</p>
           <h3 id="answer-heading">Your answer</h3>
-          <p id="answer-question"><strong>Which berth did the B17 ferry use?</strong></p>
+          <p id="answer-question"></p>
           <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-question"></div>
+          <div id="sql-check-note" class="sql-check-note" hidden></div>
           <button class="primary full-btn" id="submit-answer" type="button">Submit answer</button>
           <p id="finding-status" role="status"></p>
           <div class="next-box" id="next-box" hidden>
             <button class="primary full-btn" id="next-level" type="button">Next level →</button>
           </div>
           <div class="next-box" id="complete-box" hidden>
-            <p><strong>All 5 levels solved!</strong> You solved the mystery of Bell Island and School Steps.</p>
+            <p><strong>All 10 levels solved!</strong> You restored the Bell Island route to School Steps.</p>
             <button class="plain" id="restart-all" type="button">Play again from Level 1</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <footer><span>SQL Harbor</span><span>5-Level SQL Mystery</span></footer>
+    <footer><span>SQL Harbor</span><span>30-Level SQL Curriculum</span></footer>
   </main>
 
   <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
     <div class="help-head"><h3 id="help-title">How to play</h3><button type="button" class="plain" id="help-close">Close</button></div>
     <div class="help-body">
       <ol class="help-steps">
-        <li><strong>Run a query:</strong> Click the SQL blocks or type a <code>SELECT</code> query, then click <strong>Run query</strong>.</li>
-        <li><strong>Read the results:</strong> Check the table in <strong>Step 2 · Results</strong> to find the answer.</li>
-        <li><strong>Submit your answer:</strong> Pick the matching option under <strong>Step 3 · Answer</strong> and click <strong>Submit answer</strong>.</li>
+        <li><strong>Write a query:</strong> Click the SQL blocks or type in the syntax-highlighted editor, then click <strong>Run query</strong> (<code>Ctrl/Cmd + Enter</code>).</li>
+        <li><strong>Levels 1–5 (Multiple Choice):</strong> Inspect the results and pick the matching answer under <strong>Step 3 · Answer</strong>.</li>
+        <li><strong>Levels 6–10 (SQL-Verified):</strong> Your SQL query’s exact columns and rows are graded! Click <strong>Run &amp; check SQL</strong> to pass.</li>
       </ol>
       <p class="help-tip">Stuck? Click <strong>Need a hint?</strong> for up to two step-by-step clues on every level.</p>
     </div>
@@ -118,15 +120,16 @@
     <div class="help-head"><h3 id="overview-title">Game overview</h3><button type="button" class="plain" id="overview-close">Close</button></div>
     <div class="help-body">
       <ul class="overview-list">
-        <li><strong>What is SQL Harbor?</strong>A 5-level SQL mystery game. Each level teaches one core SQL skill as you investigate a ferry from an unscheduled island.</li>
-        <li><strong>The 5 Levels</strong>1. <code>SELECT &amp; WHERE</code> (Mystery Ticket) · 2. <code>AND &amp; Ranges</code> (Morning Sailings) · 3. <code>ORDER BY &amp; LIMIT</code> (First Boat In) · 4. <code>COUNT &amp; GROUP BY</code> (Busiest Berth) · 5. <code>JOIN</code> (The Island’s Old Name).</li>
-        <li><strong>No account needed</strong>All SQL queries run locally in your browser inside a read-only SQLite Web Worker, and your progress saves automatically on this device.</li>
+        <li><strong>What is SQL Harbor?</strong>A 30-level interactive SQL curriculum across 8 chapters—from beginner queries to window functions, transactions, DDL, and query optimization.</li>
+        <li><strong>Levels 1–5 (Multiple Choice)</strong><code>SELECT &amp; WHERE</code>, <code>AND &amp; Ranges</code>, <code>ORDER BY &amp; LIMIT</code>, <code>COUNT &amp; GROUP BY</code>, and <code>INNER JOIN</code>.</li>
+        <li><strong>Levels 6–24 (SQL-Verified)</strong>Filtering/Nulls/Strings/Dates, Self/Full Joins &amp; Sets, Aggregation, Subqueries/CTEs/Recursive CTEs, and Window Functions.</li>
+        <li><strong>Levels 25–30 (Writable Sandbox)</strong><code>INSERT/UPDATE/DELETE/UPSERT</code>, Transactions (<code>BEGIN/COMMIT/ROLLBACK</code>), <code>CREATE/ALTER TABLE</code>, Views, Indexes, and <code>EXPLAIN QUERY PLAN</code>.</li>
       </ul>
-      <p class="help-tip">You can jump between any of the 5 levels using the level bar at the top of the workspace.</p>
+      <p class="help-tip">Powered by CodeMirror 6 and SQLite 3.49.1 WebAssembly—runs 100% locally in your browser with automatic device saves.</p>
     </div>
   </dialog>
 
-  <script type="module" src="./ui.js?v=2"></script>
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./ui.js?v=4"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>

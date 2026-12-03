@@ -1,7 +1,8 @@
-import { LEVELS, getLevel, gradeLevel, runQuery, cancelQuery } from './runtime.js';
+import { CHAPTERS, LEVELS, getLevel, gradeLevel, gradeSqlResult, runQuery, cancelQuery } from './runtime.js';
+import { createSqlEditor } from './vendor/codemirror-sql.js';
 
 const byId = id => document.getElementById(id);
-const STORAGE_KEY = 'sql-harbor.v2';
+const STORAGE_KEY = 'sql-harbor.v4';
 
 function defaultState() {
   return {
@@ -27,9 +28,8 @@ try {
   unreadable = true;
 }
 
-const history = {};
 let lastResult = null;
-const draft = byId('draft');
+let editor = null;
 
 function save(changes = {}) {
   const next = { ...state, ...changes };
@@ -62,64 +62,66 @@ function activeLevel() {
   return getLevel(state.currentLevel);
 }
 
-function levelHistory(id) {
-  if (!history[id]) history[id] = [];
-  return history[id];
+function mountEditor(level) {
+  const host = byId('editor-host');
+  if (editor) editor.destroy();
+  const schema = {};
+  for (const table of level.tables) schema[table.name] = table.columns;
+  const doc = state.drafts[level.id] ?? level.starterSql;
+  editor = createSqlEditor({
+    parent: host,
+    doc,
+    schema,
+    onChange: text => save({ drafts: { ...state.drafts, [level.id]: text } }),
+    onRun: () => byId('run').click()
+  });
 }
 
-function remember() {
-  const stack = levelHistory(state.currentLevel);
-  if (stack.at(-1) !== draft.value) stack.push(draft.value);
-  if (stack.length > 100) stack.shift();
-}
+byId('clear').onclick = () => { editor?.setValue(''); editor?.focus(); };
+byId('reset-sql').onclick = () => { editor?.setValue(activeLevel().starterSql); editor?.focus(); };
+byId('undo').onclick = () => editor?.undo();
 
-function setDraft(text, cursor = text.length) {
-  remember();
-  draft.value = text;
-  draft.setSelectionRange(cursor, cursor);
-  save({ drafts: { ...state.drafts, [state.currentLevel]: text } });
-}
+function renderNavigation(current) {
+  const chapterBar = byId('chapter-bar');
+  const levelBar = byId('level-bar');
+  chapterBar.replaceChildren();
+  levelBar.replaceChildren();
 
-draft.addEventListener('beforeinput', remember);
-draft.addEventListener('input', () => {
-  save({ drafts: { ...state.drafts, [state.currentLevel]: draft.value } });
-});
-draft.addEventListener('keydown', event => {
-  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-    event.preventDefault();
-    byId('run').click();
-  }
-});
+  const totalSolved = LEVELS.filter(l => state.solved[l.id]).length;
+  byId('progress-badge').textContent = totalSolved + ' / ' + LEVELS.length + ' solved';
 
-byId('clear').onclick = () => setDraft('');
-byId('reset-sql').onclick = () => setDraft(activeLevel().starterSql);
-byId('undo').onclick = () => {
-  const stack = levelHistory(state.currentLevel);
-  if (!stack.length) return;
-  draft.value = stack.pop();
-  save({ drafts: { ...state.drafts, [state.currentLevel]: draft.value } });
-};
-
-function renderLevelBar() {
-  const bar = byId('level-bar');
-  bar.replaceChildren();
-  let solvedCount = 0;
-  for (const level of LEVELS) {
-    const isSolved = Boolean(state.solved[level.id]);
-    if (isSolved) solvedCount += 1;
-    const btn = el('button', (isSolved ? '✓ ' : '') + level.id + '. ' + level.title, 'level-pill');
+  for (const ch of CHAPTERS) {
+    const chLevels = LEVELS.filter(l => l.chapter === ch.id);
+    const chSolved = chLevels.filter(l => state.solved[l.id]).length;
+    const btn = el('button', ch.id + '. ' + ch.title + ' (' + chSolved + '/' + chLevels.length + ')', 'chapter-pill');
     btn.type = 'button';
-    if (level.id === state.currentLevel) btn.setAttribute('aria-current', 'step');
+    if (ch.id === current.chapter) btn.setAttribute('aria-current', 'true');
+    if (chSolved === chLevels.length) btn.dataset.solved = 'true';
+    btn.addEventListener('click', () => switchLevel(chLevels[0].id));
+    chapterBar.append(btn);
+  }
+
+  for (const level of LEVELS.filter(l => l.chapter === current.chapter)) {
+    const isSolved = Boolean(state.solved[level.id]);
+    const prefix = isSolved ? '✓ ' : (level.mode === 'mutation' ? 'Write · ' : (level.mode === 'sql' ? 'SQL · ' : ''));
+    const btn = el('button', prefix + level.id + '. ' + level.title, 'level-pill');
+    btn.type = 'button';
+    if (level.id === current.id) btn.setAttribute('aria-current', 'step');
     if (isSolved) btn.dataset.solved = 'true';
     btn.addEventListener('click', () => switchLevel(level.id));
-    bar.append(btn);
+    levelBar.append(btn);
   }
-  byId('progress-badge').textContent = solvedCount + ' / ' + LEVELS.length + ' solved';
 }
 
 function renderSchema(level) {
   const bar = byId('schema-bar');
   bar.replaceChildren();
+  if (!level.tables.length) {
+    const chip = el('div', '', 'schema-chip');
+    chip.append(el('strong', 'Empty database: '), el('code', 'Create your own table below'));
+    bar.append(chip);
+    return;
+  }
   for (const table of level.tables) {
     const chip = el('div', '', 'schema-chip');
     chip.append(el('strong', table.name + ': '));
@@ -134,12 +136,7 @@ function renderPieces(level) {
   for (const token of level.blocks) {
     const btn = el('button', token);
     btn.type = 'button';
-    btn.addEventListener('click', () => {
-      const left = draft.value.slice(0, draft.selectionStart);
-      const right = draft.value.slice(draft.selectionEnd);
-      const insert = (left && !/\s$/.test(left) ? ' ' : '') + token;
-      setDraft(left + insert + (right && !/^\s/.test(right) ? ' ' : '') + right, left.length + insert.length);
-    });
+    btn.addEventListener('click', () => editor?.insertToken(token));
     container.append(btn);
   }
 }
@@ -181,32 +178,57 @@ function renderResults() {
 }
 
 function renderAnswerPanel(level) {
-  byId('answer-question').innerHTML = '';
-  byId('answer-question').append(el('strong', level.question));
-
-  const container = byId('choices');
-  container.replaceChildren();
   const isSolved = Boolean(state.solved[level.id]);
-  const selected = state.answers[level.id] || '';
+  const question = byId('answer-question');
+  const choicesEl = byId('choices');
+  const noteEl = byId('sql-check-note');
+  const submitBtn = byId('submit-answer');
 
-  for (const choice of level.choices) {
-    const label = el('label', '', 'choice-item');
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'level-answer';
-    input.value = choice.value;
-    input.checked = selected === choice.value;
-    input.disabled = isSolved;
-    input.addEventListener('change', () => {
-      save({ answers: { ...state.answers, [level.id]: choice.value } });
-      byId('finding-status').textContent = '';
-      delete byId('finding-status').dataset.tone;
-    });
-    label.append(input, document.createTextNode(' ' + choice.label));
-    container.append(label);
+  question.replaceChildren();
+  choicesEl.replaceChildren();
+
+  if (level.mode === 'sql' || level.mode === 'mutation') {
+    question.append(el('strong', level.mode === 'mutation' ? 'Writable Sandbox (DML / DDL)' : 'SQL-Verified Level'));
+    choicesEl.hidden = true;
+    noteEl.hidden = false;
+    if (level.expectedPlanIncludes) {
+      noteEl.replaceChildren(
+        el('p', 'Expected query plan: '),
+        el('code', level.expectedPlanIncludes)
+      );
+    } else {
+      noteEl.replaceChildren(
+        el('p', 'Expected columns: '),
+        el('code', level.expectedColumns.join(', '))
+      );
+    }
+    submitBtn.textContent = level.mode === 'mutation' ? 'Run & verify DB' : 'Run & check SQL';
+    submitBtn.disabled = false;
+  } else {
+    question.append(el('strong', level.question));
+    choicesEl.hidden = false;
+    noteEl.hidden = true;
+    const selected = state.answers[level.id] || '';
+    for (const choice of level.choices) {
+      const label = el('label', '', 'choice-item');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'level-answer';
+      input.value = choice.value;
+      input.checked = selected === choice.value;
+      input.disabled = isSolved;
+      input.addEventListener('change', () => {
+        save({ answers: { ...state.answers, [level.id]: choice.value } });
+        byId('finding-status').textContent = '';
+        delete byId('finding-status').dataset.tone;
+      });
+      label.append(input, document.createTextNode(' ' + choice.label));
+      choicesEl.append(label);
+    }
+    submitBtn.textContent = 'Submit answer';
+    submitBtn.disabled = isSolved;
   }
 
-  byId('submit-answer').disabled = isSolved;
   const status = byId('finding-status');
   if (isSolved) {
     status.textContent = level.success;
@@ -222,8 +244,8 @@ function renderAnswerPanel(level) {
   byId('complete-box').hidden = !(isSolved && !hasNext);
   if (isSolved && !hasNext) {
     byId('complete-box').querySelector('p').innerHTML = allSolved
-      ? '<strong>All 5 levels solved!</strong> You solved the mystery of Bell Island and School Steps.'
-      : '<strong>Level 5 solved!</strong> You can finish the remaining levels in the bar above.';
+      ? '<strong>All ' + LEVELS.length + ' levels solved!</strong> You completed the full SQL Harbor curriculum.'
+      : '<strong>Level ' + LEVELS.length + ' solved!</strong> You can finish the remaining levels in the chapters above.';
   }
 }
 
@@ -232,34 +254,79 @@ function switchLevel(levelId) {
   save({ currentLevel: levelId });
   const level = activeLevel();
 
-  byId('level-eyebrow').textContent = 'Level ' + level.id + ' · ' + level.skill;
+  const modeTag = level.mode === 'mutation' ? ' · Writable Sandbox' : (level.mode === 'sql' ? ' · SQL-Verified' : '');
+  byId('level-eyebrow').textContent = 'Level ' + level.id + ' · ' + level.skill + modeTag;
   byId('level-heading').textContent = level.title;
   byId('level-counter').textContent = 'Level ' + level.id + ' of ' + LEVELS.length;
   byId('level-prompt').textContent = level.prompt;
 
-  draft.value = state.drafts[level.id] ?? level.starterSql;
   lastResult = null;
   byId('results').replaceChildren();
   byId('query-status').textContent = 'Click Run query to see the table.';
   delete byId('query-status').dataset.tone;
 
-  renderLevelBar();
+  renderNavigation(level);
   renderSchema(level);
+  mountEditor(level);
   renderPieces(level);
   renderHint(level);
   renderAnswerPanel(level);
 }
 
-byId('submit-answer').onclick = () => {
+async function executeCurrentQuery() {
   const level = activeLevel();
+  const sqlText = editor ? editor.getValue() : '';
+  byId('run').disabled = true;
+  byId('cancel').hidden = false;
+  byId('query-status').textContent = 'Running SQL…';
+  delete byId('query-status').dataset.tone;
+  try {
+    lastResult = await runQuery(sqlText, level.id);
+    renderResults();
+    return lastResult;
+  } catch (error) {
+    lastResult = null;
+    renderResults();
+    byId('query-status').textContent = error.message;
+    byId('query-status').dataset.tone = 'error';
+    return null;
+  } finally {
+    byId('run').disabled = false;
+    byId('cancel').hidden = true;
+  }
+}
+
+byId('submit-answer').onclick = async () => {
+  const level = activeLevel();
+  const status = byId('finding-status');
+
+  if (level.mode === 'sql' || level.mode === 'mutation') {
+    const result = await executeCurrentQuery();
+    if (!result) {
+      status.textContent = byId('query-status').textContent;
+      status.dataset.tone = 'error';
+      return;
+    }
+    const verdict = gradeSqlResult(level.id, result);
+    status.textContent = verdict.message;
+    if (verdict.accepted) {
+      status.dataset.tone = 'ok';
+      save({ solved: { ...state.solved, [level.id]: true } });
+      renderNavigation(level);
+      renderAnswerPanel(level);
+    } else {
+      status.dataset.tone = 'error';
+    }
+    return;
+  }
+
   const choice = state.answers[level.id] || '';
   const verdict = gradeLevel(level.id, choice);
-  const status = byId('finding-status');
   status.textContent = verdict.message;
   if (verdict.accepted) {
     status.dataset.tone = 'ok';
     save({ solved: { ...state.solved, [level.id]: true } });
-    renderLevelBar();
+    renderNavigation(level);
     renderAnswerPanel(level);
   } else {
     status.dataset.tone = 'error';
@@ -280,25 +347,8 @@ byId('restart-all').onclick = () => {
 
 byId('cancel').onclick = cancelQuery;
 byId('run').onclick = async () => {
-  const level = activeLevel();
-  byId('run').disabled = true;
-  byId('cancel').hidden = false;
-  byId('query-status').textContent = 'Running query…';
-  delete byId('query-status').dataset.tone;
-  try {
-    lastResult = await runQuery(draft.value, level.id);
-    renderResults();
-    mobilePanel('records');
-  } catch (error) {
-    lastResult = null;
-    renderResults();
-    byId('query-status').textContent = error.message;
-    byId('query-status').dataset.tone = 'error';
-    mobilePanel('records');
-  } finally {
-    byId('run').disabled = false;
-    byId('cancel').hidden = true;
-  }
+  await executeCurrentQuery();
+  mobilePanel('records');
 };
 
 switchLevel(state.currentLevel);
