@@ -1,14 +1,15 @@
-// Release 0.4.0 — 30-level SQL Harbor runtime (choice, SQL-verified, and mutation/DDL modes).
-import { CHAPTERS, LEVELS } from './levels.js';
+// Release 0.5.0 — Shared SQLGames runtime supporting pluggable game packs.
+import { GAMES, getGamePack } from './games/registry.js';
 
-export { CHAPTERS, LEVELS };
+export { GAMES, getGamePack };
 
-export function getLevel(id) {
-  return LEVELS.find(level => level.id === id) || LEVELS[0];
+export function getLevel(id, gameId = 'sql-harbor') {
+  const pack = getGamePack(gameId);
+  return pack.levels.find(level => level.id === id) || pack.levels[0];
 }
 
-export function gradeLevel(levelId, choice) {
-  const level = getLevel(levelId);
+export function gradeLevel(levelId, choice, gameId = 'sql-harbor', levelOverride = null) {
+  const level = levelOverride || getLevel(levelId, gameId);
   if (level.mode !== 'choice') {
     return { accepted: false, message: 'Use Run & check SQL to grade this level.' };
   }
@@ -24,8 +25,8 @@ function serializeRow(row) {
   return JSON.stringify(row.map(value => (value === null ? null : String(value))));
 }
 
-export function gradeSqlResult(levelId, rawResult) {
-  const level = getLevel(levelId);
+export function gradeSqlResult(levelId, rawResult, gameId = 'sql-harbor', levelOverride = null) {
+  const level = levelOverride || getLevel(levelId, gameId);
   const result = level.mode === 'mutation' ? rawResult?.verifyResult : rawResult;
   if (!result || !Array.isArray(result.columns)) {
     return { accepted: false, message: 'Run your SQL first.' };
@@ -82,13 +83,13 @@ export function cancelQuery() {
   active?.stop(new Error('Query cancelled. Your query is safe.'));
 }
 
-export async function runQuery(sql, levelId = 1) {
+export async function runQuery(sql, levelId = 1, gameId = 'sql-harbor', levelOverride = null) {
   cancelQuery();
-  const level = getLevel(levelId);
+  const level = levelOverride || getLevel(levelId, gameId);
   if (typeof sql !== 'string' || !sql.trim()) throw new Error('Write a SQL query first.');
   if (new TextEncoder().encode(sql).length > 8192) throw new Error('Keep queries under 8 KiB.');
   return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('./sql-worker.js?v=4', import.meta.url));
+    const worker = new Worker(new URL('./sql-worker.js?v=5', import.meta.url));
     let timer;
     const job = {
       stop(error, result) {
@@ -121,4 +122,24 @@ export async function runQuery(sql, levelId = 1) {
       }
     };
   });
+}
+
+export async function verifyPackSolutions(pack) {
+  let checkedCount = 0;
+  for (const level of pack?.levels || []) {
+    if (typeof level.solutionSql !== 'string' || !level.solutionSql.trim()) continue;
+    checkedCount += 1;
+    try {
+      const result = await runQuery(level.solutionSql, level.id, pack.id, level);
+      if (level.mode === 'sql' || level.mode === 'mutation') {
+        const verdict = gradeSqlResult(level.id, result, pack.id, level);
+        if (!verdict.accepted) {
+          return { ok: false, levelId: level.id, message: verdict.message };
+        }
+      }
+    } catch (error) {
+      return { ok: false, levelId: level.id, message: error.message || 'Query execution failed.' };
+    }
+  }
+  return { ok: true, checkedCount };
 }

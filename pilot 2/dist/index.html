@@ -3,133 +3,194 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#122f34">
-  <meta name="description" content="Master all SQL topics in 30 levels—from SELECT to Window Functions, Transactions, Schema Design, and Indexes—in SQL Harbor.">
-  <title>SQL Harbor · 30-Level SQL Mastery</title>
-  <link rel="stylesheet" href="./style.css?v=4">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="SQLGames — interactive SQL mystery and audit games running 100% in your browser.">
+  <title>SQLGames · Learn Every SQL Topic by Playing</title>
+  <link rel="stylesheet" href="./style.css?v=6">
 </head>
-<body>
-  <a class="skip" href="#workspace">Skip to game</a>
+<body class="hub-page">
+  <a class="skip" href="#games-grid">Skip to games</a>
   <header class="mast"><div class="frame mast-inner">
-    <a class="brand" href="#top" aria-label="SQL Harbor, overview"><span class="buoy" aria-hidden="true"></span>SQL Harbor</a>
+    <a class="brand" href="./index.html"><svg class="brand-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="5" rx="6.5" ry="2.5"/><path d="M3.5 5v5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V5"/><path d="M3.5 10v5c0 1.38 2.91 2.5 6.5 2.5 1.1 0 2.13-.1 3.04-.28"/><circle cx="17" cy="16.5" r="3.2"/><path d="m19.5 19 2 2"/></svg>SQLGames</a>
     <div class="mast-meta">
-      <span class="edition" id="progress-badge">0 / 30 solved</span>
-      <span id="save-status" role="status">Guest</span>
-      <button type="button" class="help-btn" id="overview-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">i</span>Overview</button>
-      <button type="button" class="help-btn" id="help-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">?</span>How to play</button>
+      <span class="edition" id="hub-total">0 / 60 levels solved</span>
+      <button type="button" class="help-btn" id="overview-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">i</span>About</button>
     </div>
   </div></header>
 
-  <main id="top" class="frame">
-    <section class="hero compact-hero" aria-labelledby="case-title">
-      <img class="quay" src="./quay.webp" alt="A passenger ferry alongside the harbor at North Quay.">
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow light"><span class="rule"></span>30-Level SQL Curriculum</p>
-        <h1 id="case-title">SQL Harbor<span>.</span></h1>
-        <p class="premise">Master every SQL topic—from basic queries and joins to window functions, transactions, schema design, and indexes.</p>
-        <a class="hero-button" id="start" href="#workspace">Play Level 1</a>
-      </div>
+  <main class="frame">
+    <section class="hub-hero">
+      <p class="eyebrow rust"><span class="rule"></span>Interactive SQL Arcade</p>
+      <h1>Learn every SQL topic<br>by solving cases<span>.</span></h1>
+      <p class="premise hub-premise">Pick a world and solve 30 hands-on SQL challenges at your own pace. Every game covers the full SQL toolkit, running 100% in your browser.</p>
     </section>
 
-    <section id="workspace" tabindex="-1" aria-labelledby="level-heading">
-      <div class="chapter-bar" id="chapter-bar" role="navigation" aria-label="Chapters"></div>
-      <div class="level-bar" id="level-bar" role="navigation" aria-label="Levels in chapter"></div>
-
-      <div class="desk-head">
-        <div>
-          <p class="eyebrow rust" id="level-eyebrow"><span class="rule"></span>Level 1 · SELECT &amp; WHERE</p>
-          <h2 id="level-heading">The Mystery Ticket</h2>
+    <section aria-labelledby="catalog-heading">
+      <div class="hub-bar">
+        <h2 id="catalog-heading">Choose a game</h2>
+        <div class="hub-actions">
+          <button type="button" class="plain" id="download-template">Download empty template</button>
+          <button type="button" class="plain" id="download-example">Download example (SQL Harbor)</button>
+          <button type="button" class="plain" id="guide-open" aria-haspopup="dialog">Template guide</button>
+          <label class="upload-btn" for="upload-template">Upload game (.json)</label>
+          <input type="file" id="upload-template" accept=".json,application/json" hidden>
         </div>
-        <span class="time" id="level-counter">Level 1 of 10</span>
       </div>
-
-      <nav class="panel-tabs" aria-label="Game panels">
-        <button type="button" data-panel="query" aria-current="true">Query</button>
-        <button type="button" data-panel="records">Results</button>
-        <button type="button" data-panel="finding">Answer</button>
-      </nav>
-
-      <div class="desk-grid">
-        <div class="ledger">
-          <section class="query-section" data-pane="query" aria-labelledby="query-heading">
-            <h3 id="query-heading">Step 1 · Write your SQL</h3>
-            <p id="level-prompt"></p>
-            <div class="schema-bar" id="schema-bar" aria-label="Available tables"></div>
-            <div class="editor">
-              <div class="editor-label"><span id="editor-label">SQL query</span><span>SQLite · Syntax highlighted</span></div>
-              <div id="editor-host" class="editor-host" aria-label="SQL query editor"></div>
-            </div>
-            <p class="micro" id="piece-help">Click the SQL blocks below or type your own query (Ctrl/Cmd + Enter to run).</p>
-            <div id="pieces" class="pieces"></div>
-            <div class="toolbar">
-              <button class="primary" type="button" id="run"><span class="play" aria-hidden="true"></span>Run query</button>
-              <button type="button" id="cancel" hidden>Stop</button>
-              <button class="plain" type="button" id="undo">Undo</button>
-              <button class="plain" type="button" id="reset-sql">Reset</button>
-              <button class="plain" type="button" id="clear">Clear</button>
-            </div>
-            <div class="hint-row">
-              <button type="button" class="plain" id="hint">Need a hint?</button>
-              <p id="hint-text" role="status"></p>
-            </div>
-          </section>
-
-          <section class="record-section" data-pane="records" aria-labelledby="result-heading">
-            <h3 id="result-heading">Step 2 · Results</h3>
-            <p id="query-status" role="status">Click Run query to see the table.</p>
-            <div id="results" class="results"></div>
-          </section>
-        </div>
-
-        <aside class="case-file" data-pane="finding" aria-labelledby="answer-heading">
-          <p class="eyebrow rust"><span class="rule"></span>Step 3 · Answer</p>
-          <h3 id="answer-heading">Your answer</h3>
-          <p id="answer-question"></p>
-          <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-question"></div>
-          <div id="sql-check-note" class="sql-check-note" hidden></div>
-          <button class="primary full-btn" id="submit-answer" type="button">Submit answer</button>
-          <p id="finding-status" role="status"></p>
-          <div class="next-box" id="next-box" hidden>
-            <button class="primary full-btn" id="next-level" type="button">Next level →</button>
-          </div>
-          <div class="next-box" id="complete-box" hidden>
-            <p><strong>All 10 levels solved!</strong> You restored the Bell Island route to School Steps.</p>
-            <button class="plain" id="restart-all" type="button">Play again from Level 1</button>
-          </div>
-        </aside>
-      </div>
+      <p id="hub-status" class="hub-status" role="status" hidden></p>
+      <div class="game-grid" id="games-grid"></div>
     </section>
 
-    <footer><span>SQL Harbor</span><span>30-Level SQL Curriculum</span></footer>
+    <footer><span>SQLGames</span><span>Free browser SQL puzzles · No sign-up required</span></footer>
   </main>
 
-  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
-    <div class="help-head"><h3 id="help-title">How to play</h3><button type="button" class="plain" id="help-close">Close</button></div>
-    <div class="help-body">
-      <ol class="help-steps">
-        <li><strong>Write a query:</strong> Click the SQL blocks or type in the syntax-highlighted editor, then click <strong>Run query</strong> (<code>Ctrl/Cmd + Enter</code>).</li>
-        <li><strong>Levels 1–5 (Multiple Choice):</strong> Inspect the results and pick the matching answer under <strong>Step 3 · Answer</strong>.</li>
-        <li><strong>Levels 6–10 (SQL-Verified):</strong> Your SQL query’s exact columns and rows are graded! Click <strong>Run &amp; check SQL</strong> to pass.</li>
-      </ol>
-      <p class="help-tip">Stuck? Click <strong>Need a hint?</strong> for up to two step-by-step clues on every level.</p>
-    </div>
-  </dialog>
-
   <dialog class="help-dialog" id="overview-dialog" aria-labelledby="overview-title">
-    <div class="help-head"><h3 id="overview-title">Game overview</h3><button type="button" class="plain" id="overview-close">Close</button></div>
+    <div class="help-head"><h3 id="overview-title">About SQLGames</h3><button type="button" class="plain" id="overview-close">Close</button></div>
     <div class="help-body">
       <ul class="overview-list">
-        <li><strong>What is SQL Harbor?</strong>A 30-level interactive SQL curriculum across 8 chapters—from beginner queries to window functions, transactions, DDL, and query optimization.</li>
-        <li><strong>Levels 1–5 (Multiple Choice)</strong><code>SELECT &amp; WHERE</code>, <code>AND &amp; Ranges</code>, <code>ORDER BY &amp; LIMIT</code>, <code>COUNT &amp; GROUP BY</code>, and <code>INNER JOIN</code>.</li>
-        <li><strong>Levels 6–24 (SQL-Verified)</strong>Filtering/Nulls/Strings/Dates, Self/Full Joins &amp; Sets, Aggregation, Subqueries/CTEs/Recursive CTEs, and Window Functions.</li>
-        <li><strong>Levels 25–30 (Writable Sandbox)</strong><code>INSERT/UPDATE/DELETE/UPSERT</code>, Transactions (<code>BEGIN/COMMIT/ROLLBACK</code>), <code>CREATE/ALTER TABLE</code>, Views, Indexes, and <code>EXPLAIN QUERY PLAN</code>.</li>
+        <li><strong>One Template, Multiple Worlds</strong>Every game on SQLGames shares the same fast SQL engine, CodeMirror 6 editor, and 30-level curriculum across 8 chapters—so you can practice the same SQL skills in fresh datasets.</li>
+        <li><strong>All 30 SQL Topics Covered</strong><code>SELECT/WHERE</code>, <code>NULL/COALESCE</code>, <code>Strings/Dates</code>, <code>Self/Full Joins</code>, <code>EXCEPT</code>, <code>HAVING</code>, <code>Subqueries</code>, <code>Recursive CTEs</code>, <code>Window Functions</code>, <code>DML/Transactions</code>, <code>DDL/Constraints</code>, and <code>Indexes/EXPLAIN</code>.</li>
+        <li><strong>Zero Setup &amp; Private</strong>No sign-up or server needed. Progress is saved per game in your browser.</li>
       </ul>
-      <p class="help-tip">Powered by CodeMirror 6 and SQLite 3.49.1 WebAssembly—runs 100% locally in your browser with automatic device saves.</p>
+      <p class="help-tip">New games can be added as a single data pack in <code>games/</code> without duplicating engine code.</p>
     </div>
   </dialog>
 
-  <script type="module" src="./ui.js?v=4"></script>
-  <script type="module" src="./app.js?v=4"></script>
+  <dialog class="help-dialog" id="upload-dialog" aria-labelledby="upload-title">
+    <div class="help-head"><h3 id="upload-title">Customize uploaded game</h3><button type="button" class="plain" id="upload-cancel">Cancel</button></div>
+    <form class="help-body upload-form" id="upload-form">
+      <p class="upload-game-name">Game: <strong id="upload-game-title"></strong></p>
+
+      <fieldset class="upload-group">
+        <legend>Theme</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="theme-mode" value="template" checked> From template</label>
+          <label><input type="radio" name="theme-mode" value="light"> Default Light</label>
+          <label><input type="radio" name="theme-mode" value="dark"> Default Dark</label>
+          <label><input type="radio" name="theme-mode" value="custom"> Custom</label>
+        </div>
+        <div class="custom-theme-box" id="custom-theme-box" hidden>
+          <label class="dark-check"><input type="checkbox" id="custom-dark"> Dark mode</label>
+          <div class="color-grid">
+            <label>Background <input type="color" id="color-paper" value="#f5f1e7"></label>
+            <label>Accent <input type="color" id="color-sea" value="#173b3e"></label>
+            <label>Highlight <input type="color" id="color-ochre" value="#efbd73"></label>
+            <label>Error <input type="color" id="color-red" value="#a23f26"></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="upload-group">
+        <legend>Banner image</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="image-mode" value="template" checked> From template</label>
+          <label><input type="radio" name="image-mode" value="default"> Default</label>
+          <label><input type="radio" name="image-mode" value="custom"> Custom</label>
+        </div>
+        <div class="custom-image-box" id="custom-image-box" hidden>
+          <input type="url" id="custom-image-url" placeholder="Paste image URL (https://...)">
+          <span class="micro-or">or upload an image file:</span>
+          <input type="file" id="custom-image-file" accept="image/*">
+        </div>
+      </fieldset>
+
+      <button type="submit" class="primary full-btn">Add game to SQLGames</button>
+    </form>
+  </dialog>
+
+  <dialog class="help-dialog guide-dialog-wide" id="guide-dialog" aria-labelledby="guide-title">
+    <div class="help-head"><h3 id="guide-title">How to populate the template</h3><button type="button" class="plain" id="guide-close">Close</button></div>
+    <div class="help-body guide-body">
+      <section class="guide-section">
+        <h4>1. Quick Workflow</h4>
+        <ol class="help-steps">
+          <li>Click <strong>Download empty template</strong> (blank 3-mode skeleton) and <strong>Download example (SQL Harbor)</strong> (30-level reference).</li>
+          <li>Fill in the JSON manually, or paste both files with the prompt below into an LLM.</li>
+          <li>Click <strong>Upload game (.json)</strong> — SQLGames validates your JSON and any <code>solutionSql</code> queries before adding the game.</li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <h4>2. Metadata &amp; Chapters</h4>
+        <ul class="guide-list">
+          <li><strong>Identity:</strong> Unique lowercase <code>id</code> (e.g. <code>"sql-hospital"</code>; not <code>"sql-harbor"</code> or <code>"sql-vault"</code>), plus <code>title</code>, <code>tagline</code>, and <code>badge</code>.</li>
+          <li><strong>Look &amp; Feel:</strong> <code>theme</code> and <code>heroImage</code> come pre-filled with defaults (or customize them during upload).</li>
+          <li><strong>Order:</strong> Sequential <code>chapters</code> and <code>levels</code> IDs (<code>1, 2, ...</code>); every chapter needs at least 1 level.</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h4>3. Tables &amp; Level Fields (SQLite 3.49.1)</h4>
+        <ul class="guide-list">
+          <li><strong><code>tables</code>:</strong> <code>{ "name", "columns", "types", "nullable", "rows" }</code>. Column <code>0</code> is the unique <code>PRIMARY KEY</code>; set <code>nullable[i]: true</code> for any column with <code>null</code>s (or <code>[]</code> for <code>CREATE TABLE</code> levels).</li>
+          <li><strong>Level fields:</strong> See the 3 stubs in <code>sqlgames-template.json</code> (<code>setupSql</code> and auto-checked <code>solutionSql</code> are optional).</li>
+          <li><strong>UI helpers:</strong> Exact table/column names in <code>prompt</code> auto-highlight; <code>blocks</code> split into clickable clauses and columns.</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h4>4. The 3 Level Modes</h4>
+        <ul class="guide-list">
+          <li><strong><code>"choice"</code>:</strong> Read-only <code>SELECT</code> + multiple-choice <code>question</code>, <code>choices</code>, <code>answer</code>, and <code>feedback</code>.</li>
+          <li><strong><code>"sql"</code>:</strong> Read-only single query checked against <code>expectedColumns</code>, <code>expectedRows</code>, and <code>ordered</code>.</li>
+          <li><strong><code>"mutation"</code>:</strong> Writable DML/DDL (<code>"allowMutation": true</code>) checked via <code>verifySql</code> + <code>expectedColumns</code>/<code>expectedRows</code> (or <code>expectedPlanIncludes</code>).</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <div class="prompt-head">
+          <h4>5. LLM Prompt (Paste alongside your empty template and example template)</h4>
+          <button type="button" class="plain" id="copy-llm-prompt">Copy prompt</button>
+        </div>
+        <pre class="llm-prompt" id="llm-prompt-box">Fill in the attached empty sqlgames-template.json (using the attached sql-harbor-example.json as a structural reference) to create a complete, valid, playable SQLGames pack themed around: [INSERT YOUR THEME, e.g. Space Station / Hospital ER / Music Store].
+
+Requirements:
+1. Metadata &amp; Theme:
+   - Remove "_instructions" and "_themePresets" from the final JSON.
+   - Set a unique lowercase "id" using only letters, numbers, and hyphens (e.g. "sql-space-station"), NOT "sql-harbor" or "sql-vault".
+   - Fill "title", "tagline" (1 sentence), "badge" (2-3 words), "heroImage" ("./games/default-banner.svg"), "heroAlt", and "theme" ({ "dark": boolean, "sea": "#hex", "ochre": "#hex", "red": "#hex", "paper": "#hex" }) using high-contrast colors fitting the theme.
+   - Design cohesive domain tables and a connected narrative across all chapters.
+
+2. Chapters &amp; Level Ordering:
+   - Create 4 to 8 "chapters" (recommended: 8) with sequential integer IDs starting at 1 ({ "id": 1, "title": "..." }). Every chapter MUST contain at least 1 level.
+   - Create 10 to 30 progressive "levels" (recommended: 30) with contiguous integer "id" values starting at 1 (1, 2, ..., N) in exact chapter order.
+
+3. Curriculum Progression:
+   Cover these SQL topics progressively from beginner to advanced:
+   - Foundations (choice, Levels 1-5): SELECT/WHERE, AND/ranges, ORDER BY/LIMIT, COUNT/GROUP BY, INNER JOIN.
+   - Filtering, Nulls &amp; Formatting (sql): DISTINCT/COUNT(DISTINCT), IN/BETWEEN, LIKE, IS NULL/COALESCE, Strings/Dates (UPPER, ||, STRFTIME) &amp; LIMIT/OFFSET.
+   - Joins &amp; Sets (sql): LEFT JOIN + IS NULL, Self-Join, FULL OUTER JOIN, EXCEPT/UNION/INTERSECT.
+   - Aggregation (sql): HAVING, SUM/AVG/MIN/MAX, Conditional Aggregation (SUM(CASE WHEN ...)).
+   - Subqueries &amp; CTEs (sql): Scalar Subquery, EXISTS/Correlated Subquery, CASE, Recursive CTE (WITH RECURSIVE ... UNION ALL).
+   - Window Functions (sql): ROW_NUMBER() OVER (PARTITION BY ...), LAG/LEAD, Running Total (SUM(...) OVER (ORDER BY ...)).
+   - DML &amp; Transactions (mutation): INSERT &amp; UPDATE, DELETE &amp; UPSERT (ON CONFLICT(...) DO UPDATE SET), BEGIN/COMMIT/ROLLBACK.
+   - Schema &amp; Indexes (mutation): CREATE TABLE (PRIMARY KEY, NOT NULL, UNIQUE, DEFAULT, CHECK), ALTER TABLE ADD COLUMN &amp; CREATE VIEW, CREATE INDEX + EXPLAIN QUERY PLAN.
+
+4. SQLite 3.49.1 Table Rules:
+   - Use SQLite 3.49.1 syntax.
+   - Every table object must include "name", "columns", "types", "nullable", and "rows".
+   - Column 0 is ALWAYS the PRIMARY KEY (unique, non-null values in every row).
+   - Always include "types" (e.g. "TEXT", "INTEGER", "REAL") and "nullable" (boolean[] matching columns.length). Any column with null values (or that may receive NULL via DML) MUST have true in "nullable" (omitting "nullable" defaults columns 1..n to NOT NULL).
+   - Empty "tables": [] is valid for CREATE TABLE levels.
+
+5. Level Fields &amp; Mode Rules:
+   - Every level requires: id, chapter, mode, skill, title, prompt, starterSql, blocks, tables, hints (2-3 progressive hints), and success (optional: setupSql, solutionSql for upload verification).
+   - Use exact table and column names in "prompt" (so the UI highlights them), and explicitly specify required output column names/aliases and sort order whenever "ordered" is true.
+   - Include 3-8 helpful SQL snippet tokens in "blocks".
+   - "starterSql": on "choice" levels, provide an exploratory SELECT query; on "sql" and "mutation" levels, provide partial starter scaffolding (not the full winning answer) so the player writes or completes the solution.
+   - Levels 1-5 (mode: "choice"): include question, choices ([{ "value": "...", "label": "..." }]), answer (matching a choice value), and feedback (mapping wrong values to helpful hints).
+   - Read-only SQL (mode: "sql"): single SELECT/WITH query; include expectedColumns, expectedRows (exact 2D JSON array), and ordered (true with deterministic tie-breakers if order matters, false otherwise). Keep AVG() values clean (whole numbers or ROUND(..., 2)) to avoid floating-point mismatches.
+   - Write/DDL (mode: "mutation"): set "allowMutation": true, "verifySql" (a single SELECT query inspecting the final DB state), "expectedColumns", "expectedRows", and "ordered". For UPSERT, target column 0 in ON CONFLICT(&lt;pk_col&gt;) DO UPDATE SET ...
+   - Index + Query Plan level (mode: "mutation"): specify the exact index name in "prompt", set "verifySql": "EXPLAIN QUERY PLAN SELECT ...", "expectedColumns": ["id", "parent", "notused", "detail"], and "expectedPlanIncludes": "USING INDEX &lt;index_name&gt;" (omit expectedRows).
+
+6. Verification &amp; Downloadable JSON Output:
+   - Ensure strict RFC 8259 valid JSON (double quotes, no comments, no trailing commas, no truncation or "..." placeholders).
+   - Verify that every level's answer, expectedColumns, and expectedRows are 100% mathematically consistent with its seeded tables (if you have a Python/sqlite3 tool available, execute and verify every level's reference query before finalizing).
+   - At the end of your response, provide the complete JSON as a downloadable .json file named &lt;game-id&gt;.json (e.g. sql-space-station.json). If your interface cannot generate file downloads, output the complete, untruncated JSON inside a single fenced JSON code block ready to save and upload.</pre>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="module" src="./ui.js?v=7"></script>
+  <script type="module" src="./hub.js?v=7"></script>
 </body>
 </html>

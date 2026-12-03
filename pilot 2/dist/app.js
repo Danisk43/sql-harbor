@@ -1,8 +1,32 @@
-import { CHAPTERS, LEVELS, getLevel, gradeLevel, gradeSqlResult, runQuery, cancelQuery } from './runtime.js';
+import { getGamePack, getLevel, gradeLevel, gradeSqlResult, runQuery, cancelQuery } from './runtime.js';
 import { createSqlEditor } from './vendor/codemirror-sql.js';
 
 const byId = id => document.getElementById(id);
-const STORAGE_KEY = 'sql-harbor.v4';
+const params = new URLSearchParams(window.location.search);
+const pack = getGamePack(params.get('game') || 'sql-harbor');
+const STORAGE_KEY = 'sqlgames.' + pack.id + '.v1';
+
+// Apply per-game theme & metadata
+document.title = pack.title + ' · SQLGames';
+if (pack.theme) {
+  const root = document.documentElement.style;
+  const bodyStyle = document.body.style;
+  if (pack.theme.dark) document.body.dataset.theme = 'dark';
+  for (const [key, prop] of [['sea', '--sea'], ['ochre', '--ochre'], ['red', '--red'], ['paper', '--paper']]) {
+    if (pack.theme[key]) {
+      root.setProperty(prop, pack.theme[key]);
+      bodyStyle.setProperty(prop, pack.theme[key]);
+    }
+  }
+}
+byId('brand-title').textContent = pack.title;
+byId('footer-title').textContent = pack.title;
+byId('case-title').innerHTML = '';
+byId('case-title').append(document.createTextNode(pack.title), el('span', '.'));
+byId('hero-badge').innerHTML = '<span class="rule"></span>' + pack.badge + ' · ' + pack.levels.length + ' Levels';
+byId('hero-tagline').textContent = pack.tagline;
+byId('hero-img').src = pack.heroImage;
+byId('hero-img').alt = pack.heroAlt;
 
 function defaultState() {
   return {
@@ -59,7 +83,7 @@ function mobilePanel(name) {
 }
 
 function activeLevel() {
-  return getLevel(state.currentLevel);
+  return getLevel(state.currentLevel, pack.id);
 }
 
 function mountEditor(level) {
@@ -67,7 +91,7 @@ function mountEditor(level) {
   if (editor) editor.destroy();
   const schema = {};
   for (const table of level.tables) schema[table.name] = table.columns;
-  const doc = state.drafts[level.id] ?? level.starterSql;
+  const doc = state.drafts[level.id] ?? (level.starterSql || '');
   editor = createSqlEditor({
     parent: host,
     doc,
@@ -78,7 +102,7 @@ function mountEditor(level) {
 }
 
 byId('clear').onclick = () => { editor?.setValue(''); editor?.focus(); };
-byId('reset-sql').onclick = () => { editor?.setValue(activeLevel().starterSql); editor?.focus(); };
+byId('reset-sql').onclick = () => { editor?.setValue(activeLevel().starterSql || ''); editor?.focus(); };
 byId('undo').onclick = () => editor?.undo();
 
 function renderNavigation(current) {
@@ -87,11 +111,12 @@ function renderNavigation(current) {
   chapterBar.replaceChildren();
   levelBar.replaceChildren();
 
-  const totalSolved = LEVELS.filter(l => state.solved[l.id]).length;
-  byId('progress-badge').textContent = totalSolved + ' / ' + LEVELS.length + ' solved';
+  const totalSolved = pack.levels.filter(l => state.solved[l.id]).length;
+  byId('progress-badge').textContent = totalSolved + ' / ' + pack.levels.length + ' solved';
 
-  for (const ch of CHAPTERS) {
-    const chLevels = LEVELS.filter(l => l.chapter === ch.id);
+  for (const ch of pack.chapters) {
+    const chLevels = pack.levels.filter(l => l.chapter === ch.id);
+    if (!chLevels.length) continue;
     const chSolved = chLevels.filter(l => state.solved[l.id]).length;
     const btn = el('button', ch.id + '. ' + ch.title + ' (' + chSolved + '/' + chLevels.length + ')', 'chapter-pill');
     btn.type = 'button';
@@ -101,7 +126,7 @@ function renderNavigation(current) {
     chapterBar.append(btn);
   }
 
-  for (const level of LEVELS.filter(l => l.chapter === current.chapter)) {
+  for (const level of pack.levels.filter(l => l.chapter === current.chapter)) {
     const isSolved = Boolean(state.solved[level.id]);
     const prefix = isSolved ? '✓ ' : (level.mode === 'mutation' ? 'Write · ' : (level.mode === 'sql' ? 'SQL · ' : ''));
     const btn = el('button', prefix + level.id + '. ' + level.title, 'level-pill');
@@ -110,6 +135,33 @@ function renderNavigation(current) {
     if (isSolved) btn.dataset.solved = 'true';
     btn.addEventListener('click', () => switchLevel(level.id));
     levelBar.append(btn);
+  }
+}
+
+function renderPrompt(level) {
+  const target = byId('level-prompt');
+  target.replaceChildren();
+  const tableNames = new Set(level.tables.map(t => t.name));
+  const colNames = new Set(level.tables.flatMap(t => t.columns));
+  const tokens = [...tableNames, ...colNames].sort((a, b) => b.length - a.length);
+  if (!tokens.length) {
+    target.textContent = level.prompt;
+    return;
+  }
+  const escaped = tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const regex = new RegExp('\\b(' + escaped.join('|') + ')\\b', 'g');
+  let lastIndex = 0;
+  for (const match of level.prompt.matchAll(regex)) {
+    if (match.index > lastIndex) {
+      target.append(document.createTextNode(level.prompt.slice(lastIndex, match.index)));
+    }
+    const word = match[1];
+    const cls = tableNames.has(word) ? 'pill-table' : 'pill-col';
+    target.append(el('span', word, cls));
+    lastIndex = match.index + word.length;
+  }
+  if (lastIndex < level.prompt.length) {
+    target.append(document.createTextNode(level.prompt.slice(lastIndex)));
   }
 }
 
@@ -124,16 +176,58 @@ function renderSchema(level) {
   }
   for (const table of level.tables) {
     const chip = el('div', '', 'schema-chip');
-    chip.append(el('strong', table.name + ': '));
-    chip.append(el('code', table.columns.join(', ')));
+    const tblBtn = el('button', table.name, 'schema-token is-table');
+    tblBtn.type = 'button';
+    tblBtn.title = 'Insert table ' + table.name;
+    tblBtn.addEventListener('click', () => editor?.insertToken(table.name));
+    chip.append(tblBtn, document.createTextNode(':'));
+    for (const col of table.columns) {
+      const colBtn = el('button', col, 'schema-token');
+      colBtn.type = 'button';
+      colBtn.title = 'Insert column ' + col;
+      colBtn.addEventListener('click', () => editor?.insertToken(col));
+      chip.append(colBtn);
+    }
     bar.append(chip);
   }
 }
 
+let activeBlockTab = 'All';
+const CLAUSE_RE = /^(?:SELECT|FROM|WHERE|AND|OR|ORDER BY|GROUP BY|HAVING|JOIN|LEFT JOIN|RIGHT JOIN|FULL OUTER JOIN|ON|LIMIT|OFFSET|ASC|DESC|CASE|WHEN|THEN|ELSE|END|WITH|WITH RECURSIVE|UNION|UNION ALL|EXCEPT|INTERSECT|INSERT|UPDATE|DELETE|BEGIN|COMMIT|ROLLBACK|CREATE|ALTER|EXPLAIN|PRIMARY KEY|NOT NULL|UNIQUE|DEFAULT|CHECK)\b/i;
+
 function renderPieces(level) {
+  const tabsEl = byId('pieces-tabs');
   const container = byId('pieces');
+  tabsEl.replaceChildren();
   container.replaceChildren();
-  for (const token of level.blocks) {
+
+  const blocks = level.blocks || [];
+  const clauses = blocks.filter(t => CLAUSE_RE.test(t.trim()));
+  const values = blocks.filter(t => !CLAUSE_RE.test(t.trim()));
+  const categories = [
+    { name: 'All', items: blocks },
+    { name: 'Clauses', items: clauses },
+    { name: 'Columns & Values', items: values }
+  ].filter(cat => cat.name === 'All' || cat.items.length > 0);
+
+  if (!categories.some(c => c.name === activeBlockTab)) activeBlockTab = 'All';
+
+  if (categories.length > 1) {
+    for (const cat of categories) {
+      const tab = el('button', cat.name);
+      tab.type = 'button';
+      tab.role = 'tab';
+      tab.setAttribute('aria-selected', String(cat.name === activeBlockTab));
+      tab.addEventListener('click', () => {
+        activeBlockTab = cat.name;
+        renderPieces(level);
+      });
+      tabsEl.append(tab);
+    }
+  }
+
+  const visible = categories.find(c => c.name === activeBlockTab)?.items || blocks;
+  for (const token of visible) {
     const btn = el('button', token);
     btn.type = 'button';
     btn.addEventListener('click', () => editor?.insertToken(token));
@@ -141,15 +235,33 @@ function renderPieces(level) {
   }
 }
 
+function showResultBanner(message, tone) {
+  const banner = byId('result-banner');
+  if (!banner) return;
+  banner.textContent = message;
+  banner.dataset.tone = tone;
+  banner.hidden = false;
+}
+
+function hideResultBanner() {
+  const banner = byId('result-banner');
+  if (!banner) return;
+  banner.hidden = true;
+  banner.textContent = '';
+  delete banner.dataset.tone;
+}
+
 function renderHint(level) {
+  const hints = level.hints || [];
   const count = state.hints[level.id] || 0;
-  byId('hint-text').textContent = count > 0 ? (level.hints[count - 1] || '') : '';
-  byId('hint').disabled = count >= level.hints.length;
+  byId('hint-text').textContent = count > 0 ? (hints[count - 1] || '') : '';
+  byId('hint').disabled = count >= hints.length;
 }
 
 byId('hint').onclick = () => {
   const level = activeLevel();
-  const next = Math.min((state.hints[level.id] || 0) + 1, level.hints.length);
+  const hints = level.hints || [];
+  const next = Math.min((state.hints[level.id] || 0) + 1, hints.length);
   save({ hints: { ...state.hints, [level.id]: next } });
   renderHint(level);
 };
@@ -209,7 +321,7 @@ function renderAnswerPanel(level) {
     choicesEl.hidden = false;
     noteEl.hidden = true;
     const selected = state.answers[level.id] || '';
-    for (const choice of level.choices) {
+    for (const choice of (level.choices || [])) {
       const label = el('label', '', 'choice-item');
       const input = document.createElement('input');
       input.type = 'radio';
@@ -238,14 +350,15 @@ function renderAnswerPanel(level) {
     delete status.dataset.tone;
   }
 
-  const allSolved = LEVELS.every(item => state.solved[item.id]);
-  const hasNext = level.id < LEVELS.length;
+  const allSolved = pack.levels.every(item => state.solved[item.id]);
+  const levelIdx = pack.levels.findIndex(item => item.id === level.id);
+  const hasNext = levelIdx >= 0 && levelIdx < pack.levels.length - 1;
   byId('next-box').hidden = !(isSolved && hasNext);
   byId('complete-box').hidden = !(isSolved && !hasNext);
   if (isSolved && !hasNext) {
     byId('complete-box').querySelector('p').innerHTML = allSolved
-      ? '<strong>All ' + LEVELS.length + ' levels solved!</strong> You completed the full SQL Harbor curriculum.'
-      : '<strong>Level ' + LEVELS.length + ' solved!</strong> You can finish the remaining levels in the chapters above.';
+      ? '<strong>All ' + pack.levels.length + ' levels solved!</strong> You completed ' + pack.title + '.'
+      : '<strong>Level ' + level.id + ' solved!</strong> You can finish the remaining levels in the chapters above.';
   }
 }
 
@@ -257,17 +370,20 @@ function switchLevel(levelId) {
   const modeTag = level.mode === 'mutation' ? ' · Writable Sandbox' : (level.mode === 'sql' ? ' · SQL-Verified' : '');
   byId('level-eyebrow').textContent = 'Level ' + level.id + ' · ' + level.skill + modeTag;
   byId('level-heading').textContent = level.title;
-  byId('level-counter').textContent = 'Level ' + level.id + ' of ' + LEVELS.length;
-  byId('level-prompt').textContent = level.prompt;
+  byId('level-counter').textContent = 'Level ' + level.id + ' of ' + pack.levels.length;
+  renderPrompt(level);
+  byId('start').textContent = level.id === 1 ? 'Play Level 1' : 'Continue Level ' + level.id;
 
   lastResult = null;
   byId('results').replaceChildren();
+  hideResultBanner();
   byId('query-status').textContent = 'Click Run query to see the table.';
   delete byId('query-status').dataset.tone;
 
   renderNavigation(level);
   renderSchema(level);
   mountEditor(level);
+  activeBlockTab = 'All';
   renderPieces(level);
   renderHint(level);
   renderAnswerPanel(level);
@@ -278,10 +394,11 @@ async function executeCurrentQuery() {
   const sqlText = editor ? editor.getValue() : '';
   byId('run').disabled = true;
   byId('cancel').hidden = false;
+  hideResultBanner();
   byId('query-status').textContent = 'Running SQL…';
   delete byId('query-status').dataset.tone;
   try {
-    lastResult = await runQuery(sqlText, level.id);
+    lastResult = await runQuery(sqlText, level.id, pack.id);
     renderResults();
     return lastResult;
   } catch (error) {
@@ -303,38 +420,46 @@ byId('submit-answer').onclick = async () => {
   if (level.mode === 'sql' || level.mode === 'mutation') {
     const result = await executeCurrentQuery();
     if (!result) {
-      status.textContent = byId('query-status').textContent;
+      const errMsg = byId('query-status').textContent;
+      status.textContent = errMsg;
       status.dataset.tone = 'error';
+      showResultBanner(errMsg, 'error');
       return;
     }
-    const verdict = gradeSqlResult(level.id, result);
+    const verdict = gradeSqlResult(level.id, result, pack.id);
     status.textContent = verdict.message;
     if (verdict.accepted) {
       status.dataset.tone = 'ok';
+      showResultBanner(verdict.message, 'ok');
       save({ solved: { ...state.solved, [level.id]: true } });
       renderNavigation(level);
       renderAnswerPanel(level);
     } else {
       status.dataset.tone = 'error';
+      showResultBanner(verdict.message, 'error');
     }
     return;
   }
 
   const choice = state.answers[level.id] || '';
-  const verdict = gradeLevel(level.id, choice);
+  const verdict = gradeLevel(level.id, choice, pack.id);
   status.textContent = verdict.message;
   if (verdict.accepted) {
     status.dataset.tone = 'ok';
+    showResultBanner(verdict.message, 'ok');
     save({ solved: { ...state.solved, [level.id]: true } });
     renderNavigation(level);
     renderAnswerPanel(level);
   } else {
     status.dataset.tone = 'error';
+    showResultBanner(verdict.message, 'error');
   }
 };
 
 byId('next-level').onclick = () => {
-  const nextId = Math.min(state.currentLevel + 1, LEVELS.length);
+  const idx = pack.levels.findIndex(item => item.id === state.currentLevel);
+  const nextLevel = idx >= 0 ? pack.levels[idx + 1] : null;
+  const nextId = nextLevel ? nextLevel.id : state.currentLevel;
   switchLevel(nextId);
   mobilePanel('query');
 };
