@@ -420,12 +420,12 @@ export const LEVELS = [
 export const GAME_PACK = {
   id: 'sql-vault',
   title: 'SQL Vault',
-  tagline: 'Audit bank ledgers, wire transfers, and fraud flags across 30 SQL levels.',
+  tagline: 'Audit ledgers, trace wire transfers, and investigate fraud flags.',
   difficulty: 'Beginner to Advanced',
   badge: 'Banking & Audit',
-  heroImage: './games/vault.svg',
-  heroAlt: 'Illustrated bank vault and brass ledger.',
-  theme: { dark: true, sea: '#2c4a6b', ochre: '#e5b869', red: '#e06c75', paper: '#141926' },
+  heroImage: './games/vault-cover.webp',
+  heroAlt: 'An open ledger in front of a steel bank vault',
+  theme: { dark: true, sea: '#2c4a6b', ochre: '#e5b869', red: '#ffa0a8', paper: '#141926' },
   topics: ['SELECT & JOIN', 'Window Functions', 'CTEs', 'Transactions', 'Indexes'],
   chapters: CHAPTERS,
   levels: LEVELS

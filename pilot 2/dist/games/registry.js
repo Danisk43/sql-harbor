@@ -32,8 +32,12 @@ export function getAllGames() {
 
 export const GAMES = BUILTIN_GAMES;
 
+export function findGamePack(slug) {
+  return getAllGames().find(game => game.id === slug);
+}
+
 export function getGamePack(slug) {
-  return getAllGames().find(game => game.id === slug) || BUILTIN_GAMES[0];
+  return findGamePack(slug) || BUILTIN_GAMES[0];
 }
 
 function validateChapters(chapters) {

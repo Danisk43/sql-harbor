@@ -48,7 +48,7 @@ export function gradeSqlResult(levelId, rawResult, gameId = 'sql-harbor', levelO
   if (actualCols.length !== expectedCols.length || actualCols.some((col, i) => col !== expectedCols[i])) {
     return {
       accepted: false,
-      message: 'Expected columns: ' + level.expectedColumns.join(', ') + ' (got: ' + result.columns.join(', ') + ').'
+      message: 'Expected columns: ' + level.expectedColumns.join(', ') + '. Your columns: ' + result.columns.join(', ') + '. Check aliases and column order.'
     };
   }
   if (result.rows.length !== level.expectedRows.length) {
@@ -59,19 +59,22 @@ export function gradeSqlResult(levelId, rawResult, gameId = 'sql-harbor', levelO
   }
   const actualSerialized = result.rows.map(serializeRow);
   const expectedSerialized = level.expectedRows.map(serializeRow);
-  if (level.ordered) {
-    for (let i = 0; i < expectedSerialized.length; i++) {
-      if (actualSerialized[i] !== expectedSerialized[i]) {
-        return { accepted: false, message: 'Rows or row order do not match yet. Check your WHERE and ORDER BY.' };
-      }
+  const remaining = new Map();
+  for (const row of expectedSerialized) remaining.set(row, (remaining.get(row) || 0) + 1);
+  for (const [index, row] of actualSerialized.entries()) {
+    const count = remaining.get(row) || 0;
+    if (!count) {
+      return {
+        accepted: false,
+        message: 'Row ' + (index + 1) + ' contains unexpected values or appears too many times. Check filters, joins, and duplicates.'
+      };
     }
-  } else {
-    const aSorted = [...actualSerialized].sort();
-    const eSorted = [...expectedSerialized].sort();
-    for (let i = 0; i < eSorted.length; i++) {
-      if (aSorted[i] !== eSorted[i]) {
-        return { accepted: false, message: 'The returned rows do not match the expected result.' };
-      }
+    remaining.set(row, count - 1);
+  }
+  if (level.ordered) {
+    const mismatch = actualSerialized.findIndex((row, index) => row !== expectedSerialized[index]);
+    if (mismatch !== -1) {
+      return { accepted: false, message: 'The values match, but the order first differs at row ' + (mismatch + 1) + '. Check ORDER BY and how ties are sorted.' };
     }
   }
   return { accepted: true, message: level.success };

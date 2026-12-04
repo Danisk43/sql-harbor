@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#122f34">
   <meta name="description" content="Play interactive 30-level SQL mystery and audit games in your browser.">
   <title>SQLGames · Play</title>
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=10">
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to game</a>
   <header class="mast"><div class="frame mast-inner">
     <div class="brand-group">
-      <a class="brand" id="game-brand" href="#top"><svg class="brand-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="5" rx="6.5" ry="2.5"/><path d="M3.5 5v5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V5"/><path d="M3.5 10v5c0 1.38 2.91 2.5 6.5 2.5 1.1 0 2.13-.1 3.04-.28"/><circle cx="17" cy="16.5" r="3.2"/><path d="m19.5 19 2 2"/></svg><span id="brand-title">SQL Harbor</span></a>
-      <a class="back-link" href="./index.html">← All games</a>
+      <h1 class="brand" id="game-brand"><svg class="brand-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="5" rx="6.5" ry="2.5"/><path d="M3.5 5v5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V5"/><path d="M3.5 10v5c0 1.38 2.91 2.5 6.5 2.5 1.1 0 2.13-.1 3.04-.28"/><circle cx="17" cy="16.5" r="3.2"/><path d="m19.5 19 2 2"/></svg><span id="brand-title">SQLGames</span></h1>
+      <a class="back-link" href="./index.html">All games</a>
     </div>
     <div class="mast-meta">
       <span class="edition" id="progress-badge">0 / 30 solved</span>
@@ -24,107 +24,116 @@
   </div></header>
 
   <main id="top" class="frame">
-    <section class="hero compact-hero" aria-labelledby="case-title">
-      <img class="quay" id="hero-img" src="./quay.webp" alt="">
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow light" id="hero-badge"><span class="rule"></span>30-Level SQL Curriculum</p>
-        <h1 id="case-title">SQL Harbor<span>.</span></h1>
-        <p class="premise" id="hero-tagline">Master every SQL topic—from basic queries and joins to window functions, transactions, schema design, and indexes.</p>
-        <a class="hero-button" id="start" href="#workspace">Play Level 1</a>
-      </div>
-    </section>
-
     <section id="workspace" tabindex="-1" aria-labelledby="level-heading">
-      <div class="chapter-bar" id="chapter-bar" role="navigation" aria-label="Chapters"></div>
-      <div class="level-bar" id="level-bar" role="navigation" aria-label="Levels in chapter"></div>
+      <details class="curriculum">
+        <summary>Chapters</summary>
+        <div class="chapter-bar" id="chapter-bar" role="navigation" aria-label="Chapters"></div>
+      </details>
+      <div class="level-nav">
+        <span id="current-chapter">Foundations</span>
+        <div class="level-bar" id="level-bar" role="navigation" aria-label="Levels in chapter"></div>
+      </div>
 
       <div class="desk-head">
         <div>
-          <p class="eyebrow rust" id="level-eyebrow"><span class="rule"></span>Level 1</p>
-          <h2 id="level-heading">Loading…</h2>
+          <h2 id="level-heading" tabindex="-1">Loading…</h2>
+          <p class="level-skill" id="level-skill"></p>
         </div>
         <span class="time" id="level-counter">Level 1 of 30</span>
       </div>
 
       <nav class="panel-tabs" aria-label="Game panels">
-        <button type="button" data-panel="query" aria-current="true">Query</button>
-        <button type="button" data-panel="records">Results</button>
-        <button type="button" data-panel="finding">Answer</button>
+        <button type="button" data-panel="query" aria-controls="panel-query" aria-current="true">Query</button>
+        <button type="button" data-panel="records" aria-controls="panel-records">Results</button>
+        <button type="button" data-panel="finding" aria-controls="panel-finding">Answer</button>
       </nav>
 
       <div class="desk-grid">
         <div class="ledger">
-          <section class="query-section" data-pane="query" aria-labelledby="query-heading">
-            <h3 id="query-heading">Step 1 · Write your SQL</h3>
+          <section class="query-section" id="panel-query" data-pane="query" aria-labelledby="query-heading">
+            <h3 id="query-heading">Query</h3>
             <p id="level-prompt"></p>
-            <div class="schema-bar" id="schema-bar" aria-label="Available tables"></div>
+            <div id="sql-check-note" class="sql-check-note" hidden></div>
             <div class="editor">
-              <div class="editor-label"><span id="editor-label">SQL query</span><span>SQLite · Syntax highlighted</span></div>
+              <div class="editor-label"><span id="editor-label">SQL query</span><kbd>Ctrl / ⌘ + Enter</kbd></div>
               <div id="editor-host" class="editor-host" aria-label="SQL query editor"></div>
             </div>
-            <p class="micro" id="piece-help">Click the SQL blocks below or type your own query (Ctrl/Cmd + Enter to run).</p>
-            <div id="pieces-tabs" class="pieces-tabs" role="tablist" aria-label="SQL block categories"></div>
-            <div id="pieces" class="pieces"></div>
             <div class="toolbar">
-              <button class="primary" type="button" id="run"><span class="play" aria-hidden="true"></span>Run query</button>
+              <button class="primary" type="button" id="run"><span class="play" aria-hidden="true"></span><span id="run-label">Run query</span></button>
               <button type="button" id="cancel" hidden>Stop</button>
               <button class="plain" type="button" id="undo">Undo</button>
               <button class="plain" type="button" id="reset-sql">Reset</button>
               <button class="plain" type="button" id="clear">Clear</button>
             </div>
+            <div class="schema-bar" id="schema-bar" role="group" aria-label="Available tables"></div>
+            <p class="micro" id="piece-help">Select a SQL block to insert it into your query.</p>
+            <div id="pieces-tabs" class="pieces-tabs" role="group" aria-label="SQL block categories"></div>
+            <div id="pieces" class="pieces"></div>
             <div class="hint-row">
               <button type="button" class="plain" id="hint">Need a hint?</button>
               <p id="hint-text" role="status"></p>
             </div>
           </section>
 
-          <section class="record-section" data-pane="records" aria-labelledby="result-heading">
-            <h3 id="result-heading">Step 2 · Results</h3>
+          <section class="record-section" id="panel-records" data-pane="records" aria-labelledby="result-heading">
+            <h3 id="result-heading">Results</h3>
             <p id="query-status" role="status">Click Run query to see the table.</p>
             <div id="results" class="results"></div>
             <div id="result-banner" class="result-banner" role="status" hidden></div>
+            <button class="primary results-continue" id="answer-from-results" type="button" hidden>Answer the case</button>
           </section>
         </div>
 
-        <aside class="case-file" data-pane="finding" aria-labelledby="answer-heading">
-          <p class="eyebrow rust"><span class="rule"></span>Step 3 · Answer</p>
-          <h3 id="answer-heading">Your answer</h3>
+        <aside class="case-file" id="panel-finding" data-pane="finding" aria-labelledby="answer-heading">
+          <h3 id="answer-heading" tabindex="-1">Your answer</h3>
           <p id="answer-question"></p>
           <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-question"></div>
-          <div id="sql-check-note" class="sql-check-note" hidden></div>
           <button class="primary full-btn" id="submit-answer" type="button">Submit answer</button>
           <p id="finding-status" role="status"></p>
           <div class="next-box" id="next-box" hidden>
-            <button class="primary full-btn" id="next-level" type="button">Next level →</button>
+            <button class="primary full-btn" id="next-level" type="button">Next level</button>
           </div>
           <div class="next-box" id="complete-box" hidden>
-            <p><strong>All 30 levels solved!</strong></p>
-            <button class="plain" id="restart-all" type="button">Play again from Level 1</button>
+            <p id="completion-message" tabindex="-1"></p>
+            <button class="primary full-btn" id="continue-unsolved" type="button">Continue unsolved levels</button>
+            <a class="back-link" href="./index.html">Back to all games</a>
           </div>
         </aside>
       </div>
     </section>
+    <noscript><p>Enable JavaScript to load the cases and run SQL.</p></noscript>
 
-    <footer><span id="footer-title">SQL Harbor</span><span>Part of SQLGames · 30-Level SQL Curriculum</span></footer>
+    <footer><span id="footer-title">SQLGames</span><button class="plain" id="restart-all" aria-haspopup="dialog" type="button">Reset all progress</button></footer>
   </main>
+
+  <dialog class="help-dialog" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <div class="help-head"><h3 id="reset-title">Reset all progress?</h3></div>
+    <form method="dialog" class="help-body">
+      <p id="reset-description">This clears solved levels, answers, hints, and SQL drafts for this game on this device.</p>
+      <div class="creator-actions">
+        <button value="cancel" autofocus>Keep my progress</button>
+        <button class="primary" value="reset">Reset this game</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
     <div class="help-head"><h3 id="help-title">How to play</h3><button type="button" class="plain" id="help-close">Close</button></div>
     <div class="help-body">
       <ol class="help-steps">
         <li><strong>Write a query:</strong> Click the SQL blocks or type in the syntax-highlighted editor, then click <strong>Run query</strong> (<code>Ctrl/Cmd + Enter</code>).</li>
-        <li><strong>Levels 1–5 (Multiple Choice):</strong> Inspect the results and pick the matching answer under <strong>Step 3 · Answer</strong>.</li>
-        <li><strong>Levels 6–30 (SQL &amp; Sandbox):</strong> Your SQL output or final database state is graded directly. Click <strong>Run &amp; check SQL</strong> / <strong>Run &amp; verify DB</strong>.</li>
+        <li><strong>Multiple choice:</strong> Run a query, inspect the results, and pick the matching answer.</li>
+        <li><strong>Graded SQL:</strong> Use <strong>Run &amp; check SQL</strong> or <strong>Run &amp; verify DB</strong> to check your query or database changes.</li>
       </ol>
-      <p class="help-tip">Stuck? Click <strong>Need a hint?</strong> for up to two step-by-step clues on every level.</p>
+      <p class="help-tip">Stuck? Click <strong>Need a hint?</strong> for a clue when one is available.</p>
     </div>
   </dialog>
 
   <dialog class="help-dialog" id="overview-dialog" aria-labelledby="overview-title">
     <div class="help-head"><h3 id="overview-title">Game overview</h3><button type="button" class="plain" id="overview-close">Close</button></div>
     <div class="help-body">
-      <ul class="overview-list">
+      <p id="game-description"></p>
+      <ul class="overview-list" id="builtin-overview">
         <li><strong>What is SQLGames?</strong>A collection of themed interactive SQL games built on one shared browser engine. Every game covers all 30 SQL topics in a different world.</li>
         <li><strong>Levels 1–5 (Multiple Choice)</strong><code>SELECT &amp; WHERE</code>, <code>AND &amp; Ranges</code>, <code>ORDER BY &amp; LIMIT</code>, <code>COUNT &amp; GROUP BY</code>, and <code>INNER JOIN</code>.</li>
         <li><strong>Levels 6–24 (SQL-Verified)</strong>Filtering/Nulls/Strings/Dates, Self/Full Joins &amp; Sets, Aggregation, Subqueries/CTEs/Recursive CTEs, and Window Functions.</li>
@@ -135,6 +144,6 @@
   </dialog>
 
   <script type="module" src="./ui.js?v=5"></script>
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=10"></script>
 </body>
 </html>

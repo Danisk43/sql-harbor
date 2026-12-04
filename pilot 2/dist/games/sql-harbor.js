@@ -472,7 +472,7 @@ export const LEVELS = [
 export const GAME_PACK = {
   id: 'sql-harbor',
   title: 'SQL Harbor',
-  tagline: 'A ferry arrived from an unscheduled island. Master all 30 SQL topics to restore its route.',
+  tagline: 'A ferry arrived from an unscheduled island. Trace its route through the harbor records.',
   difficulty: 'Beginner to Advanced',
   badge: 'Maritime Mystery',
   heroImage: './quay.webp',

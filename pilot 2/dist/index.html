@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hub-theme">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#eff2f8">
   <meta name="description" content="SQLGames — interactive SQL mystery and audit games running 100% in your browser.">
-  <title>SQLGames · Learn Every SQL Topic by Playing</title>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <title>SQLGames | SQL puzzles</title>
+  <link rel="stylesheet" href="./style.css?v=11">
 </head>
 <body class="hub-page">
-  <a class="skip" href="#games-grid">Skip to games</a>
+  <a class="skip" href="#catalog-heading">Skip to games</a>
   <header class="mast"><div class="frame mast-inner">
     <a class="brand" href="./index.html"><svg class="brand-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="5" rx="6.5" ry="2.5"/><path d="M3.5 5v5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V5"/><path d="M3.5 10v5c0 1.38 2.91 2.5 6.5 2.5 1.1 0 2.13-.1 3.04-.28"/><circle cx="17" cy="16.5" r="3.2"/><path d="m19.5 19 2 2"/></svg>SQLGames</a>
     <div class="mast-meta">
@@ -19,28 +19,38 @@
   </div></header>
 
   <main class="frame">
-    <section class="hub-hero">
-      <p class="eyebrow rust"><span class="rule"></span>Interactive SQL Arcade</p>
-      <h1>Learn every SQL topic<br>by solving cases<span>.</span></h1>
-      <p class="premise hub-premise">Pick a world and solve 30 hands-on SQL challenges at your own pace. Every game covers the full SQL toolkit, running 100% in your browser.</p>
+    <section class="hub-hero" aria-labelledby="hub-title">
+      <h1 id="hub-title">SQL casebook</h1>
+      <p>Practice SQL one puzzle at a time. Play at your own pace or create a puzzle to share.</p>
     </section>
 
-    <section aria-labelledby="catalog-heading">
-      <div class="hub-bar">
-        <h2 id="catalog-heading">Choose a game</h2>
-        <div class="hub-actions">
-          <button type="button" class="plain" id="download-template">Download empty template</button>
-          <button type="button" class="plain" id="download-example">Download example (SQL Harbor)</button>
-          <button type="button" class="plain" id="guide-open" aria-haspopup="dialog">Template guide</button>
-          <label class="upload-btn" for="upload-template">Upload game (.json)</label>
-          <input type="file" id="upload-template" accept=".json,application/json" hidden>
+    <section class="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" tabindex="-1">Choose a game</h2>
+      <div class="game-grid" id="prebuilt-grid"></div>
+      <noscript><p>Enable JavaScript to load the games and run SQL.</p></noscript>
+    </section>
+
+    <section class="community" aria-labelledby="community-heading">
+      <div class="section-head-row">
+        <div>
+          <h2 id="community-heading">Player-created games</h2>
+          <p>Upload a game JSON file to play it. Votes are saved in this browser.</p>
         </div>
+        <button type="button" class="primary" id="upload-open">Import game (.json)</button>
+        <input type="file" id="upload-template" accept=".json,application/json" hidden>
       </div>
-      <p id="hub-status" class="hub-status" role="status" hidden></p>
-      <div class="game-grid" id="games-grid"></div>
+      <div class="hub-actions">
+        <button type="button" class="plain" id="download-template">Download empty template</button>
+        <button type="button" class="plain" id="download-example">Download example (SQL Harbor)</button>
+        <button type="button" class="plain" id="guide-open" aria-haspopup="dialog">Template guide</button>
+        <button type="button" class="plain" id="creator-open" aria-haspopup="dialog">Build a starter JSON</button>
+      </div>
+      <p id="hub-status" class="hub-status" role="status" tabindex="-1" hidden></p>
+      <button type="button" class="plain" id="undo-remove" hidden>Undo removal</button>
+      <div class="game-grid" id="community-grid"></div>
     </section>
 
-    <footer><span>SQLGames</span><span>Free browser SQL puzzles · No sign-up required</span></footer>
+    <footer><span>SQLGames</span><span>Free browser SQL puzzles. No sign-up required.</span></footer>
   </main>
 
   <dialog class="help-dialog" id="overview-dialog" aria-labelledby="overview-title">
@@ -59,6 +69,11 @@
     <div class="help-head"><h3 id="upload-title">Customize uploaded game</h3><button type="button" class="plain" id="upload-cancel">Cancel</button></div>
     <form class="help-body upload-form" id="upload-form">
       <p class="upload-game-name">Game: <strong id="upload-game-title"></strong></p>
+      <fieldset class="upload-group" id="import-conflict" hidden>
+        <legend>A game with this ID already exists</legend>
+        <label><input type="radio" name="import-mode" value="copy" checked> Import a separate copy</label>
+        <label><input type="radio" name="import-mode" value="replace"> Replace the file and keep its existing progress and vote</label>
+      </fieldset>
 
       <fieldset class="upload-group">
         <legend>Theme</legend>
@@ -87,14 +102,46 @@
           <label><input type="radio" name="image-mode" value="custom"> Custom</label>
         </div>
         <div class="custom-image-box" id="custom-image-box" hidden>
-          <input type="url" id="custom-image-url" placeholder="Paste image URL (https://...)">
-          <span class="micro-or">or upload an image file:</span>
+          <label for="custom-image-url">Banner image URL</label>
+          <input type="url" id="custom-image-url" placeholder="https://example.com/banner.webp">
+          <label for="custom-image-file">Or upload a banner image</label>
           <input type="file" id="custom-image-file" accept="image/*">
         </div>
       </fieldset>
 
+      <p class="hub-status" id="import-error" data-tone="error" role="alert" hidden></p>
       <button type="submit" class="primary full-btn">Add game to SQLGames</button>
     </form>
+  </dialog>
+
+  <dialog class="help-dialog guide-dialog-wide" id="creator-dialog" aria-labelledby="creator-title">
+    <div class="help-head"><h3 id="creator-title">Create a SQL puzzle</h3><button type="button" class="plain" id="creator-close">Close</button></div>
+    <form id="creator-form" class="help-body upload-form">
+      <label>Game title <input required name="title" maxlength="90" value="Stockroom Case"></label>
+      <label>Challenge <textarea required name="prompt" rows="2" maxlength="420">Return the item and quantity for records with a quantity under 10.</textarea></label>
+      <fieldset class="upload-group">
+        <legend>Example data in the records table</legend>
+        <div class="creator-records">
+          <label>Item 1 <input required name="item1" maxlength="80" value="Notebook"></label>
+          <label>Quantity 1 <input required name="quantity1" type="number" min="0" max="999999" value="14"></label>
+          <label>Item 2 <input required name="item2" maxlength="80" value="Pencil"></label>
+          <label>Quantity 2 <input required name="quantity2" type="number" min="0" max="999999" value="7"></label>
+          <label>Item 3 <input required name="item3" maxlength="80" value="Folder"></label>
+          <label>Quantity 3 <input required name="quantity3" type="number" min="0" max="999999" value="4"></label>
+        </div>
+      </fieldset>
+      <label>Starter query <textarea name="starter" rows="2" spellcheck="false" translate="no">SELECT item, quantity FROM records</textarea></label>
+      <label>Solution query <textarea required name="solution" rows="2" spellcheck="false" translate="no" aria-describedby="creator-solution-help">SELECT item, quantity FROM records WHERE quantity &lt; 10</textarea></label>
+      <p class="micro" id="creator-solution-help">The solution query defines the columns and rows the player must return. The table has id, item, and quantity columns.</p>
+      <label><input type="checkbox" name="ordered"> Require the same row order as the solution</label>
+      <p class="hub-status" id="creator-status" role="status" hidden></p>
+      <div class="creator-actions">
+        <button class="primary" type="submit" value="preview">Preview as player</button>
+        <button type="submit" value="save">Add to my games</button>
+        <button type="submit" value="export">Export JSON</button>
+      </div>
+    </form>
+    <iframe id="creator-preview" title="Play your puzzle preview" hidden></iframe>
   </dialog>
 
   <dialog class="help-dialog guide-dialog-wide" id="guide-dialog" aria-labelledby="guide-title">
@@ -105,7 +152,7 @@
         <ol class="help-steps">
           <li>Click <strong>Download empty template</strong> (blank 3-mode skeleton) and <strong>Download example (SQL Harbor)</strong> (30-level reference).</li>
           <li>Fill in the JSON manually, or paste both files with the prompt below into an LLM.</li>
-          <li>Click <strong>Upload game (.json)</strong> — SQLGames validates your JSON and any <code>solutionSql</code> queries before adding the game.</li>
+          <li>Click <strong>Import game</strong> — SQLGames validates your JSON and any <code>solutionSql</code> queries before adding the game.</li>
         </ol>
       </section>
 
@@ -191,6 +238,6 @@ Requirements:
   </dialog>
 
   <script type="module" src="./ui.js?v=7"></script>
-  <script type="module" src="./hub.js?v=7"></script>
+  <script type="module" src="./hub.js?v=10"></script>
 </body>
 </html>
