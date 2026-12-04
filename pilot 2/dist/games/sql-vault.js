@@ -462,7 +462,7 @@ export const GAME_PACK = {
   tagline: 'Audit ledgers, trace wire transfers, and investigate fraud flags.',
   difficulty: 'Beginner to Advanced',
   badge: 'Banking & Audit',
-  heroImage: './games/vault-cover.webp?v=2',
+  heroImage: './games/vault-cover.webp?v=3',
   heroAlt: 'A lamp-lit ledger beside a steel bank vault with a brass wheel.',
   theme: { dark: true, sea: '#2c4a6b', ochre: '#e5b869', red: '#ffa0a8', paper: '#141926' },
   topics: ['SELECT & JOIN', 'Window Functions', 'CTEs', 'Transactions', 'Indexes'],

@@ -513,7 +513,7 @@ export const GAME_PACK = {
   tagline: 'A ferry arrived from an unscheduled island. Trace its route through the harbor records.',
   difficulty: 'Beginner to Advanced',
   badge: 'Maritime Mystery',
-  heroImage: './quay.webp?v=2',
+  heroImage: './quay.webp?v=3',
   heroAlt: 'A passenger ferry approaches a misty stone quay at dawn.',
   theme: { dark: false, sea: '#173b3e', ochre: '#efbd73', red: '#a23f26', paper: '#f5f1e7' },
   topics: ['SELECT & JOIN', 'Window Functions', 'CTEs', 'Transactions', 'Indexes'],

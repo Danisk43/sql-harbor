@@ -558,7 +558,7 @@ export const GAME_PACK = {
   tagline: 'Track a missing storm report across a mountain weather network.',
   difficulty: 'Beginner to Advanced',
   badge: 'Weather & Field Logs',
-  heroImage: './games/signal-cover.webp',
+  heroImage: './games/signal-cover.webp?v=3',
   heroAlt: 'A lantern-lit weather station and instrument mast on a snowy mountain ridge',
   theme: { dark: true, sea: '#286064', ochre: '#ffd28e', red: '#ffaaa2', paper: '#0d1b21' },
   topics: ['SELECT & JOIN', 'CTEs', 'Window Functions', 'Transactions', 'Indexes'],

@@ -1,4 +1,4 @@
-import { BUILTIN_GAMES, loadCustomGames, getGamePack, validateGamePack, saveCustomGame, removeCustomGame } from './games/registry.js?v=12';
+import { BUILTIN_GAMES, loadCustomGames, getGamePack, validateGamePack, saveCustomGame, removeCustomGame } from './games/registry.js?v=13';
 import { buildGameTemplate, buildExamplePack, DEFAULT_LIGHT_THEME, DEFAULT_DARK_THEME } from './games/template.js';
 import { runQuery, verifyPackSolutions } from './runtime.js?v=12';
 import { PREVIEW_KEY, playUrl, readProgress, resumeLevel } from './progress.js?v=12';

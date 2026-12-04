@@ -1,5 +1,5 @@
 import { gradeLevel, gradeSqlResult, runQuery, cancelQuery } from './runtime.js?v=12';
-import { findGamePack, validateGamePack } from './games/registry.js?v=12';
+import { findGamePack, validateGamePack } from './games/registry.js?v=13';
 import { PREVIEW_KEY, progressKey, readProgress, resumeLevel, playUrl } from './progress.js?v=12';
 import { createSqlEditor } from './vendor/codemirror-sql.js';
 import { isCloudEnabled, fetchCommunityGameById } from './backend.js';
