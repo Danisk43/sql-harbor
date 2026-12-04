@@ -1,10 +1,20 @@
-import { BUILTIN_GAMES, loadCustomGames, getGamePack, validateGamePack, saveCustomGame, removeCustomGame } from './games/registry.js?v=10';
+import { BUILTIN_GAMES, loadCustomGames, getGamePack, validateGamePack, saveCustomGame, removeCustomGame } from './games/registry.js?v=12';
 import { buildGameTemplate, buildExamplePack, DEFAULT_LIGHT_THEME, DEFAULT_DARK_THEME } from './games/template.js';
-import { runQuery, verifyPackSolutions } from './runtime.js?v=10';
-import { PREVIEW_KEY, playUrl, readProgress, resumeLevel } from './progress.js';
+import { runQuery, verifyPackSolutions } from './runtime.js?v=12';
+import { PREVIEW_KEY, playUrl, readProgress, resumeLevel } from './progress.js?v=12';
+import {
+  isCloudEnabled, getCurrentUser, onAuthChange, signInWithOAuth, signInWithEmail,
+  signUpWithEmail, resetPassword, signOut, fetchCommunityGames, publishCommunityGame,
+  deleteCommunityGame, toggleCommunityVote
+} from './backend.js';
+
+let currentUser = null;
+let cloudGames = [];
+let cloudVotedIds = new Set();
 
 const prebuiltGrid = document.getElementById('prebuilt-grid');
-const communityGrid = document.getElementById('community-grid');
+const localGrid = document.getElementById('community-grid');
+const publishedGrid = document.getElementById('published-grid');
 const totalEl = document.getElementById('hub-total');
 const VOTES_KEY = 'sqlgames.votes.v1';
 const statusEl = document.getElementById('hub-status');
@@ -39,6 +49,9 @@ const customImageFile = document.getElementById('custom-image-file');
 let pendingPack = null;
 let removedGame = null;
 let uploadedImageFile = null;
+let gameToPublish = null;
+const publishDialog = document.getElementById('publish-dialog');
+const publishForm = document.getElementById('publish-form');
 
 function showStatus(message, tone = 'ok') {
   statusEl.textContent = message;
@@ -80,11 +93,26 @@ function voteFor(votes, id) {
   return Object.hasOwn(votes, id) ? votes[id] : { count: 0, voted: false };
 }
 
-function toggleVote(gameId) {
+async function toggleVote(game) {
+  if (game.isCloud && isCloudEnabled()) {
+    if (!currentUser) {
+      openAuthDialog('Sign in to upvote community games.');
+      return;
+    }
+    try {
+      await toggleCommunityVote(game.id, currentUser.id, cloudVotedIds.has(game.id));
+      await refreshCloudAndRender();
+      cardFor(game.id, true)?.querySelector('.upvote-btn')?.focus();
+    } catch (err) {
+      showStatus(err.message || 'Could not update your vote.', 'error');
+    }
+    return;
+  }
+
   const votes = readVotes();
-  const entry = voteFor(votes, gameId);
+  const entry = voteFor(votes, game.id);
   const nextVoted = !entry.voted;
-  votes[gameId] = {
+  votes[game.id] = {
     count: Math.max(0, entry.count + (nextVoted ? 1 : -1)),
     voted: nextVoted
   };
@@ -95,11 +123,12 @@ function toggleVote(gameId) {
     return;
   }
   renderGrid();
-  cardFor(gameId)?.querySelector('.upvote-btn').focus();
+  cardFor(game.id)?.querySelector('.upvote-btn')?.focus();
 }
 
-function cardFor(id) {
-  return [...communityGrid.children].find(card => card.dataset.game === id);
+function cardFor(id, published = false) {
+  const grid = published ? publishedGrid : localGrid;
+  return [...grid.children].find(card => card.dataset.game === id);
 }
 
 undoRemove.addEventListener('click', () => {
@@ -137,41 +166,63 @@ function buildGameCard(game, votes) {
 
   if (game.isCustom) {
     const actions = el('div', '', 'card-meta-actions');
-    const voteState = voteFor(votes, game.id);
+    const voteState = game.isCloud
+      ? { count: game.voteCount || 0, voted: cloudVotedIds.has(game.id) }
+      : voteFor(votes, game.id);
     const upvoteBtn = el('button', '▲ ' + voteState.count, 'upvote-btn');
     upvoteBtn.type = 'button';
     upvoteBtn.setAttribute('aria-pressed', String(voteState.voted));
     upvoteBtn.setAttribute('aria-label', 'Upvote ' + game.title + ' (' + voteState.count + ' votes)');
-    upvoteBtn.addEventListener('click', () => toggleVote(game.id));
+    upvoteBtn.addEventListener('click', () => toggleVote(game));
 
-    const del = el('button', 'Remove', 'plain card-remove');
-    del.type = 'button';
-    del.setAttribute('aria-label', 'Remove ' + game.title);
-    del.addEventListener('click', () => {
-      try {
-        removeCustomGame(game.id);
-        removedGame = game;
-        undoRemove.hidden = false;
-        renderGrid();
-        showStatus('Removed “' + game.title + '”.');
-        undoRemove.focus();
-      } catch {
-        showStatus('Your browser could not remove this game. Try again.', 'error');
-      }
-    });
+    if (!game.isCloud && isCloudEnabled()) {
+      const publish = el('button', 'Publish to community', 'plain');
+      publish.type = 'button';
+      publish.setAttribute('aria-haspopup', 'dialog');
+      publish.addEventListener('click', () => openPublishDialog(game));
+      actions.append(publish);
+    }
+
+    const canDelete = !game.isCloud || (currentUser && game.ownerId === currentUser.id);
     const exportButton = el('button', 'Export', 'plain');
     exportButton.type = 'button';
     exportButton.setAttribute('aria-label', 'Export ' + game.title);
     exportButton.addEventListener('click', () => {
-      const { isCustom, ...exportPack } = game;
+      const { isCustom, isCloud, ownerId, authorName, voteCount, ...exportPack } = game;
       downloadJson(game.id + '.json', exportPack);
     });
-    actions.append(upvoteBtn, exportButton, del);
+    actions.append(upvoteBtn, exportButton);
+
+    if (canDelete) {
+      const del = el('button', game.isCloud ? 'Unpublish' : 'Remove', 'plain card-remove');
+      del.type = 'button';
+      del.setAttribute('aria-label', (game.isCloud ? 'Unpublish ' : 'Remove ') + game.title);
+      del.addEventListener('click', async () => {
+        try {
+          if (game.isCloud && isCloudEnabled()) {
+            await deleteCommunityGame(game.id);
+            await refreshCloudAndRender();
+            showStatus('Unpublished “' + game.title + '”. Local copies are still available.');
+            return;
+          }
+          removeCustomGame(game.id);
+          removedGame = game;
+          undoRemove.hidden = false;
+          renderGrid();
+          showStatus('Removed “' + game.title + '”.');
+          undoRemove.focus();
+        } catch {
+          showStatus('Could not remove this game. Try again.', 'error');
+        }
+      });
+      actions.append(del);
+    }
     titleRow.append(actions);
   }
 
   const tagline = el('p', game.tagline || '', 'game-tagline');
   const genre = el('p', game.badge || 'SQL game', 'game-genre');
+  const author = game.isCloud && game.authorName ? el('p', 'By ' + game.authorName, 'micro') : null;
   const pct = Math.round((solvedCount / game.levels.length) * 100);
   const progWrap = el('div', '', 'progress-wrap');
   const progLabel = el('div', '', 'progress-label');
@@ -189,46 +240,39 @@ function buildGameCard(game, votes) {
 
   const actions = el('div', '', 'game-card-footer');
   actions.append(cta, progWrap);
-  body.append(titleRow, genre, tagline, actions);
+  body.append(titleRow, genre);
+  if (author) body.append(author);
+  body.append(tagline, actions);
   card.append(media, body);
   return { card, solvedCount, totalCount: game.levels.length };
 }
 
 function renderGrid() {
-  const prebuilt = BUILTIN_GAMES;
   const votes = readVotes();
-  const custom = loadCustomGames().sort((a, b) => {
-    const va = voteFor(votes, a.id).count;
-    const vb = voteFor(votes, b.id).count;
-    return vb - va || a.title.localeCompare(b.title);
-  });
+  const local = loadCustomGames().sort((a, b) =>
+    voteFor(votes, b.id).count - voteFor(votes, a.id).count || a.title.localeCompare(b.title));
+  const published = cloudGames.slice().sort((a, b) =>
+    (b.voteCount || 0) - (a.voteCount || 0) || a.title.localeCompare(b.title));
+  const counts = new Map();
 
-  prebuiltGrid.replaceChildren();
-  communityGrid.replaceChildren();
-
-  let totalSolved = 0;
-  let totalLevels = 0;
-
-  for (const game of prebuilt) {
-    const { card, solvedCount, totalCount } = buildGameCard(game, votes);
-    totalSolved += solvedCount;
-    totalLevels += totalCount;
-    prebuiltGrid.append(card);
-  }
-
-  if (!custom.length) {
-    const empty = el('p', 'No imported games yet.', 'empty-community');
-    communityGrid.append(empty);
-  } else {
-    for (const game of custom) {
+  for (const [grid, games, empty] of [
+    [prebuiltGrid, BUILTIN_GAMES, ''],
+    [localGrid, local, 'No games imported in this browser yet.'],
+    [publishedGrid, published, 'No published games yet.']
+  ]) {
+    grid.replaceChildren();
+    if (!games.length && empty) grid.append(el('p', empty, 'empty-community'));
+    for (const game of games) {
       const { card, solvedCount, totalCount } = buildGameCard(game, votes);
-      totalSolved += solvedCount;
-      totalLevels += totalCount;
-      communityGrid.append(card);
+      grid.append(card);
+      if (!counts.has(game.id)) counts.set(game.id, { solvedCount, totalCount });
     }
   }
-
-  totalEl.textContent = totalSolved + ' / ' + totalLevels + ' levels solved';
+  const totals = [...counts.values()].reduce((sum, game) => ({
+    solved: sum.solved + game.solvedCount,
+    levels: sum.levels + game.totalCount
+  }), { solved: 0, levels: 0 });
+  totalEl.textContent = totals.solved + ' / ' + totals.levels + ' levels solved';
 }
 
 function downloadJson(filename, data) {
@@ -300,7 +344,7 @@ function readDataUrl(file) {
 }
 
 function uniqueGameId(base) {
-  const used = new Set([...BUILTIN_GAMES, ...loadCustomGames()].map(game => game.id));
+  const used = new Set([...BUILTIN_GAMES, ...loadCustomGames(), ...cloudGames].map(game => game.id));
   let id = base;
   for (let i = 2; used.has(id); i++) id = base + '-' + i;
   return id;
@@ -352,12 +396,12 @@ uploadForm.addEventListener('submit', async event => {
     let saved;
     try {
       saved = saveCustomGame({ ...pack, id, title, theme: chosenTheme, heroImage: chosenImage });
-    } catch {
-      throw new Error('Your browser could not save this game. Free up storage or choose a smaller image.');
+    } catch (saveErr) {
+      throw new Error(saveErr?.message || 'Your browser could not save this game. Free up storage or choose a smaller image.');
     }
     uploadDialog.close();
     renderGrid();
-    showStatus((existing && !wantsCopy ? 'Replaced ' : 'Added ') + '“' + saved.title + '”.');
+    showStatus((existing && !wantsCopy ? 'Replaced the local copy of ' : 'Saved to this browser: ') + '“' + saved.title + '”.');
     cardFor(saved.id)?.querySelector('.game-cta').focus();
   } catch (issue) {
     if (pendingPack !== pack) return;
@@ -383,10 +427,10 @@ uploadInput?.addEventListener('change', async event => {
       return;
     }
     if (parsed.levels.some(l => typeof l.solutionSql === 'string' && l.solutionSql.trim())) {
-      showStatus('Verifying level solutionSql queries…', 'ok');
+      showStatus('Checking the puzzles’ solution queries…');
       const check = await verifyPackSolutions(parsed);
       if (!check.ok) {
-        showStatus('Invalid solutionSql on Level ' + check.levelId + ': ' + check.message, 'error');
+        showStatus('Solution query for Level ' + check.levelId + ': ' + check.message, 'error');
         return;
       }
       statusEl.hidden = true;
@@ -470,11 +514,12 @@ creatorForm.addEventListener('submit', async event => {
       downloadJson(pack.id + '.json', pack);
       creatorStatus.textContent = 'Exported JSON. Another player can import this file into SQLGames.';
     } else if (action === 'save') {
-      try { saveCustomGame(pack); }
-      catch { throw new Error('Your browser could not save this game. Export it as JSON to keep a copy.'); }
+      try {
+        saveCustomGame(pack);
+      } catch (err) { throw new Error(err?.message || 'Your browser could not save this game. Export it as JSON to keep a copy.'); }
       creatorDialog.close();
       renderGrid();
-      showStatus('Added “' + pack.title + '”.');
+      showStatus('Saved to this browser: “' + pack.title + '”.');
       cardFor(pack.id)?.querySelector('.game-cta').focus();
     } else {
       try { sessionStorage.setItem(PREVIEW_KEY, JSON.stringify(pack)); }
@@ -497,4 +542,199 @@ renderGrid();
 if (new URLSearchParams(location.search).has('unavailable')) {
   showStatus('That game is unavailable in this browser. Choose another game or import its JSON file.', 'error');
   statusEl.focus();
+}
+
+// --- Supabase Auth & Community Sync ---
+const authOpen = document.getElementById('auth-open');
+const authDialog = document.getElementById('auth-dialog');
+const authClose = document.getElementById('auth-close');
+const authTabSignin = document.getElementById('auth-tab-signin');
+const authTabSignup = document.getElementById('auth-tab-signup');
+const authNameWrap = document.getElementById('auth-name-wrap');
+const authName = document.getElementById('auth-name');
+const authEmail = document.getElementById('auth-email');
+const authPassword = document.getElementById('auth-password');
+const authSubmit = document.getElementById('auth-submit');
+const authReset = document.getElementById('auth-reset');
+const authStatus = document.getElementById('auth-status');
+const authForm = document.getElementById('auth-form');
+let authMode = 'signin';
+
+function setAuthStatus(msg, tone = 'ok') {
+  authStatus.textContent = msg;
+  authStatus.dataset.tone = tone;
+  authStatus.hidden = false;
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isSignup = mode === 'signup';
+  authTabSignin.setAttribute('aria-selected', String(!isSignup));
+  authTabSignup.setAttribute('aria-selected', String(isSignup));
+  authNameWrap.hidden = !isSignup;
+  authSubmit.textContent = isSignup ? 'Create account' : 'Sign in';
+  authReset.hidden = isSignup;
+  authPassword.autocomplete = isSignup ? 'new-password' : 'current-password';
+  authStatus.hidden = true;
+}
+
+function openAuthDialog(message = '') {
+  setAuthMode('signin');
+  if (message) setAuthStatus(message, '');
+  authDialog.showModal();
+}
+
+function openPublishDialog(game) {
+  if (!currentUser) {
+    openAuthDialog('Sign in to publish this game. Your local copy is saved.');
+    return;
+  }
+  const published = cloudGames.find(item => item.id === game.id);
+  if (published && published.ownerId !== currentUser.id) {
+    showStatus('Another creator has already published a game with this ID. Import a separate copy before publishing.', 'error');
+    return;
+  }
+  gameToPublish = game;
+  const author = currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || 'Creator';
+  document.getElementById('publish-title').textContent = published ? 'Publish an update?' : 'Publish to community?';
+  document.getElementById('publish-description').textContent =
+    'Anyone can play “' + game.title + '” and see the author name “' + author + '”. Your local copy stays in this browser.';
+  document.getElementById('publish-status').hidden = true;
+  publishDialog.showModal();
+}
+
+document.getElementById('publish-close').addEventListener('click', () => publishDialog.close());
+publishForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!gameToPublish || !currentUser) return;
+  const game = gameToPublish;
+  const button = publishForm.querySelector('[type="submit"]');
+  if (button.disabled) return;
+  document.getElementById('publish-close').disabled = true;
+  const status = document.getElementById('publish-status');
+  status.hidden = false;
+  status.dataset.tone = '';
+  status.textContent = 'Publishing…';
+  button.disabled = true;
+  try {
+    await publishCommunityGame(game, currentUser);
+    publishDialog.close();
+    await refreshCloudAndRender();
+    showStatus('Published to community: “' + game.title + '”.');
+    (cardFor(game.id, true)?.querySelector('.game-cta') || statusEl).focus();
+  } catch {
+    status.dataset.tone = 'error';
+    status.textContent = 'Publishing failed. Your local copy is still saved. Try again.';
+  } finally {
+    button.disabled = false;
+    document.getElementById('publish-close').disabled = false;
+  }
+});
+publishDialog.addEventListener('cancel', event => {
+  if (publishForm.querySelector('[type="submit"]').disabled) event.preventDefault();
+});
+
+authOpen.hidden = !isCloudEnabled();
+document.getElementById('published-section').hidden = !isCloudEnabled();
+document.getElementById('community-offline').hidden = isCloudEnabled();
+
+function updateAuthButton() {
+  if (!authOpen) return;
+  if (currentUser) {
+    const label = currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || 'Account';
+    authOpen.textContent = 'Sign out (' + label + ')';
+  } else {
+    authOpen.textContent = 'Sign in';
+  }
+}
+
+async function refreshCloudAndRender() {
+  if (!isCloudEnabled()) {
+    renderGrid();
+    return;
+  }
+  try {
+    const res = await fetchCommunityGames(currentUser?.id || null);
+    cloudGames = res.games;
+    cloudVotedIds = res.votedIds;
+  } catch {
+    // Keep last known list if offline
+  }
+  renderGrid();
+}
+
+authOpen?.addEventListener('click', async () => {
+  if (currentUser) {
+    await signOut();
+    currentUser = null;
+    cloudVotedIds = new Set();
+    updateAuthButton();
+    await refreshCloudAndRender();
+    showStatus('Signed out.');
+  } else {
+    openAuthDialog();
+  }
+});
+
+authClose?.addEventListener('click', () => authDialog.close());
+authDialog?.addEventListener('click', e => { if (e.target === authDialog) authDialog.close(); });
+authTabSignin?.addEventListener('click', () => setAuthMode('signin'));
+authTabSignup?.addEventListener('click', () => setAuthMode('signup'));
+
+document.getElementById('oauth-google')?.addEventListener('click', async () => {
+  try { await signInWithOAuth('google'); }
+  catch (err) { setAuthStatus(err.message, 'error'); }
+});
+
+document.getElementById('oauth-github')?.addEventListener('click', async () => {
+  try { await signInWithOAuth('github'); }
+  catch (err) { setAuthStatus(err.message, 'error'); }
+});
+
+authReset?.addEventListener('click', async () => {
+  const email = authEmail.value.trim();
+  if (!email) { setAuthStatus('Enter your email above first.', 'error'); return; }
+  try {
+    await resetPassword(email);
+    setAuthStatus('Password reset email sent! Check your inbox.', 'ok');
+  } catch (err) {
+    setAuthStatus(err.message, 'error');
+  }
+});
+
+authForm?.addEventListener('submit', async e => {
+  e.preventDefault();
+  authSubmit.disabled = true;
+  try {
+    if (authMode === 'signup') {
+      const data = await signUpWithEmail(authEmail.value.trim(), authPassword.value, authName.value.trim());
+      if (data?.session) {
+        authDialog.close();
+        showStatus('Account created and signed in!');
+      } else {
+        setAuthStatus('Check your email to confirm your account, then sign in.', 'ok');
+      }
+    } else {
+      await signInWithEmail(authEmail.value.trim(), authPassword.value);
+      authDialog.close();
+      showStatus('Signed in!');
+    }
+  } catch (err) {
+    setAuthStatus(err.message, 'error');
+  } finally {
+    authSubmit.disabled = false;
+  }
+});
+
+if (isCloudEnabled()) {
+  getCurrentUser().then(async user => {
+    currentUser = user;
+    updateAuthButton();
+    await refreshCloudAndRender();
+  });
+  onAuthChange(async user => {
+    currentUser = user;
+    updateAuthButton();
+    await refreshCloudAndRender();
+  });
 }

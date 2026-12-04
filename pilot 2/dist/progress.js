@@ -26,5 +26,6 @@ export function resumeLevel(game, progress) {
 export function playUrl(game, level) {
   const params = new URLSearchParams({ game: game.id });
   if (level) params.set('level', String(level));
+  if (game.isCloud) params.set('source', 'community');
   return './play.html?' + params;
 }

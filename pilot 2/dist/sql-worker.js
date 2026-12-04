@@ -33,8 +33,61 @@ function readStatement(statement) {
   return { columns, rows, truncated };
 }
 
+function comparableSql(sql) {
+  return sql.replace(/--[^\n]*|\/\*[\s\S]*?\*\/|'(?:''|[^'])*'|"(?:""|[^"])*"|`(?:``|[^`])*`|\[[^\]]*\]/g, ' ').trim();
+}
+
+function transactionAction(sql) {
+  if (/^BEGIN\b/i.test(sql)) return 'begin';
+  if (/^(?:COMMIT|END)\b/i.test(sql)) return 'commit';
+  if (/^ROLLBACK(?:\s+TRANSACTION)?\s*;?\s*$/i.test(sql)) return 'rollback';
+  return null;
+}
+
+function queryRows(db, sql) {
+  return db.exec(sql)[0]?.values || [];
+}
+
+function sameRows(actual, expected) {
+  const sortRows = rows => rows.map(row => JSON.stringify(row)).sort();
+  return JSON.stringify(sortRows(actual)) === JSON.stringify(sortRows(expected));
+}
+
+function checkProbe(db, probe) {
+  db.run('SAVEPOINT lesson_check');
+  try {
+    let error = '';
+    try { db.run(probe.sql); }
+    catch (issue) { error = issue.message; }
+    if (probe.constraint) return error.startsWith(probe.constraint + ' constraint failed');
+    return !error && sameRows(queryRows(db, probe.readSql), probe.rows);
+  } finally {
+    db.run('ROLLBACK TO lesson_check; RELEASE lesson_check');
+  }
+}
+
+function checkMutation(db, checks, evidence) {
+  for (const check of checks.rows || []) {
+    if (!sameRows(queryRows(db, check.sql), check.expected)) return check.message;
+  }
+  if (checks.upsert && !evidence.upsert) return 'Use INSERT … ON CONFLICT … DO UPDATE to change the requested record.';
+  if (checks.plan && !evidence.plan) return 'Run EXPLAIN QUERY PLAN on the requested lookup and check that it uses your index.';
+  if (checks.transactions) {
+    const steps = checks.transactions.steps;
+    for (const [index, step] of steps.entries()) {
+      const actual = evidence.transactions[index];
+      if (actual?.action !== step.action || !sameRows(actual.rows, step.before)) return step.message;
+    }
+    if (evidence.transactions.length !== steps.length) return 'Use the two transactions described in the task.';
+  }
+  for (const probe of checks.probes || []) {
+    if (!checkProbe(db, probe)) return probe.message;
+  }
+  return '';
+}
+
 function execute(SQL, payload) {
-  const { sql, tables, setupSql, allowMutation, verifySql } = payload;
+  const { sql, tables, setupSql, allowMutation, verifySql, mutationChecks } = payload;
   const db = new SQL.Database();
   try {
     db.run('PRAGMA foreign_keys = ON');
@@ -45,22 +98,40 @@ function execute(SQL, payload) {
       const iterator = db.iterateStatements(sql);
       let count = 0;
       let lastOutput = null;
+      const evidence = { transactions: [], upsert: false, plan: false };
       for (const statement of iterator) {
         count += 1;
+        const source = mutationChecks ? comparableSql(statement.getSQL()) : '';
+        if (mutationChecks?.transactions) {
+          const action = transactionAction(source);
+          if (action) evidence.transactions.push({ action, rows: queryRows(db, mutationChecks.transactions.sql) });
+        }
+        const upsert = mutationChecks?.upsert;
+        const canApplyUpsert = upsert &&
+          /\bINSERT\b[\s\S]*\bON\s+CONFLICT\b[\s\S]*\bDO\s+UPDATE\b/i.test(source) &&
+          sameRows(queryRows(db, upsert.sql), upsert.before);
         const cols = statement.getColumnNames();
         if (cols.length) lastOutput = readStatement(statement);
         else while (statement.step()) { /* execute DML/DDL */ }
+        if (canApplyUpsert && sameRows(queryRows(db, upsert.sql), upsert.after)) evidence.upsert = true;
+        if (mutationChecks?.plan && /^EXPLAIN\s+QUERY\s+PLAN\b/i.test(source)) {
+          evidence.plan ||= lastOutput.rows.some(row => {
+            const index = /\bUSING (?:COVERING )?INDEX ([^\s(]+)/i.exec(String(row[row.length - 1]))?.[1];
+            return index?.toLowerCase() === mutationChecks.plan.toLowerCase();
+          });
+        }
       }
       if (count === 0) throw new Error('Write a SQL statement first.');
 
+      const checkError = mutationChecks ? checkMutation(db, mutationChecks, evidence) : '';
       let verifyResult = null;
-      if (verifySql) {
+      if (verifySql && !checkError) {
         const vIter = db.iterateStatements(verifySql);
         const first = vIter.next();
         if (!first.done) verifyResult = readStatement(first.value);
       }
-      const display = lastOutput || verifyResult || { columns: ['status'], rows: [['OK']], truncated: false };
-      return { ...display, verifyResult };
+      const display = lastOutput || verifyResult || { columns: [], rows: [], truncated: false };
+      return { ...display, verifyResult, checkError };
     }
 
     db.run('PRAGMA query_only = ON');

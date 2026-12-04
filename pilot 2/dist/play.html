@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122f34">
-  <meta name="description" content="Play interactive 30-level SQL mystery and audit games in your browser.">
+  <meta name="description" content="Play interactive SQL puzzles in your browser.">
   <title>SQLGames · Play</title>
-  <link rel="stylesheet" href="./style.css?v=10">
+  <link rel="stylesheet" href="./style.css?v=15">
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to game</a>
@@ -21,7 +21,9 @@
       <button type="button" class="help-btn" id="overview-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">i</span>Overview</button>
       <button type="button" class="help-btn" id="help-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">?</span>How to play</button>
     </div>
-  </div></header>
+  </div>
+    <img class="frame game-art" id="game-art" width="1184" height="268" alt="" hidden>
+  </header>
 
   <main id="top" class="frame">
     <section id="workspace" tabindex="-1" aria-labelledby="level-heading">
@@ -35,11 +37,13 @@
       </div>
 
       <div class="desk-head">
-        <div>
+        <div class="case-heading">
           <h2 id="level-heading" tabindex="-1">Loading…</h2>
-          <p class="level-skill" id="level-skill"></p>
+          <div class="case-meta">
+            <span class="time" id="level-counter"></span>
+            <span class="level-skill" id="level-skill"></span>
+          </div>
         </div>
-        <span class="time" id="level-counter">Level 1 of 30</span>
       </div>
 
       <nav class="panel-tabs" aria-label="Game panels">
@@ -53,6 +57,7 @@
           <section class="query-section" id="panel-query" data-pane="query" aria-labelledby="query-heading">
             <h3 id="query-heading">Query</h3>
             <p id="level-prompt"></p>
+            <p class="micro" id="practice-note" hidden>Each run starts with the original practice database.</p>
             <div id="sql-check-note" class="sql-check-note" hidden></div>
             <div class="editor">
               <div class="editor-label"><span id="editor-label">SQL query</span><kbd>Ctrl / ⌘ + Enter</kbd></div>
@@ -77,7 +82,7 @@
 
           <section class="record-section" id="panel-records" data-pane="records" aria-labelledby="result-heading">
             <h3 id="result-heading">Results</h3>
-            <p id="query-status" role="status">Click Run query to see the table.</p>
+            <p id="query-status" role="status">Run a query to see the results.</p>
             <div id="results" class="results"></div>
             <div id="result-banner" class="result-banner" role="status" hidden></div>
             <button class="primary results-continue" id="answer-from-results" type="button" hidden>Answer the case</button>
@@ -121,11 +126,11 @@
     <div class="help-head"><h3 id="help-title">How to play</h3><button type="button" class="plain" id="help-close">Close</button></div>
     <div class="help-body">
       <ol class="help-steps">
-        <li><strong>Write a query:</strong> Click the SQL blocks or type in the syntax-highlighted editor, then click <strong>Run query</strong> (<code>Ctrl/Cmd + Enter</code>).</li>
-        <li><strong>Multiple choice:</strong> Run a query, inspect the results, and pick the matching answer.</li>
-        <li><strong>Graded SQL:</strong> Use <strong>Run &amp; check SQL</strong> or <strong>Run &amp; verify DB</strong> to check your query or database changes.</li>
+        <li>Type a query or select SQL blocks to add them to the editor.</li>
+        <li>For multiple choice, run your query, read the results, and submit an answer.</li>
+        <li>For other puzzles, use <strong>Run &amp; check</strong> to check your result or your changes to the practice database.</li>
       </ol>
-      <p class="help-tip">Stuck? Click <strong>Need a hint?</strong> for a clue when one is available.</p>
+      <p class="help-tip">Stuck? Choose <strong>Need a hint?</strong> for a clue.</p>
     </div>
   </dialog>
 
@@ -134,16 +139,15 @@
     <div class="help-body">
       <p id="game-description"></p>
       <ul class="overview-list" id="builtin-overview">
-        <li><strong>What is SQLGames?</strong>A collection of themed interactive SQL games built on one shared browser engine. Every game covers all 30 SQL topics in a different world.</li>
-        <li><strong>Levels 1–5 (Multiple Choice)</strong><code>SELECT &amp; WHERE</code>, <code>AND &amp; Ranges</code>, <code>ORDER BY &amp; LIMIT</code>, <code>COUNT &amp; GROUP BY</code>, and <code>INNER JOIN</code>.</li>
-        <li><strong>Levels 6–24 (SQL-Verified)</strong>Filtering/Nulls/Strings/Dates, Self/Full Joins &amp; Sets, Aggregation, Subqueries/CTEs/Recursive CTEs, and Window Functions.</li>
-        <li><strong>Levels 25–30 (Writable Sandbox)</strong><code>INSERT/UPDATE/DELETE/UPSERT</code>, Transactions (<code>BEGIN/COMMIT/ROLLBACK</code>), <code>CREATE/ALTER TABLE</code>, Views, Indexes, and <code>EXPLAIN QUERY PLAN</code>.</li>
+        <li><strong>Levels 1–5</strong>Run queries and answer questions about the results.</li>
+        <li><strong>Levels 6–24</strong>Write queries that return the requested rows and columns.</li>
+        <li><strong>Levels 25–30</strong>Change data or build tables, views, and indexes in a practice database.</li>
       </ul>
-      <p class="help-tip">Powered by CodeMirror 6 and SQLite 3.49.1 WebAssembly—runs 100% locally in your browser with automatic per-game saves.</p>
+      <p class="help-tip">Queries run in your browser. Your progress is saved on this device.</p>
     </div>
   </dialog>
 
   <script type="module" src="./ui.js?v=5"></script>
-  <script type="module" src="./app.js?v=10"></script>
+  <script type="module" src="./app.js?v=13"></script>
 </body>
 </html>

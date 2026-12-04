@@ -1,13 +1,15 @@
-import { gradeLevel, gradeSqlResult, runQuery, cancelQuery } from './runtime.js?v=10';
-import { findGamePack, validateGamePack } from './games/registry.js?v=10';
-import { PREVIEW_KEY, progressKey, readProgress, resumeLevel, playUrl } from './progress.js';
+import { gradeLevel, gradeSqlResult, runQuery, cancelQuery } from './runtime.js?v=12';
+import { findGamePack, validateGamePack } from './games/registry.js?v=12';
+import { PREVIEW_KEY, progressKey, readProgress, resumeLevel, playUrl } from './progress.js?v=12';
 import { createSqlEditor } from './vendor/codemirror-sql.js';
+import { isCloudEnabled, fetchCommunityGameById } from './backend.js';
 
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(window.location.search);
 const preview = params.get('preview') === '1';
 const gameId = params.get('game') || 'sql-harbor';
-const pack = preview ? readPreview() : findGamePack(gameId);
+const published = params.get('source') === 'community';
+let pack = preview ? readPreview() : published ? null : findGamePack(gameId);
 
 function readPreview() {
   try {
@@ -18,15 +20,22 @@ function readPreview() {
   }
 }
 
-if (!pack) {
-  window.location.replace('./index.html?unavailable=' + encodeURIComponent(gameId));
-} else {
-  initializeGame();
+async function boot() {
+  if (!pack && !preview && isCloudEnabled()) {
+    try { pack = await fetchCommunityGameById(gameId); } catch { /* ignore */ }
+  }
+  if (!pack) {
+    window.location.replace('./index.html?unavailable=' + encodeURIComponent(gameId));
+  } else {
+    initializeGame();
+  }
 }
+boot();
 
 function initializeGame() {
   // Apply per-game theme & metadata
   document.title = pack.title + ' · SQLGames';
+  document.body.dataset.game = pack.id;
   if (pack.theme) {
     const root = document.documentElement.style;
     const bodyStyle = document.body.style;
@@ -42,6 +51,13 @@ function initializeGame() {
   byId('footer-title').textContent = pack.title;
   byId('game-description').textContent = pack.tagline;
   byId('builtin-overview').hidden = preview || pack.isCustom;
+  if (pack.heroImage) {
+    const art = byId('game-art');
+    art.alt = pack.heroAlt || '';
+    art.addEventListener('error', () => { art.hidden = true; }, { once: true });
+    art.src = pack.heroImage;
+    art.hidden = false;
+  }
   if (preview) {
     document.body.dataset.preview = 'true';
     byId('save-status').textContent = 'Preview only';
@@ -311,6 +327,10 @@ function initializeGame() {
     target.removeAttribute('role');
     target.removeAttribute('aria-label');
     if (!lastResult) return;
+    if (!lastResult.columns.length) {
+      byId('query-status').textContent = 'No result table was returned.';
+      return;
+    }
     target.tabIndex = 0;
     target.setAttribute('role', 'region');
     target.setAttribute('aria-label', 'Query results');
@@ -344,7 +364,8 @@ function initializeGame() {
     byId('panel-finding').hidden = !isChoice;
     document.querySelector('[data-panel="finding"]').hidden = !isChoice;
     byId('workspace').classList.toggle('graded-level', !isChoice);
-    byId('run-label').textContent = isChoice ? 'Run query' : level.mode === 'mutation' ? 'Run & verify DB' : 'Run & check SQL';
+    byId('run-label').textContent = isChoice ? 'Run query' : 'Run & check';
+    byId('practice-note').hidden = level.mode !== 'mutation';
     question.textContent = isChoice ? level.question : '';
     choices.replaceChildren();
     note.hidden = isChoice;

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#eff2f8">
-  <meta name="description" content="SQLGames — interactive SQL mystery and audit games running 100% in your browser.">
+  <meta name="description" content="Practice SQL with interactive puzzles. Play a game or import one from JSON.">
   <title>SQLGames | SQL puzzles</title>
-  <link rel="stylesheet" href="./style.css?v=11">
+  <link rel="stylesheet" href="./style.css?v=12">
 </head>
 <body class="hub-page">
   <a class="skip" href="#catalog-heading">Skip to games</a>
@@ -15,13 +15,14 @@
     <div class="mast-meta">
       <span class="edition" id="hub-total">0 / 60 levels solved</span>
       <button type="button" class="help-btn" id="overview-open" aria-haspopup="dialog"><span class="help-icon" aria-hidden="true">i</span>About</button>
+      <button type="button" class="help-btn" id="auth-open" aria-haspopup="dialog">Sign in</button>
     </div>
   </div></header>
 
   <main class="frame">
     <section class="hub-hero" aria-labelledby="hub-title">
-      <h1 id="hub-title">SQL casebook</h1>
-      <p>Practice SQL one puzzle at a time. Play at your own pace or create a puzzle to share.</p>
+      <h1 id="hub-title">SQL Games</h1>
+      <p>Practice SQL with interactive puzzles. Pick a game or import a JSON file.</p>
     </section>
 
     <section class="catalog" aria-labelledby="catalog-heading">
@@ -34,7 +35,7 @@
       <div class="section-head-row">
         <div>
           <h2 id="community-heading">Player-created games</h2>
-          <p>Upload a game JSON file to play it. Votes are saved in this browser.</p>
+          <p>Import a game to play it in this browser.</p>
         </div>
         <button type="button" class="primary" id="upload-open">Import game (.json)</button>
         <input type="file" id="upload-template" accept=".json,application/json" hidden>
@@ -48,31 +49,37 @@
       <p id="hub-status" class="hub-status" role="status" tabindex="-1" hidden></p>
       <button type="button" class="plain" id="undo-remove" hidden>Undo removal</button>
       <div class="game-grid" id="community-grid"></div>
+      <p class="micro" id="community-offline" hidden>Community publishing is unavailable in this preview. You can still play and import games.</p>
     </section>
 
-    <footer><span>SQLGames</span><span>Free browser SQL puzzles. No sign-up required.</span></footer>
+    <section class="community" id="published-section" aria-labelledby="published-heading" hidden>
+      <h2 id="published-heading">Community games</h2>
+      <p class="micro">Play published games as a guest. Sign in to publish or vote.</p>
+      <div class="game-grid" id="published-grid"></div>
+    </section>
+
+    <footer><span>SQLGames</span><span>Free SQL puzzles. Play as a guest.</span></footer>
   </main>
 
   <dialog class="help-dialog" id="overview-dialog" aria-labelledby="overview-title">
     <div class="help-head"><h3 id="overview-title">About SQLGames</h3><button type="button" class="plain" id="overview-close">Close</button></div>
     <div class="help-body">
       <ul class="overview-list">
-        <li><strong>One Template, Multiple Worlds</strong>Every game on SQLGames shares the same fast SQL engine, CodeMirror 6 editor, and 30-level curriculum across 8 chapters—so you can practice the same SQL skills in fresh datasets.</li>
-        <li><strong>All 30 SQL Topics Covered</strong><code>SELECT/WHERE</code>, <code>NULL/COALESCE</code>, <code>Strings/Dates</code>, <code>Self/Full Joins</code>, <code>EXCEPT</code>, <code>HAVING</code>, <code>Subqueries</code>, <code>Recursive CTEs</code>, <code>Window Functions</code>, <code>DML/Transactions</code>, <code>DDL/Constraints</code>, and <code>Indexes/EXPLAIN</code>.</li>
-        <li><strong>Zero Setup &amp; Private</strong>No sign-up or server needed. Progress is saved per game in your browser.</li>
+        <li><strong>Play a game</strong>SQL Harbor and SQL Vault each have 30 levels, from filtering rows to joins, window functions, and transactions.</li>
+        <li><strong>Import a game</strong>Load a SQLGames JSON file to play its puzzles in this browser.</li>
+        <li><strong>Keep your place</strong>Your solved levels and SQL drafts are saved in this browser.</li>
       </ul>
-      <p class="help-tip">New games can be added as a single data pack in <code>games/</code> without duplicating engine code.</p>
     </div>
   </dialog>
 
   <dialog class="help-dialog" id="upload-dialog" aria-labelledby="upload-title">
-    <div class="help-head"><h3 id="upload-title">Customize uploaded game</h3><button type="button" class="plain" id="upload-cancel">Cancel</button></div>
+    <div class="help-head"><h3 id="upload-title">Import a game</h3><button type="button" class="plain" id="upload-cancel">Cancel</button></div>
     <form class="help-body upload-form" id="upload-form">
       <p class="upload-game-name">Game: <strong id="upload-game-title"></strong></p>
       <fieldset class="upload-group" id="import-conflict" hidden>
         <legend>A game with this ID already exists</legend>
         <label><input type="radio" name="import-mode" value="copy" checked> Import a separate copy</label>
-        <label><input type="radio" name="import-mode" value="replace"> Replace the file and keep its existing progress and vote</label>
+        <label><input type="radio" name="import-mode" value="replace"> Replace the local copy and keep its progress and vote</label>
       </fieldset>
 
       <fieldset class="upload-group">
@@ -110,12 +117,12 @@
       </fieldset>
 
       <p class="hub-status" id="import-error" data-tone="error" role="alert" hidden></p>
-      <button type="submit" class="primary full-btn">Add game to SQLGames</button>
+      <button type="submit" class="primary full-btn">Save to this browser</button>
     </form>
   </dialog>
 
   <dialog class="help-dialog guide-dialog-wide" id="creator-dialog" aria-labelledby="creator-title">
-    <div class="help-head"><h3 id="creator-title">Create a SQL puzzle</h3><button type="button" class="plain" id="creator-close">Close</button></div>
+    <div class="help-head"><h3 id="creator-title">Build a starter JSON</h3><button type="button" class="plain" id="creator-close">Close</button></div>
     <form id="creator-form" class="help-body upload-form">
       <label>Game title <input required name="title" maxlength="90" value="Stockroom Case"></label>
       <label>Challenge <textarea required name="prompt" rows="2" maxlength="420">Return the item and quantity for records with a quantity under 10.</textarea></label>
@@ -137,7 +144,7 @@
       <p class="hub-status" id="creator-status" role="status" hidden></p>
       <div class="creator-actions">
         <button class="primary" type="submit" value="preview">Preview as player</button>
-        <button type="submit" value="save">Add to my games</button>
+        <button type="submit" value="save">Save to this browser</button>
         <button type="submit" value="export">Export JSON</button>
       </div>
     </form>
@@ -148,16 +155,16 @@
     <div class="help-head"><h3 id="guide-title">How to populate the template</h3><button type="button" class="plain" id="guide-close">Close</button></div>
     <div class="help-body guide-body">
       <section class="guide-section">
-        <h4>1. Quick Workflow</h4>
+        <h4>Start with a game file</h4>
         <ol class="help-steps">
-          <li>Click <strong>Download empty template</strong> (blank 3-mode skeleton) and <strong>Download example (SQL Harbor)</strong> (30-level reference).</li>
-          <li>Fill in the JSON manually, or paste both files with the prompt below into an LLM.</li>
-          <li>Click <strong>Import game</strong> — SQLGames validates your JSON and any <code>solutionSql</code> queries before adding the game.</li>
+          <li>Download the empty template or use the SQL Harbor example as a reference.</li>
+          <li>Add your game title, data, puzzles, and answers. Use Build a starter JSON for a one-puzzle example.</li>
+          <li>Choose <strong>Import game (.json)</strong> to check the file, then select <strong>Save to this browser</strong>.</li>
         </ol>
       </section>
 
       <section class="guide-section">
-        <h4>2. Metadata &amp; Chapters</h4>
+        <h4>Game details and chapters</h4>
         <ul class="guide-list">
           <li><strong>Identity:</strong> Unique lowercase <code>id</code> (e.g. <code>"sql-hospital"</code>; not <code>"sql-harbor"</code> or <code>"sql-vault"</code>), plus <code>title</code>, <code>tagline</code>, and <code>badge</code>.</li>
           <li><strong>Look &amp; Feel:</strong> <code>theme</code> and <code>heroImage</code> come pre-filled with defaults (or customize them during upload).</li>
@@ -166,7 +173,7 @@
       </section>
 
       <section class="guide-section">
-        <h4>3. Tables &amp; Level Fields (SQLite 3.49.1)</h4>
+        <h4>Tables and level fields (SQLite 3.49.1)</h4>
         <ul class="guide-list">
           <li><strong><code>tables</code>:</strong> <code>{ "name", "columns", "types", "nullable", "rows" }</code>. Column <code>0</code> is the unique <code>PRIMARY KEY</code>; set <code>nullable[i]: true</code> for any column with <code>null</code>s (or <code>[]</code> for <code>CREATE TABLE</code> levels).</li>
           <li><strong>Level fields:</strong> See the 3 stubs in <code>sqlgames-template.json</code> (<code>setupSql</code> and auto-checked <code>solutionSql</code> are optional).</li>
@@ -175,7 +182,7 @@
       </section>
 
       <section class="guide-section">
-        <h4>4. The 3 Level Modes</h4>
+        <h4>Puzzle types</h4>
         <ul class="guide-list">
           <li><strong><code>"choice"</code>:</strong> Read-only <code>SELECT</code> + multiple-choice <code>question</code>, <code>choices</code>, <code>answer</code>, and <code>feedback</code>.</li>
           <li><strong><code>"sql"</code>:</strong> Read-only single query checked against <code>expectedColumns</code>, <code>expectedRows</code>, and <code>ordered</code>.</li>
@@ -183,11 +190,10 @@
         </ul>
       </section>
 
-      <section class="guide-section">
-        <div class="prompt-head">
-          <h4>5. LLM Prompt (Paste alongside your empty template and example template)</h4>
-          <button type="button" class="plain" id="copy-llm-prompt">Copy prompt</button>
-        </div>
+      <details class="guide-section">
+        <summary>Optional AI prompt for creating a game file</summary>
+        <p class="micro">Use this prompt with the empty template and example.</p>
+        <button type="button" class="plain" id="copy-llm-prompt">Copy prompt</button>
         <pre class="llm-prompt" id="llm-prompt-box">Fill in the attached empty sqlgames-template.json (using the attached sql-harbor-example.json as a structural reference) to create a complete, valid, playable SQLGames pack themed around: [INSERT YOUR THEME, e.g. Space Station / Hospital ER / Music Store].
 
 Requirements:
@@ -198,11 +204,11 @@ Requirements:
    - Design cohesive domain tables and a connected narrative across all chapters.
 
 2. Chapters &amp; Level Ordering:
-   - Create 4 to 8 "chapters" (recommended: 8) with sequential integer IDs starting at 1 ({ "id": 1, "title": "..." }). Every chapter MUST contain at least 1 level.
-   - Create 10 to 30 progressive "levels" (recommended: 30) with contiguous integer "id" values starting at 1 (1, 2, ..., N) in exact chapter order.
+   - Use one chapter for a single puzzle, or group a longer game into chapters with sequential integer IDs starting at 1 ({ "id": 1, "title": "..." }). Every chapter MUST contain at least 1 level.
+   - Create one or more progressive "levels" with contiguous integer "id" values starting at 1 (1, 2, ..., N) in exact chapter order.
 
 3. Curriculum Progression:
-   Cover these SQL topics progressively from beginner to advanced:
+   For a full course, use this progression. For a short game, choose the topics that fit the puzzle:
    - Foundations (choice, Levels 1-5): SELECT/WHERE, AND/ranges, ORDER BY/LIMIT, COUNT/GROUP BY, INNER JOIN.
    - Filtering, Nulls &amp; Formatting (sql): DISTINCT/COUNT(DISTINCT), IN/BETWEEN, LIKE, IS NULL/COALESCE, Strings/Dates (UPPER, ||, STRFTIME) &amp; LIMIT/OFFSET.
    - Joins &amp; Sets (sql): LEFT JOIN + IS NULL, Self-Join, FULL OUTER JOIN, EXCEPT/UNION/INTERSECT.
@@ -222,9 +228,9 @@ Requirements:
 5. Level Fields &amp; Mode Rules:
    - Every level requires: id, chapter, mode, skill, title, prompt, starterSql, blocks, tables, hints (2-3 progressive hints), and success (optional: setupSql, solutionSql for upload verification).
    - Use exact table and column names in "prompt" (so the UI highlights them), and explicitly specify required output column names/aliases and sort order whenever "ordered" is true.
-   - Include 3-8 helpful SQL snippet tokens in "blocks".
-   - "starterSql": on "choice" levels, provide an exploratory SELECT query; on "sql" and "mutation" levels, provide partial starter scaffolding (not the full winning answer) so the player writes or completes the solution.
-   - Levels 1-5 (mode: "choice"): include question, choices ([{ "value": "...", "label": "..." }]), answer (matching a choice value), and feedback (mapping wrong values to helpful hints).
+   - Include useful SQL keywords, identifiers, or short expressions in "blocks". Keep the complete answer for the optional solution query.
+   - "starterSql": provide an exploratory query or partial scaffold. Test that the starter does not pass a graded puzzle on its own.
+   - Multiple choice (mode: "choice"): include question, choices ([{ "value": "...", "label": "..." }]), answer (matching a choice value), and feedback (mapping wrong values to helpful hints).
    - Read-only SQL (mode: "sql"): single SELECT/WITH query; include expectedColumns, expectedRows (exact 2D JSON array), and ordered (true with deterministic tie-breakers if order matters, false otherwise). Keep AVG() values clean (whole numbers or ROUND(..., 2)) to avoid floating-point mismatches.
    - Write/DDL (mode: "mutation"): set "allowMutation": true, "verifySql" (a single SELECT query inspecting the final DB state), "expectedColumns", "expectedRows", and "ordered". For UPSERT, target column 0 in ON CONFLICT(&lt;pk_col&gt;) DO UPDATE SET ...
    - Index + Query Plan level (mode: "mutation"): specify the exact index name in "prompt", set "verifySql": "EXPLAIN QUERY PLAN SELECT ...", "expectedColumns": ["id", "parent", "notused", "detail"], and "expectedPlanIncludes": "USING INDEX &lt;index_name&gt;" (omit expectedRows).
@@ -233,11 +239,46 @@ Requirements:
    - Ensure strict RFC 8259 valid JSON (double quotes, no comments, no trailing commas, no truncation or "..." placeholders).
    - Verify that every level's answer, expectedColumns, and expectedRows are 100% mathematically consistent with its seeded tables (if you have a Python/sqlite3 tool available, execute and verify every level's reference query before finalizing).
    - At the end of your response, provide the complete JSON as a downloadable .json file named &lt;game-id&gt;.json (e.g. sql-space-station.json). If your interface cannot generate file downloads, output the complete, untruncated JSON inside a single fenced JSON code block ready to save and upload.</pre>
-      </section>
+      </details>
     </div>
   </dialog>
 
-  <script type="module" src="./ui.js?v=7"></script>
-  <script type="module" src="./hub.js?v=10"></script>
+  <dialog class="help-dialog" id="publish-dialog" aria-labelledby="publish-title" aria-describedby="publish-description">
+    <div class="help-head"><h3 id="publish-title">Publish to community?</h3><button type="button" class="plain" id="publish-close">Cancel</button></div>
+    <form class="help-body" id="publish-form">
+      <p id="publish-description"></p>
+      <p class="hub-status" id="publish-status" role="status" hidden></p>
+      <button type="submit" class="primary">Publish to community</button>
+    </form>
+  </dialog>
+
+  <dialog class="help-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <div class="help-head"><h3 id="auth-title">Sign in to SQLGames</h3><button type="button" class="plain" id="auth-close">Close</button></div>
+    <div class="help-body auth-body">
+      <p>Sign in to publish or vote on community games. You can play and import games as a guest.</p>
+      <div class="oauth-stack">
+        <button type="button" class="oauth-btn" id="oauth-google">Continue with Google</button>
+        <button type="button" class="oauth-btn" id="oauth-github">Continue with GitHub</button>
+      </div>
+      <div class="auth-divider"><span>or use email</span></div>
+      <div class="pieces-tabs" role="tablist" aria-label="Account mode">
+        <button type="button" id="auth-tab-signin" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="auth-tab-signup" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <form class="auth-form" id="auth-form">
+        <label id="auth-name-wrap" hidden>Display name <input type="text" id="auth-name" autocomplete="name" placeholder="Your name"></label>
+        <label>Email <input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <div class="auth-actions">
+          <button type="submit" class="primary full-btn" id="auth-submit">Sign in</button>
+          <button type="button" class="plain" id="auth-reset">Forgot password?</button>
+        </div>
+        <p class="hub-status" id="auth-status" role="status" hidden></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./ui.js?v=8"></script>
+  <script type="module" src="./hub.js?v=12"></script>
 </body>
 </html>

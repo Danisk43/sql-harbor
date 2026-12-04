@@ -43,6 +43,7 @@ test('SQLGames: 60 levels across SQL Harbor and SQL Vault', async t => {
   assert.equal(api.gradeSqlResult(6, await query('SELECT COUNT(DISTINCT berth) AS unique_berths FROM arrivals', 6, 'sql-harbor'), 'sql-harbor').accepted, true);
   assert.equal(api.gradeSqlResult(22, await query('SELECT berth, vessel, ROW_NUMBER() OVER (PARTITION BY berth ORDER BY arrived_at) AS seq FROM arrivals ORDER BY berth, arrived_at', 22, 'sql-harbor'), 'sql-harbor').accepted, true);
   assert.equal(api.gradeSqlResult(30, await query("CREATE INDEX idx_arrivals_batch ON arrivals(ticket_batch); EXPLAIN QUERY PLAN SELECT * FROM arrivals WHERE ticket_batch = 'B17';", 30, 'sql-harbor'), 'sql-harbor').accepted, true);
+  assert.equal(api.gradeSqlResult(30, await query("CREATE INDEX IDX_ARRIVALS_BATCH ON arrivals(ticket_batch); EXPLAIN QUERY PLAN SELECT ticket_batch FROM arrivals WHERE ticket_batch = 'B17';", 30, 'sql-harbor'), 'sql-harbor').accepted, true);
 
   // SQL Vault (30 levels)
   const vault = api.getGamePack('sql-vault');
@@ -59,6 +60,31 @@ test('SQLGames: 60 levels across SQL Harbor and SQL Vault', async t => {
   assert.equal(api.gradeSqlResult(22, await query('SELECT branch_code, holder, ROW_NUMBER() OVER (PARTITION BY branch_code ORDER BY balance DESC) AS rnk FROM accounts ORDER BY branch_code, balance DESC', 22, 'sql-vault'), 'sql-vault').accepted, true);
   assert.equal(api.gradeSqlResult(27, await query("BEGIN; UPDATE accounts SET balance = balance + 500 WHERE account_id = 'AC-101'; COMMIT; BEGIN; UPDATE accounts SET balance = 0 WHERE account_id = 'AC-102'; ROLLBACK;", 27, 'sql-vault'), 'sql-vault').accepted, true);
   assert.equal(api.gradeSqlResult(30, await query("CREATE INDEX idx_transfers_acc ON transfers(account_id); EXPLAIN QUERY PLAN SELECT * FROM transfers WHERE account_id = 'AC-105';", 30, 'sql-vault'), 'sql-vault').accepted, true);
+
+  const incomplete = [
+    ['sql-harbor', 26, "DELETE FROM sailings WHERE sailing_id = 'S101'; UPDATE current_stops SET zone = 'Downtown' WHERE stop_code = 'ST-01'", /keep every scheduled/],
+    ['sql-harbor', 26, "DELETE FROM sailings WHERE status = 'cancelled'; UPDATE current_stops SET zone = 'Downtown' WHERE stop_code = 'ST-01'", /ON CONFLICT/],
+    ['sql-vault', 25, "INSERT INTO accounts VALUES ('AC-107','Lina','BR-1','standard',1); UPDATE accounts SET balance=1100 WHERE account_id='AC-106'", /all five fields/],
+    ['sql-vault', 27, "UPDATE accounts SET balance=4700 WHERE account_id='AC-101'", /Begin the first transaction/],
+    ['sql-vault', 27, "BEGIN; UPDATE accounts SET balance=4700 WHERE account_id='AC-101'; COMMIT; BEGIN; ROLLBACK;", /Apply the trial update/],
+    ['sql-vault', 28, "CREATE TABLE audit_log (log_id INTEGER PRIMARY KEY, account_id TEXT NOT NULL, code TEXT, status TEXT DEFAULT 'open', amount INTEGER CHECK(amount >= 0)); INSERT INTO audit_log (log_id, account_id, code, amount) VALUES (1,'AC-101','A-1',100)", /Make code unique/],
+    ['sql-vault', 28, "CREATE TABLE audit_log (log_id INTEGER PRIMARY KEY, account_id TEXT NOT NULL, code TEXT UNIQUE, status TEXT DEFAULT 'open', amount INTEGER); INSERT INTO audit_log (log_id, account_id, code, amount) VALUES (1,'AC-101','A-1',100)", /rejects negative amounts/],
+    ['sql-vault', 29, 'CREATE VIEW vip_accounts AS SELECT holder, balance FROM accounts WHERE balance >= 7000', /Add verified/],
+    ['sql-harbor', 30, 'CREATE INDEX idx_arrivals_batch ON arrivals(ticket_batch)', /Run EXPLAIN QUERY PLAN/],
+    ['sql-harbor', 30, "CREATE INDEX idx_arrivals_batch_other ON arrivals(ticket_batch); EXPLAIN QUERY PLAN SELECT * FROM arrivals WHERE ticket_batch = 'B17';", /uses your index/]
+  ];
+  for (const [gameId, levelId, sql, message] of incomplete) {
+    const verdict = api.gradeSqlResult(levelId, await query(sql, levelId, gameId), gameId);
+    assert.equal(verdict.accepted, false, gameId + ' level ' + levelId);
+    assert.match(verdict.message, message);
+  }
+  for (const game of api.GAMES) {
+    for (const level of game.levels.filter(level => level.mode !== 'choice')) {
+      const result = await query(level.starterSql, level.id, game.id);
+      assert.equal(api.gradeSqlResult(level.id, result, game.id).accepted, false,
+        game.id + ' level ' + level.id + ' should require edits to starter SQL');
+    }
+  }
 
   // Read-only enforcement
   await assert.rejects(query('DELETE FROM accounts', 1, 'sql-vault'));

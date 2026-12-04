@@ -11,7 +11,7 @@ export function getLevel(id, gameId = 'sql-harbor') {
 export function gradeLevel(levelId, choice, gameId = 'sql-harbor', levelOverride = null) {
   const level = levelOverride || getLevel(levelId, gameId);
   if (level.mode !== 'choice') {
-    return { accepted: false, message: 'Use Run & check SQL to grade this level.' };
+    return { accepted: false, message: 'Use Run & check to grade this level.' };
   }
   if (!choice) return { accepted: false, message: 'Pick an answer first.' };
   if (choice === level.answer) return { accepted: true, message: level.success };
@@ -27,6 +27,9 @@ function serializeRow(row) {
 
 export function gradeSqlResult(levelId, rawResult, gameId = 'sql-harbor', levelOverride = null) {
   const level = levelOverride || getLevel(levelId, gameId);
+  if (level.mode === 'mutation' && rawResult?.checkError) {
+    return { accepted: false, message: rawResult.checkError };
+  }
   const result = level.mode === 'mutation' ? rawResult?.verifyResult : rawResult;
   if (!result || !Array.isArray(result.columns)) {
     return { accepted: false, message: 'Run your SQL first.' };
@@ -34,7 +37,7 @@ export function gradeSqlResult(levelId, rawResult, gameId = 'sql-harbor', levelO
 
   if (level.expectedPlanIncludes) {
     const details = result.rows.map(r => String(r[r.length - 1] ?? '')).join(' | ');
-    if (details.includes(level.expectedPlanIncludes)) {
+    if (details.toLowerCase().includes(level.expectedPlanIncludes.toLowerCase())) {
       return { accepted: true, message: level.success };
     }
     return {
@@ -54,7 +57,8 @@ export function gradeSqlResult(levelId, rawResult, gameId = 'sql-harbor', levelO
   if (result.rows.length !== level.expectedRows.length) {
     return {
       accepted: false,
-      message: 'Expected ' + level.expectedRows.length + ' row(s), got ' + result.rows.length + '.'
+      message: 'Expected ' + level.expectedRows.length + (level.expectedRows.length === 1 ? ' row' : ' rows') +
+        '. Your query returned ' + result.rows.length + '.'
     };
   }
   const actualSerialized = result.rows.map(serializeRow);
@@ -92,7 +96,7 @@ export async function runQuery(sql, levelId = 1, gameId = 'sql-harbor', levelOve
   if (typeof sql !== 'string' || !sql.trim()) throw new Error('Write a SQL query first.');
   if (new TextEncoder().encode(sql).length > 8192) throw new Error('Keep queries under 8 KiB.');
   return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('./sql-worker.js?v=5', import.meta.url));
+    const worker = new Worker(new URL('./sql-worker.js?v=6', import.meta.url));
     let timer;
     const job = {
       stop(error, result) {
@@ -116,7 +120,8 @@ export async function runQuery(sql, levelId = 1, gameId = 'sql-harbor', levelOve
           tables: level.tables,
           setupSql: level.setupSql || null,
           allowMutation: Boolean(level.allowMutation),
-          verifySql: level.verifySql || null
+          verifySql: level.verifySql || null,
+          mutationChecks: level.mutationChecks || null
         });
       } else if (data.error) {
         job.stop(new Error(data.error));

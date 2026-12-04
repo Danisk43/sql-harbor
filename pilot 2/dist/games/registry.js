@@ -109,6 +109,28 @@ function validateTable(table, levelId) {
   return null;
 }
 
+function validMutationChecks(checks) {
+  if (!isPlainObject(checks)) return false;
+  const validRows = rows => Array.isArray(rows) && rows.every(Array.isArray);
+  const validCheck = row => isPlainObject(row) && isNonEmptyString(row.sql) && isNonEmptyString(row.message);
+  if (checks.rows !== undefined && (!Array.isArray(checks.rows) ||
+    !checks.rows.every(row => validCheck(row) && validRows(row.expected)))) return false;
+  if (checks.upsert !== undefined && (!isPlainObject(checks.upsert) || !isNonEmptyString(checks.upsert.sql) ||
+    !validRows(checks.upsert.before) || !validRows(checks.upsert.after))) return false;
+  if (checks.plan !== undefined && !isNonEmptyString(checks.plan)) return false;
+  if (checks.transactions !== undefined) {
+    const tx = checks.transactions;
+    if (!isPlainObject(tx) || !isNonEmptyString(tx.sql) || !Array.isArray(tx.steps) || !tx.steps.length ||
+      !tx.steps.every(step => isPlainObject(step) && ['begin', 'commit', 'rollback'].includes(step.action) &&
+        validRows(step.before) && isNonEmptyString(step.message))) return false;
+  }
+  if (checks.probes !== undefined && (!Array.isArray(checks.probes) ||
+    !checks.probes.every(probe => validCheck(probe) && (probe.constraint === undefined
+      ? isNonEmptyString(probe.readSql) && validRows(probe.rows)
+      : ['NOT NULL', 'UNIQUE', 'CHECK'].includes(probe.constraint))))) return false;
+  return true;
+}
+
 function validateLevel(lvl, index, chapterIds) {
   if (!isPlainObject(lvl)) return 'Level #' + (index + 1) + ' must be an object.';
   if (!Number.isInteger(lvl.id) || lvl.id < 1) return 'Level #' + (index + 1) + ' needs a positive integer "id".';
@@ -123,6 +145,9 @@ function validateLevel(lvl, index, chapterIds) {
   if (lvl.starterSql !== undefined && typeof lvl.starterSql !== 'string') return 'Level ' + lvl.id + ' "starterSql" must be a string.';
   if (lvl.setupSql !== undefined && typeof lvl.setupSql !== 'string') return 'Level ' + lvl.id + ' "setupSql" must be a string.';
   if (lvl.solutionSql !== undefined && typeof lvl.solutionSql !== 'string') return 'Level ' + lvl.id + ' "solutionSql" must be a string.';
+  if (lvl.mutationChecks !== undefined && (lvl.mode !== 'mutation' || !validMutationChecks(lvl.mutationChecks))) {
+    return 'Level ' + lvl.id + ' has invalid additional checks for a writable puzzle.';
+  }
   if (lvl.blocks !== undefined && (!Array.isArray(lvl.blocks) || lvl.blocks.some(b => typeof b !== 'string'))) {
     return 'Level ' + lvl.id + ' "blocks" must be an array of strings.';
   }
@@ -208,7 +233,7 @@ export function validateGamePack(pack) {
 }
 
 export function saveCustomGame(pack) {
-  const { _instructions, _themePresets, _note, ...cleanPack } = pack;
+  const { _instructions, _themePresets, _note, isCloud, ownerId, authorName, voteCount, ...cleanPack } = pack;
   const baseTheme = cleanPack.theme?.dark ? DEFAULT_DARK_THEME : DEFAULT_LIGHT_THEME;
   const theme = {
     dark: Boolean(cleanPack.theme?.dark),
