@@ -34,7 +34,7 @@ test('SQLGames: 90 levels across SQL Harbor, SQL Vault and SQL Signal', async t 
   const api = await import(pathToFileURL(join(dist, 'runtime.js')));
   const query = async (sql, levelId, gameId) => structuredClone(await api.runQuery(sql, levelId, gameId));
 
-  assert.deepEqual(api.GAMES.map(game => game.id), ['sql-harbor', 'sql-vault', 'sql-signal']);
+  assert.deepEqual(api.GAMES.map(game => game.id), ['sql-signal', 'sql-harbor', 'sql-vault']);
 
   // SQL Harbor (30 levels)
   const harbor = api.getGamePack('sql-harbor');
