@@ -1,15 +1,21 @@
-# SQL Harbor · Free Pilot 0.1.0
+# SQLGames
 
-Open the investigation desk to play The Ferry to Nowhere. Assemble SQL pieces or type a query, pin a record, and file the ferry’s berth. The finding unlocks two short narrative leads and a second playable investigation, Cover the Morning Sailings.
+Choose from three 30-level investigations. Use the schema and hints, build a query with SQL blocks or type it yourself, and check the results.
+
+- **SQL Harbor** follows a missing ferry through port records.
+- **SQL Vault** traces transfers and audits bank ledgers.
+- **SQL Signal** reconstructs a missing mountain weather report from station logs and backup readings.
 
 ## Run locally
 
 On a Mac with Python 3 installed, double-click **Play SQL Harbor.command**.
 
-Alternatively, from this directory, run `python3 -m http.server 8741 --bind 127.0.0.1 --directory dist` and open http://127.0.0.1:8741. Reuse the same origin and browser profile to resume a guest case. Clearing site data removes the saves.
+Alternatively, from this directory, run `python3 -m http.server 8741 --bind 127.0.0.1 --directory dist` and open [the SQLGames hub](http://127.0.0.1:8741/) or [SQL Signal](http://127.0.0.1:8741/play.html?game=sql-signal).
 
-## Release contents
+Guest progress and SQL drafts are saved in the browser. Use the same browser profile and URL origin to resume.
 
-The static dist directory includes the original quay artwork and sql.js 1.13.0 with its license. Queries execute in a disposable SQLite web worker. Every asset is served locally. No account, API key, CDN or paid service is required by the game.
+## Runtime checks
 
-Run `node --test tests/runtime.cjs` for the database and grading checks. Browser verification used Chromium at desktop and 390 × 844 viewport sizes. Physical-phone performance and observed sessions with first-time SQL learners remain to be measured.
+The static `dist` directory serves the artwork, editor and SQLite engine locally. Built-in games run as a guest in a disposable SQLite web worker.
+
+Run `node --test tests/runtime.cjs` to check the game registry, database and grading.

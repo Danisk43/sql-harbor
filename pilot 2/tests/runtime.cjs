@@ -27,14 +27,14 @@ class TestWorker {
   terminate() { this.onmessage = null; }
 }
 
-test('SQLGames: 60 levels across SQL Harbor and SQL Vault', async t => {
+test('SQLGames: 90 levels across SQL Harbor, SQL Vault and SQL Signal', async t => {
   const original = globalThis.Worker;
   globalThis.Worker = TestWorker;
   t.after(() => { globalThis.Worker = original; });
   const api = await import(pathToFileURL(join(dist, 'runtime.js')));
   const query = async (sql, levelId, gameId) => structuredClone(await api.runQuery(sql, levelId, gameId));
 
-  assert.equal(api.GAMES.length, 2);
+  assert.deepEqual(api.GAMES.map(game => game.id), ['sql-harbor', 'sql-vault', 'sql-signal']);
 
   // SQL Harbor (30 levels)
   const harbor = api.getGamePack('sql-harbor');
@@ -92,6 +92,26 @@ test('SQLGames: 60 levels across SQL Harbor and SQL Vault', async t => {
   // Custom game template & example validation
   const { buildGameTemplate, buildExamplePack } = await import(pathToFileURL(join(dist, 'games/template.js')));
   const { validateGamePack, saveCustomGame, removeCustomGame } = await import(pathToFileURL(join(dist, 'games/registry.js')));
+  const signal = api.getGamePack('sql-signal');
+  assert.equal(signal.levels.length, 30);
+  assert.equal(signal.chapters.length, 8);
+  assert.equal(validateGamePack(buildExamplePack(signal)), null);
+  assert.match(validateGamePack(signal), /reserved for a built-in game/);
+  assert.deepEqual(await api.verifyPackSolutions(signal), { ok: true, checkedCount: 30 });
+  for (const level of signal.levels.filter(level => level.mode === 'choice')) {
+    const correct = level.choices.find(choice => choice.value === level.answer);
+    assert.deepEqual((await query(level.solutionSql, level.id, signal.id)).rows, [[correct.label]]);
+    for (const choice of level.choices) {
+      assert.equal(api.gradeLevel(level.id, choice.value, signal.id).accepted, choice.value === level.answer);
+    }
+  }
+  const windRanking = api.getLevel(23, signal.id);
+  const rankWithGap = windRanking.solutionSql.replace('DENSE_RANK()', 'RANK()');
+  assert.equal(api.gradeSqlResult(23, await query(rankWithGap, 23, signal.id), signal.id).accepted, false);
+  const archiveIndex = api.getLevel(30, signal.id);
+  const singleColumnIndex = archiveIndex.solutionSql.replace('ON reports(station_code, observed_at)', 'ON reports(station_code)');
+  assert.match(api.gradeSqlResult(30, await query(singleColumnIndex, 30, signal.id), signal.id).message, /Index station_code first and observed_at second/);
+
   const tmpl = buildGameTemplate();
   assert.equal(tmpl.id, '');
   assert.deepEqual(Object.keys(tmpl._themePresets), ['light', 'dark']);

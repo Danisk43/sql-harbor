@@ -1,8 +1,9 @@
 import { GAME_PACK as SQL_HARBOR } from './sql-harbor.js';
 import { GAME_PACK as SQL_VAULT } from './sql-vault.js';
+import { GAME_PACK as SQL_SIGNAL } from './sql-signal.js';
 import { DEFAULT_LIGHT_THEME, DEFAULT_DARK_THEME } from './template.js';
 
-export const BUILTIN_GAMES = [SQL_HARBOR, SQL_VAULT];
+export const BUILTIN_GAMES = [SQL_HARBOR, SQL_VAULT, SQL_SIGNAL];
 export const CUSTOM_STORAGE_KEY = 'sqlgames.custom.v1';
 const IDENT_RE = /^[a-z_][a-z0-9_]*$/i;
 
