@@ -1,0 +1,7 @@
+{
+  "name": "sql-harbor",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./pilot 2/dist"
+  }
+}
