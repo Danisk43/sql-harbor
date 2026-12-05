@@ -686,11 +686,6 @@ document.getElementById('oauth-google')?.addEventListener('click', async () => {
   catch (err) { setAuthStatus(err.message, 'error'); }
 });
 
-document.getElementById('oauth-github')?.addEventListener('click', async () => {
-  try { await signInWithOAuth('github'); }
-  catch (err) { setAuthStatus(err.message, 'error'); }
-});
-
 authReset?.addEventListener('click', async () => {
   const email = authEmail.value.trim();
   if (!email) { setAuthStatus('Enter your email above first.', 'error'); return; }
