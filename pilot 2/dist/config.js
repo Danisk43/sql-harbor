@@ -1,5 +1,4 @@
-// Paste your Supabase Project URL and anon public key below to enable cloud accounts,
-// public User Created Games, and real community upvotes.
-// Leave empty to run in local-only browser mode.
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+// Supabase Project URL and public Publishable key for cloud accounts,
+// public User Created Games, and community upvotes.
+export const SUPABASE_URL = 'https://jinkqqiebnovjfegszzi.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_BRmD37p_XjnULLiXLzozYA_7134RKwD';
